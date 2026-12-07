@@ -147,6 +147,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Asset\AnimationSequence2D.h" />
+    <ClInclude Include="Animation\AnimationSequence2DData.h" />
     <ClInclude Include="Asset\Mesh.h" />
     <ClInclude Include="Asset\ResourceManager.h" />
     <ClInclude Include="Asset\Texture.h" />
@@ -181,6 +183,8 @@
     <ClInclude Include="World\CameraManager.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Asset\AnimationSequence2D.cpp" />
+    <ClCompile Include="Animation\AnimationSequence2DData.cpp" />
     <ClCompile Include="Asset\Mesh.cpp" />
     <ClCompile Include="Asset\ResourceManager.cpp" />
     <ClCompile Include="Asset\Texture.cpp" />

@@ -68,3 +68,8 @@ struct TransformBufferData
 	Matrix Projection;
 };
 
+struct AnimationFrameData
+{
+	Vector2 Start;
+	Vector2 Size;
+};

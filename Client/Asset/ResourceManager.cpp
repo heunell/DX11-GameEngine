@@ -78,6 +78,17 @@ bool ResourceManager::LoadTexture(ID3D11Device* device, const std::string& name,
     return true;
 }
 
+bool ResourceManager::CreateAnimSequence2D(const std::string& name, const std::string& textureName)
+{
+    if (_animSequence2D.find(name) != _animSequence2D.end())
+        return true;
+    auto sequence = std::make_shared<AnimationSequence2D>();
+    if (!sequence->Initialize(GetTexture(textureName)))
+        return false;
+    _animSequence2D[name] = sequence;
+    return true;
+}
+
 bool ResourceManager::CreateSampler(ID3D11Device* device, const std::string& name, D3D11_FILTER filter, D3D11_TEXTURE_ADDRESS_MODE addressMode)
 {
     if (_samplers.find(name) != _samplers.end())
@@ -121,4 +132,10 @@ std::shared_ptr<Texture> ResourceManager::GetTexture(const std::string& name) co
 {
     auto iterator = _textures.find(name);
     return (iterator != _textures.end()) ? iterator->second : nullptr;
+}
+
+std::shared_ptr<AnimationSequence2D> ResourceManager::GetAnimSequence2D(const std::string& name) const
+{
+    auto iterator = _animSequence2D.find(name);
+    return (iterator != _animSequence2D.end()) ? iterator->second : nullptr;
 }
