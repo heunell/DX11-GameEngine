@@ -2,12 +2,11 @@
 #include "../Component/SpriteComponent.h"
 
 
-bool RenderManager::Initialize(ID3D11Device* device, unsigned int width, unsigned int height)
+bool RenderManager::Initialize(ID3D11Device* device)
 {
     _transformBuffer = std::make_unique<ConstantBuffer>();
     if (!_transformBuffer->Initialize(device, sizeof(TransformBufferData), 0))
         return false;
-    _projMatrix = DirectX::XMMatrixOrthographicLH((float)width, (float)height, 0.0f, 1.f);
     _renderStateManager = std::make_unique<RenderStateManager>();
     if (!_renderStateManager->Initialize(device))
         return false;
@@ -15,27 +14,28 @@ bool RenderManager::Initialize(ID3D11Device* device, unsigned int width, unsigne
     return true;
 }
 
-void RenderManager::Render(ID3D11DeviceContext* context, const std::vector<std::unique_ptr<GameObject>>& objects)
+void RenderManager::Render(ID3D11DeviceContext* context, const std::vector<std::unique_ptr<GameObject>>& objects, const CameraComponent& camera)
 {
+    const Matrix view = camera.GetViewMatrix(); // 프레임당 한 번만 계산
+    const Matrix proj = camera.GetProjMatrix();
+    
     _alphaBlendState->SetState(context);
-
+    
     for (const auto& obj : objects)
     {
-        for(const auto& component : obj->GetComponents())
+        for (const auto& component : obj->GetComponents())
         {
             auto* sprite = dynamic_cast<SpriteComponent*>(component.get());
             if (!sprite || !sprite->GetMesh() || !sprite->GetShader())
                 continue;
-
-            TransformBufferData constantbufferData;
-            constantbufferData.World = sprite->GetRenderMatrix();
-            constantbufferData.View  = _viewMatrix;
-            constantbufferData.Projection = _projMatrix;
-            constantbufferData.World.Transpose();
-            constantbufferData.View.Transpose();
-            constantbufferData.Projection.Transpose();
-
-            _transformBuffer->UpdateAndBind(context, &constantbufferData);
+            TransformBufferData constantBufferData;
+            constantBufferData.World      = sprite->GetRenderMatrix();
+            constantBufferData.View       = view;
+            constantBufferData.Projection = proj;
+            constantBufferData.World.Transpose();
+            constantBufferData.View.Transpose();
+            constantBufferData.Projection.Transpose();
+            _transformBuffer->UpdateAndBind(context, &constantBufferData);
 
             if (sprite->GetTexture())
                 sprite->GetTexture()->Bind(context, 0);
@@ -44,6 +44,5 @@ void RenderManager::Render(ID3D11DeviceContext* context, const std::vector<std::
             sprite->GetMesh()->Render(context);
         }
     }
-
     _alphaBlendState->ResetState(context);
 }

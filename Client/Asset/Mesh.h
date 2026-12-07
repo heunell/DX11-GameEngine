@@ -21,7 +21,6 @@ private:
 	unsigned int _indexCount = 0;
 
 public:
-	//bool Initialize(ID3D11Device* device, const std::vector<VertexColor>& vertices, const std::vector<unsigned int>& indices);
 	bool Initialize(ID3D11Device* device, const void* vertexData, unsigned int stride, unsigned int vertexCount, const std::vector<unsigned int>& indices);
 	void Render(ID3D11DeviceContext* context);
 };

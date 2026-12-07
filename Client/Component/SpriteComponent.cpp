@@ -10,18 +10,6 @@ void SpriteComponent::SetShader(std::shared_ptr<Shader> shader)
     _shader = std::move(shader);
 }
 
-//void SpriteComponent::SetTexture(std::shared_ptr<Texture> texture)
-//{
-//    _texture = std::move(texture);
-//    if (_texture)
-//        _size = { (float)_texture->GetWidth(), (float)_texture->GetHeight() };
-//}
-//
-//void SpriteComponent::SetSize(float width, float height)
-//{
-//    _size = { width, height };
-//}
-
 void SpriteComponent::SetTexture(std::shared_ptr<Texture> texture)
 {
     _texture = std::move(texture);
@@ -48,11 +36,6 @@ std::shared_ptr<Texture> SpriteComponent::GetTexture() const
 {
     return _texture;
 }
-
-//DirectX::XMMATRIX SpriteComponent::GetRenderMatrix() const
-//{
-//    return DirectX::XMMatrixScaling(_size.x, _size.y, 1.0f) * GetWorldMatrix();
-//}
 
 Matrix SpriteComponent::GetRenderMatrix() const
 {
