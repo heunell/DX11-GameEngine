@@ -12,8 +12,6 @@ public:
 	Transform* GetTransform();
 	void SetParent(SceneComponent* parent);
 
-	//DirectX::XMMATRIX GetWorldMatrix() const;
-
 	Matrix GetWorldMatrix() const;
 };
 

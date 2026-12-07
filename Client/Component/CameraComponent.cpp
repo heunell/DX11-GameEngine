@@ -1,0 +1,76 @@
+#include "CameraComponent.h"
+
+void CameraComponent::CreateProjectionMatrix()
+{
+    switch (_cameraType)
+    {
+    case eCameraType::Camera2D:
+        _projMatrix = XMMatrixOrthographicLH(_width / _zoom, _height / _zoom, 0.0f, 1000.0f);
+        break;
+    case eCameraType::Camera3D:
+        _projMatrix = XMMatrixPerspectiveFovLH(DegToRad(_viewAngle), _width / _height, 0.1f, _distance);
+        break;
+    case eCameraType::UI:
+        _projMatrix = XMMatrixOrthographicLH(_width, _height, 0.0f, 1000.0f);
+        break;
+    default:
+        assert(false);
+        break;
+    }
+}
+
+void CameraComponent::Initialize(unsigned int width, unsigned int height, eCameraType cameraType)
+{
+    _width      = (float)width;
+    _height     = (float)height;
+    _cameraType = cameraType;
+    CreateProjectionMatrix();
+}
+
+void CameraComponent::SetZoom(float zoom)
+{
+    if (zoom <= 0.0f)
+        return;
+    _zoom = zoom;
+    CreateProjectionMatrix();
+}
+
+void CameraComponent::SetViewAngle(float viewAngle)
+{
+    _viewAngle = viewAngle;
+    CreateProjectionMatrix();
+}
+
+void CameraComponent::SetDistance(float distance)
+{
+    _distance = distance;
+    CreateProjectionMatrix();
+}
+
+float CameraComponent::GetZoom() const
+{
+    return _zoom;
+}
+
+eCameraType CameraComponent::GetCameraType() const
+{
+    return _cameraType;
+}
+
+const Matrix& CameraComponent::GetProjMatrix() const
+{
+    return _projMatrix;
+}
+
+Matrix CameraComponent::GetViewMatrix() const
+{
+    if (_cameraType == eCameraType::UI)
+        return Matrix();
+    return Matrix::StaticInverse(GetWorldMatrix());
+}
+
+Vector2 CameraComponent::ScreenToWorld(const Vector2& screenPos) const
+{
+    Vector3 world = Vector3(screenPos.x / _zoom, screenPos.y / _zoom, 0.0f).TransformCoord(GetWorldMatrix());
+    return Vector2(world.x, world.y);
+}

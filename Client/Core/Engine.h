@@ -7,6 +7,7 @@
 #include "../Render/RenderManager.h"
 #include "../Object/GameObject.h"
 #include "../Input/InputManager.h"
+#include "../World/CameraManager.h"
 
 class Engine
 {
@@ -32,7 +33,7 @@ private:
 	std::unique_ptr<InputManager>    _inputManager    = nullptr;
 	std::unique_ptr<ResourceManager> _resourceManager = nullptr;
 	std::unique_ptr<RenderManager>   _renderManager   = nullptr;
-
+	std::unique_ptr<CameraManager>   _cameraManager   = nullptr;
 	std::vector<std::unique_ptr<GameObject>> _objects;
 
 	static bool _isRun;	// WndProc(static)에서 루프 종료를 알리기 위한 플래그

@@ -19,7 +19,6 @@ private:
     bool _prevKeys[256] = {};
     bool _currKeys[256] = {};
 
-    //DirectX::XMFLOAT2 _mousePos = {};
     Vector2 _mousePos;
 
 public:
@@ -30,6 +29,5 @@ public:
     bool GetKeyDown(int keyCode) const { return _currKeys[keyCode] && !_prevKeys[keyCode]; }
     bool GetKeyUp(int keyCode)   const { return !_currKeys[keyCode] && _prevKeys[keyCode]; }
 
-    //const DirectX::XMFLOAT2& GetMousePos() const { return _mousePos; }
     const Vector2& GetMousePos() const { return _mousePos; }
 };
