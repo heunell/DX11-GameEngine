@@ -3,6 +3,7 @@
 #include "../Shader/Shader.h"
 #include "Mesh.h"
 #include "Texture.h"
+#include "AnimationSequence2D.h"
 #include "wrl.h"
 
 class ResourceManager
@@ -19,16 +20,18 @@ private:
     std::unordered_map<std::string, std::shared_ptr<Mesh>>                      _meshes;
     std::unordered_map<std::string, std::shared_ptr<Shader>>                    _shaders;
     std::unordered_map<std::string, std::shared_ptr<Texture>>                   _textures;
+    std::unordered_map<std::string, std::shared_ptr<AnimationSequence2D>>       _animSequence2D;
     std::unordered_map<std::string, Microsoft::WRL::ComPtr<ID3D11SamplerState>> _samplers;
 
 public:
     bool Initialize(ID3D11Device* device);
     bool LoadTexture(ID3D11Device* device, const std::string& name, const wchar_t* filePath);
+    bool CreateAnimSequence2D(const std::string& name, const std::string& textureName);
     bool CreateSampler(ID3D11Device* device, const std::string& name, D3D11_FILTER filter, D3D11_TEXTURE_ADDRESS_MODE addressMode);
     void SetSampler(ID3D11DeviceContext* context, const std::string& name, unsigned int slot) const;
 
-    std::shared_ptr<Mesh>    GetMesh(const std::string& name)    const;
-    std::shared_ptr<Shader>  GetShader(const std::string& name)  const;
-    std::shared_ptr<Texture> GetTexture(const std::string& name) const;
+    std::shared_ptr<Mesh>                GetMesh(const std::string& name)           const;
+    std::shared_ptr<Shader>              GetShader(const std::string& name)         const;
+    std::shared_ptr<Texture>             GetTexture(const std::string& name)        const;
+    std::shared_ptr<AnimationSequence2D> GetAnimSequence2D(const std::string& name) const;
 };
-

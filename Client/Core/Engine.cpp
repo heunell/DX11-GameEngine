@@ -1,6 +1,7 @@
 #include "Engine.h"
 #include <objbase.h>
 #include "../Component/SpriteComponent.h"
+#include "../Animation/AnimationSequence2DData.h"
 #include "../Object/CameraObject.h"
 
 bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int width, unsigned int height)
@@ -64,6 +65,19 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
         return false;
 
     auto texture = _resourceManager->GetTexture("Test");
+
+    if (!_resourceManager->CreateAnimSequence2D("TestAnim", "Test"))
+        return false;
+    auto sequence = _resourceManager->GetAnimSequence2D("TestAnim");
+    sequence->AddFrame(Vector2( 0.0f,  0.0f), Vector2(50.0f, 50.0f));
+    sequence->AddFrame(Vector2(50.0f,  0.0f), Vector2(50.0f, 50.0f));
+    sequence->AddFrame(Vector2( 0.0f, 50.0f), Vector2(50.0f, 50.0f));
+    sequence->AddFrame(Vector2(50.0f, 50.0f), Vector2(50.0f, 50.0f));
+
+    AnimationSequence2DData testData;
+    testData.Initialize(sequence, true, 2.0f, 1.0f, false);
+    for (int i = 0; i < 5; ++i)
+        testData.Update(0.5f);
 
     auto spriteObj = std::make_unique<GameObject>();
     auto* sprite = spriteObj->CreateComponent<SpriteComponent>();
