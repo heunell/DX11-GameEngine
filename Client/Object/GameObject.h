@@ -6,7 +6,7 @@ class GameObject
 {
 public:
     GameObject()  = default;
-    ~GameObject() = default;
+    virtual ~GameObject() = default;
     GameObject(const GameObject&)              = delete;
     GameObject(GameObject&&)                   = delete;
     GameObject& operator = (const GameObject&) = delete;
