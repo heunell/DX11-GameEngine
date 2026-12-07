@@ -1,0 +1,34 @@
+#pragma once
+#include "../Core/GameInfo.h"
+#include "../Shader/Shader.h"
+#include "Mesh.h"
+#include "Texture.h"
+#include "wrl.h"
+
+class ResourceManager
+{
+public:
+    ResourceManager()  = default;
+    ~ResourceManager() = default;
+    ResourceManager(const ResourceManager&)              = delete;
+    ResourceManager(ResourceManager&&)                   = delete;
+    ResourceManager& operator = (const ResourceManager&) = delete;
+    ResourceManager& operator = (ResourceManager&&)      = delete;
+
+private:
+    std::unordered_map<std::string, std::shared_ptr<Mesh>>                      _meshes;
+    std::unordered_map<std::string, std::shared_ptr<Shader>>                    _shaders;
+    std::unordered_map<std::string, std::shared_ptr<Texture>>                   _textures;
+    std::unordered_map<std::string, Microsoft::WRL::ComPtr<ID3D11SamplerState>> _samplers;
+
+public:
+    bool Initialize(ID3D11Device* device);
+    bool LoadTexture(ID3D11Device* device, const std::string& name, const wchar_t* filePath);
+    bool CreateSampler(ID3D11Device* device, const std::string& name, D3D11_FILTER filter, D3D11_TEXTURE_ADDRESS_MODE addressMode);
+    void SetSampler(ID3D11DeviceContext* context, const std::string& name, unsigned int slot) const;
+
+    std::shared_ptr<Mesh>    GetMesh(const std::string& name)    const;
+    std::shared_ptr<Shader>  GetShader(const std::string& name)  const;
+    std::shared_ptr<Texture> GetTexture(const std::string& name) const;
+};
+

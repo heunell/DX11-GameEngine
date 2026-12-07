@@ -1,0 +1,124 @@
+#include "ResourceManager.h"
+
+bool ResourceManager::Initialize(ID3D11Device* device)
+{
+    // ColorShader : Position + Color
+    auto colorShader = std::make_shared<Shader>();
+    if (!colorShader->LoadVertexShader(device, "ColorVS", L"../Resources/Shader/ColorShader.hlsl"))
+        return false;
+    if (!colorShader->LoadPixelShader(device, "ColorPS",  L"../Resources/Shader/ColorShader.hlsl"))
+        return false;
+
+    colorShader->AddInputDesc("POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT,    sizeof(Vector3));
+    colorShader->AddInputDesc("COLOR",    0, DXGI_FORMAT_R32G32B32A32_FLOAT, sizeof(Vector4));
+    if (!colorShader->CreateInputLayout(device))
+        return false;
+
+    _shaders["ColorShader"] = colorShader;
+
+    // SpriteShader : Position + UV
+    auto spriteShader = std::make_shared<Shader>();
+    if (!spriteShader->LoadVertexShader(device, "SpriteVS", L"../Resources/Shader/SpriteShader.hlsl"))
+        return false;
+    if (!spriteShader->LoadPixelShader(device,  "SpritePS", L"../Resources/Shader/SpriteShader.hlsl"))
+        return false;
+    spriteShader->AddInputDesc("POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT,    sizeof(Vector3));
+    spriteShader->AddInputDesc("TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT,       sizeof(Vector2));
+    if (!spriteShader->CreateInputLayout(device))
+        return false;
+
+    _shaders["SpriteShader"] = spriteShader;
+
+    //Quad : 1x1 단위 (크기는 SpriteComponent 의 size, 배율은 Transform의 scale)
+    std::vector<VertexColor> quadVertices =
+    {
+        { { -0.5f,  0.5f, 0.0f }, { 1.0f, 0.0f, 0.0f, 1.0f } },
+        { {  0.5f,  0.5f, 0.0f }, { 0.0f, 1.0f, 0.0f, 1.0f } },
+        { {  0.5f, -0.5f, 0.0f }, { 0.0f, 0.0f, 1.0f, 1.0f } },
+        { { -0.5f, -0.5f, 0.0f }, { 1.0f, 1.0f, 0.0f, 1.0f } }
+    };
+
+    std::vector<unsigned int> quadIndices = { 0, 1, 2, 0, 2, 3 };
+
+    auto quadMesh = std::make_shared<Mesh>();
+    if (!quadMesh->Initialize(device, quadVertices.data(), sizeof(VertexColor), (unsigned int)quadVertices.size(), quadIndices))
+        return false;
+    _meshes["Quad"] = quadMesh;
+    // SpriteQuad : 같은 모양 + UV ( 좌상단 = UV (0,0), v는 아래로 증가)
+    std::vector<VertexUV> spriteVertices =
+    {
+         { { -0.5f,  0.5f, 0.0f }, { 0.0f, 0.0f } },
+         { {  0.5f,  0.5f, 0.0f }, { 1.0f, 0.0f } },
+         { {  0.5f, -0.5f, 0.0f }, { 1.0f, 1.0f } },
+         { { -0.5f, -0.5f, 0.0f }, { 0.0f, 1.0f } }
+    };
+
+    auto spriteQuad = std::make_shared<Mesh>();
+    if (!spriteQuad->Initialize(device, spriteVertices.data(), sizeof(VertexUV), (unsigned int)spriteVertices.size(), quadIndices))
+        return false;
+    _meshes["SpriteQuad"] = spriteQuad;
+
+    // 픽셀아트는 보간하면 번짐 => POINT + CLAMP
+    if (!CreateSampler(device, "PointClamp", D3D11_FILTER_MIN_MAG_MIP_POINT, D3D11_TEXTURE_ADDRESS_CLAMP))
+        return false;
+    return true;
+}
+
+bool ResourceManager::LoadTexture(ID3D11Device* device, const std::string& name, const wchar_t* filePath)
+{
+    if (_textures.find(name) != (_textures.end()))
+        return true; // Load Complete
+
+    auto  texture = std::make_shared<Texture>();
+    if (!texture->Initialize(device, filePath))
+        return false;
+
+    _textures[name] = texture;
+
+    return true;
+}
+
+bool ResourceManager::CreateSampler(ID3D11Device* device, const std::string& name, D3D11_FILTER filter, D3D11_TEXTURE_ADDRESS_MODE addressMode)
+{
+    if (_samplers.find(name) != _samplers.end())
+        return true;
+    D3D11_SAMPLER_DESC desc = {};
+    desc.Filter             = filter;
+    desc.AddressU           = addressMode;
+    desc.AddressV           = addressMode;
+    desc.AddressW           = addressMode;
+    desc.ComparisonFunc     = D3D11_COMPARISON_NEVER;
+    desc.MaxLOD             = D3D11_FLOAT32_MAX;
+
+    Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler = nullptr;
+    if (FAILED(device->CreateSamplerState(&desc, sampler.GetAddressOf())))
+        return false;
+    _samplers[name] = sampler;
+    return true;
+}
+
+void ResourceManager::SetSampler(ID3D11DeviceContext* context, const std::string& name, unsigned int slot) const
+{
+    auto iterator = _samplers.find(name);
+    if (iterator == _samplers.end())
+        return;
+    context->PSSetSamplers(slot, 1, iterator->second.GetAddressOf());
+}
+
+std::shared_ptr<Mesh> ResourceManager::GetMesh(const std::string& name) const
+{
+    auto iterator = _meshes.find(name);
+    return (iterator != _meshes.end()) ? iterator->second : nullptr;
+}
+
+std::shared_ptr<Shader> ResourceManager::GetShader(const std::string& name) const
+{
+    auto iterator = _shaders.find(name);
+    return (iterator != _shaders.end()) ? iterator->second : nullptr;
+}
+
+std::shared_ptr<Texture> ResourceManager::GetTexture(const std::string& name) const
+{
+    auto iterator = _textures.find(name);
+    return (iterator != _textures.end()) ? iterator->second : nullptr;
+}

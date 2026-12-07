@@ -1,0 +1,36 @@
+#pragma once
+#include "../Core/GameInfo.h"
+#include "../Component/SceneComponent.h"
+
+class GameObject
+{
+public:
+    GameObject()  = default;
+    ~GameObject() = default;
+    GameObject(const GameObject&)              = delete;
+    GameObject(GameObject&&)                   = delete;
+    GameObject& operator = (const GameObject&) = delete;
+    GameObject& operator = (GameObject&&)      = delete;
+
+private:
+    std::vector<std::unique_ptr<Component>> _components; // 모든 컴포넌트의 소유자
+    SceneComponent* _root = nullptr;
+
+    void Register(std::unique_ptr<Component> component);
+
+public:
+    void Update(float deltaTime);
+    
+public:
+    template <typename T>
+    T* CreateComponent()
+    {
+        static_assert(std::is_base_of<Component, T>::value, "T는 Component를 상속해야합니다.");
+        auto component = std::make_unique<T>();
+        T*   raw       = component.get();
+        Register(std::move(component));
+        return raw;
+    }
+    Transform* GetTransform() const;
+    const std::vector<std::unique_ptr<Component>>& GetComponents() const;
+};
