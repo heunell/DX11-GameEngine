@@ -74,17 +74,11 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     sequence->AddFrame(Vector2( 0.0f, 50.0f), Vector2(50.0f, 50.0f));
     sequence->AddFrame(Vector2(50.0f, 50.0f), Vector2(50.0f, 50.0f));
 
-    AnimationSequence2DData testData;
-    testData.Initialize(sequence, true, 2.0f, 1.0f, false);
-    for (int i = 0; i < 5; ++i)
-        testData.Update(0.5f);
-
     auto spriteObj = std::make_unique<GameObject>();
     auto* sprite = spriteObj->CreateComponent<SpriteComponent>();
     sprite->SetMesh(_resourceManager->GetMesh("SpriteQuad"));
     sprite->SetShader(_resourceManager->GetShader("SpriteShader"));
-    sprite->SetTexture(texture);                          // 크기 = 텍스처 크기
-    //spriteObj->GetTransform()->SetScale(4.0f, 4.0f);    // 4배 확대
+    sprite->SetTexture(texture);                          
     _objects.push_back(std::move(spriteObj));
 
     //CameraObject
