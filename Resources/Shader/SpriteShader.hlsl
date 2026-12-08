@@ -5,6 +5,12 @@ cbuffer TransformBuffer : register(b0)
     matrix Projection;
 };
 
+cbuffer Animation2DBuffer : register(b1)
+{
+    float2 StartUV;
+    float2 EndUV;
+};
+
 Texture2D    DiffuseTexture : register(t0);
 SamplerState PointSampler   : register(s0);
 
@@ -30,7 +36,7 @@ PS_INPUT SpriteVS(VS_INPUT input)
     position = mul(position, Projection);
 
     output.Position = position;
-    output.UV       = input.UV;
+    output.UV       = lerp(StartUV, EndUV, input.UV);
     return output;
 }
 

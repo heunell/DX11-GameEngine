@@ -1,7 +1,6 @@
 #include "Engine.h"
 #include <objbase.h>
 #include "../Component/SpriteComponent.h"
-#include "../Animation/AnimationSequence2DData.h"
 #include "../Object/CameraObject.h"
 
 bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int width, unsigned int height)
@@ -78,9 +77,25 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     auto* sprite = spriteObj->CreateComponent<SpriteComponent>();
     sprite->SetMesh(_resourceManager->GetMesh("SpriteQuad"));
     sprite->SetShader(_resourceManager->GetShader("SpriteShader"));
-    sprite->SetTexture(texture);                          
+    sprite->SetTexture(texture);            
+    sprite->CreateAnimation()->AddAnimation(sequence, "Cat", true, 2.0f);
     _objects.push_back(std::move(spriteObj));
 
+    if(!_resourceManager->LoadTexture(_device->GetDevice(), "AnimTest", L"../Resources/AnimTest.png"))
+        return false;
+    if (!_resourceManager->CreateAnimSequence2D("Number", "AnimTest"))
+        return false;
+    auto numberSequence = _resourceManager->GetAnimSequence2D("Number");
+    for (int i = 0; i < 4; ++i)
+        numberSequence->AddFrame(Vector2(i * 32.0f, 0.0f), Vector2(32.0f, 32.0f));
+    auto  numberObj = std::make_unique<GameObject>();
+    auto* numberSprite = numberObj->CreateComponent<SpriteComponent>();
+    numberSprite->SetMesh(_resourceManager->GetMesh("SpriteQuad"));
+    numberSprite->SetShader(_resourceManager->GetShader("SpriteShader"));
+    numberSprite->CreateAnimation()->AddAnimation(numberSequence, "Count", true, 2.0f);
+    numberObj->GetTransform()->SetPosition(0.0f, 200.0f);
+    numberObj->GetTransform()->SetScale(4.0f, 4.0f);
+    _objects.push_back(std::move(numberObj));
     //CameraObject
     auto cameraObject = std::make_unique<CameraObject>(_width, _height);
     _cameraManager->SetCurrentCamera(cameraObject->GetCamera());

@@ -17,6 +17,7 @@ public:
 
 private:
     std::unique_ptr<ConstantBuffer>     _transformBuffer    = nullptr;
+    std::unique_ptr<ConstantBuffer>     _animation2DBuffer  = nullptr;
     std::unique_ptr<RenderStateManager> _renderStateManager = nullptr;
     std::shared_ptr<RenderState>        _alphaBlendState    = nullptr; // 매 프레임 이름 검색을 피하려고 캐시
 
