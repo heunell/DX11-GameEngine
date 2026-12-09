@@ -73,3 +73,9 @@ struct AnimationFrameData
 	Vector2 Start;
 	Vector2 Size;
 };
+
+struct Animation2DBufferData
+{
+	Vector2 StartUV;
+	Vector2 EndUV;
+};
