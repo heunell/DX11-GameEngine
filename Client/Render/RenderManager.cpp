@@ -7,6 +7,9 @@ bool RenderManager::Initialize(ID3D11Device* device)
     _transformBuffer = std::make_unique<ConstantBuffer>();
     if (!_transformBuffer->Initialize(device, sizeof(TransformBufferData), 0))
         return false;
+    _animation2DBuffer = std::make_unique<ConstantBuffer>();
+    if (!_animation2DBuffer->Initialize(device, sizeof(Animation2DBufferData), 1))
+        return false;
     _renderStateManager = std::make_unique<RenderStateManager>();
     if (!_renderStateManager->Initialize(device))
         return false;
@@ -36,6 +39,11 @@ void RenderManager::Render(ID3D11DeviceContext* context, const std::vector<std::
             constantBufferData.View.Transpose();
             constantBufferData.Projection.Transpose();
             _transformBuffer->UpdateAndBind(context, &constantBufferData);
+
+            Animation2DBufferData animationData;
+            animationData.StartUV = sprite->GetStartUV();
+            animationData.EndUV   = sprite->GetEndUV();
+            _animation2DBuffer->UpdateAndBind(context, &animationData);
 
             if (sprite->GetTexture())
                 sprite->GetTexture()->Bind(context, 0);

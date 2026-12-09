@@ -43,3 +43,36 @@ Matrix SpriteComponent::GetRenderMatrix() const
     size.Scaling(_size); // Vector2 → (x, y, 1)
     return size * GetWorldMatrix();
 }
+
+AnimationSequence2DInstance* SpriteComponent::CreateAnimation()
+{
+    _animation = std::make_unique<AnimationSequence2DInstance>();
+    return _animation.get();
+}
+
+void SpriteComponent::Update(float deltaTime)
+{
+    if (!_animation)
+        return;
+    _animation->Update(deltaTime);
+    AnimationSequence2DData* current = _animation->GetCurrentAnimation();
+    if (!current)
+        return;
+    auto sequence = current->GetSequence();
+    const AnimationFrameData& frame = sequence->GetFrameData(current->GetFrame());
+    Vector2 textureSize((float)sequence->GetTexture()->GetWidth(), (float)sequence->GetTexture()->GetHeight());
+    _texture = sequence->GetTexture();
+    _size    = frame.Size;
+    _startUV = frame.Start / textureSize;
+    _endUV   = (frame.Start + frame.Size) / textureSize;
+}
+
+const Vector2& SpriteComponent::GetStartUV() const
+{
+    return _startUV;
+}
+
+const Vector2& SpriteComponent::GetEndUV() const
+{
+    return _endUV;
+}

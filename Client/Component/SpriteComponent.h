@@ -3,14 +3,19 @@
 #include "../Asset/Mesh.h"
 #include "../Asset/Texture.h"
 #include "../Shader/Shader.h"
+#include "../Animation/AnimationSequence2DInstance.h"
 
 class SpriteComponent : public SceneComponent
 {
 private:
-	std::shared_ptr<Mesh>	 _mesh	  = nullptr;
-	std::shared_ptr<Shader>  _shader  = nullptr;
-	std::shared_ptr<Texture> _texture = nullptr;
+	std::shared_ptr<Mesh>	                     _mesh	    = nullptr;
+	std::shared_ptr<Shader>                      _shader    = nullptr;
+	std::shared_ptr<Texture>                     _texture   = nullptr;
+	std::unique_ptr<AnimationSequence2DInstance> _animation = nullptr;
 	Vector2					 _size	  = Vector2(1.0f, 1.0f); // 원본 픽셀 크기(scale = 배율)
+	Vector2                  _startUV = Vector2(0.0f, 0.0f);
+	Vector2                  _endUV   = Vector2(1.0f, 1.0f);
+
 public:
 	void SetMesh   (std::shared_ptr<Mesh>    mesh);
 	void SetShader (std::shared_ptr<Shader>  shader);
@@ -22,5 +27,10 @@ public:
 	std::shared_ptr<Texture> GetTexture() const;
 	
 	Matrix GetRenderMatrix() const; // 크기 * 월드
+
+	AnimationSequence2DInstance* CreateAnimation();
+	void Update(float deltaTime) override;
+	const Vector2& GetStartUV() const;
+	const Vector2& GetEndUV() const;
 };
 
