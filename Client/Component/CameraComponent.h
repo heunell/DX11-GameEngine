@@ -9,7 +9,7 @@ private:
 	float       _height     = 0.0f;
 	float       _zoom       = 1.0f;
 	float       _viewAngle  = 90.0f;
-	float       _distance   = 1000.0;
+	float       _distance   = 1000.0f;
 	Matrix		_projMatrix;
 
 private:

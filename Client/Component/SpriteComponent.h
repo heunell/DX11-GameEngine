@@ -27,6 +27,7 @@ public:
 	std::shared_ptr<Texture> GetTexture() const;
 	
 	Matrix GetRenderMatrix() const; // 크기 * 월드
+	float GetSortY() const;
 
 	AnimationSequence2DInstance* CreateAnimation();
 	void Update(float deltaTime) override;

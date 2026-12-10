@@ -14,23 +14,55 @@ bool RenderManager::Initialize(ID3D11Device* device)
     if (!_renderStateManager->Initialize(device))
         return false;
     _alphaBlendState = _renderStateManager->Find("AlphaBlend");
+
+    // Render Order
+    CreateLayer("Back",    0);
+    CreateLayer("Default", 1, true);
+
     return true;
 }
 
 void RenderManager::Render(ID3D11DeviceContext* context, const std::vector<std::unique_ptr<GameObject>>& objects, const CameraComponent& camera)
 {
-    const Matrix view = camera.GetViewMatrix(); // 프레임당 한 번만 계산
-    const Matrix proj = camera.GetProjMatrix();
-    
-    _alphaBlendState->SetState(context);
-    
+    for (auto& layer : _layers)
+        layer.RenderList.clear();
+
     for (const auto& obj : objects)
     {
         for (const auto& component : obj->GetComponents())
         {
             auto* sprite = dynamic_cast<SpriteComponent*>(component.get());
-            if (!sprite || !sprite->GetMesh() || !sprite->GetShader())
+            if(!sprite || !sprite->GetMesh() || !sprite->GetShader())
                 continue;
+            RenderLayer* layer = FindLayer(sprite->GetLayerName());
+            if (!layer)
+            {
+                assert(false); // 없는 레이어 이름
+                continue;
+            }
+            layer->RenderList.push_back(sprite);
+        }
+    }
+
+    // Y 정렬
+    for (auto& layer : _layers)
+    {
+        if (!layer.SortY)
+            continue;
+        std::stable_sort(layer.RenderList.begin(), layer.RenderList.end(),
+            [](const SpriteComponent* a, const SpriteComponent* b)
+            { return a->GetSortY() > b->GetSortY(); });
+    }
+
+    const Matrix view = camera.GetViewMatrix(); // 프레임당 한 번만 계산
+    const Matrix proj = camera.GetProjMatrix();
+    
+    _alphaBlendState->SetState(context);
+
+    for (const auto& layer : _layers)
+    {
+        for (auto* sprite : layer.RenderList)
+        {
             TransformBufferData constantBufferData;
             constantBufferData.World      = sprite->GetRenderMatrix();
             constantBufferData.View       = view;
@@ -54,3 +86,22 @@ void RenderManager::Render(ID3D11DeviceContext* context, const std::vector<std::
     }
     _alphaBlendState->ResetState(context);
 }
+
+RenderLayer* RenderManager::FindLayer(const std::string& layerName)
+{
+    for (auto& layer : _layers)
+        if (layer.Name == layerName)
+            return &layer;
+    return nullptr;
+}
+
+void RenderManager::CreateLayer(const std::string& layerName, int priority, bool sortY)
+{
+    RenderLayer layer;
+    layer.Name     = layerName;
+    layer.Priority = priority;
+    layer.SortY    = sortY;
+    _layers.push_back(layer);
+    std::sort(_layers.begin(), _layers.end(), [](const RenderLayer& a, const RenderLayer& b) { return a.Priority < b.Priority; });
+}
+ 

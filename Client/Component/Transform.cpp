@@ -34,7 +34,6 @@ Matrix Transform::GetLocalMatrix() const
 {
     Matrix scale, rotation, translation; // Matrix 기본 생성자 = 단위 행렬
     scale.Scaling(_scale);
-    //rotation.Scaling(_rotation);         // Degree → Radian → Quarternion → Matrix
     rotation.Rotation(_rotation);
     translation.Translation(_position);
     return scale * rotation * translation;
