@@ -44,6 +44,11 @@ Matrix SpriteComponent::GetRenderMatrix() const
     return size * GetWorldMatrix();
 }
 
+float SpriteComponent::GetSortY() const
+{
+    return Vector3(0.0f, -0.5f, 0.0f).TransformCoord(GetRenderMatrix()).y; // Quad 의 범위가 -0.5 ~ 0.5 라서 가운데가 0, -0.5
+}
+
 AnimationSequence2DInstance* SpriteComponent::CreateAnimation()
 {
     _animation = std::make_unique<AnimationSequence2DInstance>();

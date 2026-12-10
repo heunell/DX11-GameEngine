@@ -33,12 +33,12 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     if (!_cameraManager->Initialize(_width, _height))
         return false;
 
-    // ResourceManager Initialize ( 기본 Quad, ColorShader 로드 )
+    // ResourceManager Initialize (기본 Mesh, Shader, Sampler)
     _resourceManager = std::make_unique<ResourceManager>();
     if (!_resourceManager->Initialize(_device->GetDevice()))
         return false;
 
-    // RenderManager Initialize ( 상수버퍼 및 투영 행렬 세팅 )
+    // RenderManager Initialize (상수버퍼, 렌더 레이어)
     _renderManager = std::make_unique<RenderManager>();
     if (!_renderManager->Initialize(_device->GetDevice()))
         return false;
@@ -48,7 +48,7 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     auto* leftSprite = leftObj->CreateComponent<SpriteComponent>();   // 첫 SceneComponent → 루트
     leftSprite->SetMesh(_resourceManager->GetMesh("Quad"));
     leftSprite->SetShader(_resourceManager->GetShader("ColorShader"));
-    leftSprite->SetSize(200.0f, 200.0f);                              // 기존 scale 200 → 크기로 이동
+    leftSprite->SetSize(200.0f, 200.0f);                              
     leftObj->GetTransform()->SetPosition(-250.0f, 0.0f, 0.0f);
     _objects.push_back(std::move(leftObj));
 
@@ -63,10 +63,9 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     if (!_resourceManager->LoadTexture(_device->GetDevice(), "Test", L"../Resources/image.png"))
         return false;
 
-    auto texture = _resourceManager->GetTexture("Test");
-
     if (!_resourceManager->CreateAnimSequence2D("TestAnim", "Test"))
         return false;
+
     auto sequence = _resourceManager->GetAnimSequence2D("TestAnim");
     sequence->AddFrame(Vector2( 0.0f,  0.0f), Vector2(50.0f, 50.0f));
     sequence->AddFrame(Vector2(50.0f,  0.0f), Vector2(50.0f, 50.0f));
@@ -76,8 +75,7 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     auto spriteObj = std::make_unique<GameObject>();
     auto* sprite = spriteObj->CreateComponent<SpriteComponent>();
     sprite->SetMesh(_resourceManager->GetMesh("SpriteQuad"));
-    sprite->SetShader(_resourceManager->GetShader("SpriteShader"));
-    sprite->SetTexture(texture);            
+    sprite->SetShader(_resourceManager->GetShader("SpriteShader"));           
     sprite->CreateAnimation()->AddAnimation(sequence, "Cat", true, 2.0f);
     _objects.push_back(std::move(spriteObj));
 
@@ -93,7 +91,6 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     numberSprite->SetMesh(_resourceManager->GetMesh("SpriteQuad"));
     numberSprite->SetShader(_resourceManager->GetShader("SpriteShader"));
     numberSprite->CreateAnimation()->AddAnimation(numberSequence, "Count", true, 2.0f);
-    numberObj->GetTransform()->SetPosition(0.0f, 200.0f);
     numberObj->GetTransform()->SetScale(4.0f, 4.0f);
     _objects.push_back(std::move(numberObj));
     //CameraObject
@@ -196,11 +193,9 @@ void Engine::Logic()
     if (_objects.size() >= 2)
     {
         auto rot0 = _objects[0]->GetTransform()->GetRotation();
-        //_objects[0]->GetTransform()->SetRotation(rot0.x, rot0.y, rot0.z + 1.5f * dt);
         _objects[0]->GetTransform()->SetRotation(rot0.x, rot0.y, rot0.z + 90.0f * dt);
 
         auto rot1 = _objects[1]->GetTransform()->GetRotation();
-        //_objects[1]->GetTransform()->SetRotation(rot1.x, rot1.y, rot1.z - 2.5f * dt);
         _objects[1]->GetTransform()->SetRotation(rot1.x, rot1.y, rot1.z - 150.0f * dt);
 
         float direction = 0.0f;
@@ -210,7 +205,6 @@ void Engine::Logic()
             direction += 1.0f;
         if (_inputManager->GetKey(VK_LBUTTON))
         {
-            //auto mouse = _inputManager->GetMousePos();
             auto mouse = camera->ScreenToWorld(_inputManager->GetMousePos());
             _objects[1]->GetTransform()->SetPosition(mouse.x, mouse.y);
         }
@@ -232,7 +226,6 @@ void Engine::Render()
 
     _resourceManager->SetSampler(_device->GetContext(), "PointClamp", 0);
 
-    //_renderManager->Render(_device->GetContext(), _objects);
     _renderManager->Render(_device->GetContext(), _objects, *_cameraManager->GetCurrentCamera());
 
     _device->Present();

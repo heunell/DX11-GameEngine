@@ -10,6 +10,16 @@ void SceneComponent::SetParent(SceneComponent* parent)
     _parent = parent;
 }
 
+void SceneComponent::SetLayerName(const std::string& layerName)
+{
+    _layerName = layerName;
+}
+
+const std::string& SceneComponent::GetLayerName() const
+{
+    return _layerName;
+}
+
 Matrix SceneComponent::GetWorldMatrix() const
 {
     Matrix local = _transform.GetLocalMatrix();
