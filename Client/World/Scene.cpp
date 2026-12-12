@@ -14,11 +14,6 @@ void Scene::Update(float deltaTime)
         object->Update(deltaTime);
 }
 
-void Scene::AddObject(std::unique_ptr<GameObject> object)
-{
-    _objects.push_back(std::move(object));
-}
-
 CameraManager* Scene::GetCameraManager() const
 {
     return _cameraManager.get();

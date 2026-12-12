@@ -19,8 +19,10 @@ private:
     void Register(std::unique_ptr<Component> component);
 
 public:
-    void Update(float deltaTime);
-    
+    virtual bool Initialize();
+    void Update(float deltaTime); 
+    Transform* GetTransform() const;
+    const std::vector<std::unique_ptr<Component>>& GetComponents() const;
 public:
     template <typename T>
     T* CreateComponent()
@@ -31,6 +33,4 @@ public:
         Register(std::move(component));
         return raw;
     }
-    Transform* GetTransform() const;
-    const std::vector<std::unique_ptr<Component>>& GetComponents() const;
 };

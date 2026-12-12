@@ -8,24 +8,20 @@ bool TestSceneMode::Initialize()
     ResourceManager* resourceManager = _engine->GetResourceManager();
     ID3D11Device*    device          = _engine->GetDevice()->GetDevice();
 
-    // 사격형 2개
-    auto leftObj = std::make_unique<GameObject>();
-    auto* leftSprite = leftObj->CreateComponent<SpriteComponent>();
+    // 사각형 2개
+    _leftObj = _scene->CreateGameObject<GameObject>();
+    auto* leftSprite = _leftObj->CreateComponent<SpriteComponent>();
     leftSprite->SetMesh(resourceManager->GetMesh("Quad"));
     leftSprite->SetShader(resourceManager->GetShader("ColorShader"));
     leftSprite->SetSize(200.0f, 200.0f);
-    leftObj->GetTransform()->SetPosition(-250.0f, 0.0f, 0.0f);
-    _leftObj = leftObj.get();
-    _scene->AddObject(std::move(leftObj));
+    _leftObj->GetTransform()->SetPosition(-250.0f, 0.0f, 0.0f);
 
-    auto rightObj = std::make_unique<GameObject>();
-    auto* rightSprite = rightObj->CreateComponent<SpriteComponent>();
+    _rightObj = _scene->CreateGameObject<GameObject>();
+    auto* rightSprite = _rightObj->CreateComponent<SpriteComponent>();
     rightSprite->SetMesh(resourceManager->GetMesh("Quad"));
     rightSprite->SetShader(resourceManager->GetShader("ColorShader"));
     rightSprite->SetSize(150.0f, 150.0f);
-    rightObj->GetTransform()->SetPosition(250.0f, 0.0f, 0.0f);
-    _rightObj = rightObj.get();
-    _scene->AddObject(std::move(rightObj));
+    _rightObj->GetTransform()->SetPosition(250.0f, 0.0f, 0.0f);
 
     // 고양이
     if (!resourceManager->LoadTexture(device, "Test", L"../Resources/image.png"))
@@ -38,12 +34,11 @@ bool TestSceneMode::Initialize()
     sequence->AddFrame(Vector2( 0.0f, 50.0f), Vector2(50.0f, 50.0f));
     sequence->AddFrame(Vector2(50.0f, 50.0f), Vector2(50.0f, 50.0f));
 
-    auto  spriteObj = std::make_unique<GameObject>();
+    auto  spriteObj = _scene->CreateGameObject<GameObject>();
     auto* sprite = spriteObj->CreateComponent<SpriteComponent>();
     sprite->SetMesh(resourceManager->GetMesh("SpriteQuad"));
     sprite->SetShader(resourceManager->GetShader("SpriteShader"));
     sprite->CreateAnimation()->AddAnimation(sequence, "Cat", true, 2.0f);
-    _scene->AddObject(std::move(spriteObj));
 
     // 숫자
     if (!resourceManager->LoadTexture(device, "AnimTest", L"../Resources/AnimTest.png"))
@@ -54,21 +49,19 @@ bool TestSceneMode::Initialize()
     for (int i = 0; i < 4; ++i)
         numberSequence->AddFrame(Vector2(i * 32.0f, 0.0f), Vector2(32.0f, 32.0f));
 
-    auto  numberObj = std::make_unique<GameObject>();
+    auto  numberObj = _scene->CreateGameObject<GameObject>();
     auto* numberSprite = numberObj->CreateComponent<SpriteComponent>();
     numberSprite->SetMesh(resourceManager->GetMesh("SpriteQuad"));
     numberSprite->SetShader(resourceManager->GetShader("SpriteShader"));
     numberSprite->CreateAnimation()->AddAnimation(numberSequence, "Count", true, 2.0f);
     numberObj->GetTransform()->SetScale(4.0f, 4.0f);
     numberObj->GetTransform()->SetPosition(0.0f, 200.0f, 0.0f);
-    _scene->AddObject(std::move(numberObj));
 
     // 카메라
-    auto cameraObject = std::make_unique<CameraObject>(_engine->GetWidth(), _engine->GetHeight());
+    auto* cameraObject = _scene->CreateGameObject<CameraObject>();
     _camera = cameraObject->GetCamera();
+    _camera->Initialize(_engine->GetWidth(), _engine->GetHeight());
     _scene->GetCameraManager()->SetCurrentCamera(_camera);
-    _scene->AddObject(std::move(cameraObject));
-
     return true;
 }
 

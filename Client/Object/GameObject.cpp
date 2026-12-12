@@ -8,6 +8,11 @@ void GameObject::Register(std::unique_ptr<Component> component)
 	_components.push_back(std::move(component));
 }
 
+bool GameObject::Initialize()
+{
+	return true;
+}
+
 void GameObject::Update(float deltaTime)
 {
 	for (auto& component : _components)

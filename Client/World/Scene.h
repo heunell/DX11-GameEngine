@@ -21,7 +21,6 @@ private:
 public:
 	bool Initialize(unsigned int width, unsigned int height);
 	void Update(float deltaTime);
-	void AddObject(std::unique_ptr<GameObject> object);
 
 	CameraManager* GetCameraManager() const;
 	const std::vector<std::unique_ptr<GameObject>>& GetObjects() const;
@@ -35,6 +34,18 @@ public:
 		_sceneMode->_scene  = this;
 		_sceneMode->_engine = engine;
 		return _sceneMode->Initialize();
+	}
+
+	template<typename T>
+	T* CreateGameObject()
+	{
+		static_assert(std::is_base_of<GameObject, T>::value, "T는 GameObject를 상속해야합니다.");
+		auto object = std::make_unique<T>();
+		T*   raw    = object.get();
+		if (!object->Initialize())
+			return nullptr;
+		_objects.push_back(std::move(object));
+		return raw;
 	}
 };
 
