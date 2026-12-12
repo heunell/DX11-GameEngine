@@ -5,36 +5,34 @@
 #include "Timer.h"
 #include "../Asset/ResourceManager.h"
 #include "../Render/RenderManager.h"
-#include "../Object/GameObject.h"
 #include "../Input/InputManager.h"
-#include "../World/CameraManager.h"
+#include "../World/SceneManager.h"
 
 class Engine
 {
 public:
-	Engine()  = default;
+	Engine() = default;
 	~Engine() = default;
-	Engine(const Engine&)			   = delete;
-	Engine(Engine&&)				   = delete;
+	Engine(const Engine&) = delete;
+	Engine(Engine&&) = delete;
 	Engine& operator = (const Engine&) = delete;
-	Engine& operator = (Engine&&)	   = delete;
+	Engine& operator = (Engine&&) = delete;
 
 private:
-	HINSTANCE	 _hInst          = nullptr;
-	HWND		 _hWnd           = nullptr;
+	HINSTANCE	 _hInst = nullptr;
+	HWND		 _hWnd = nullptr;
 	wchar_t      _className[256] = {};
 	wchar_t      _titleName[256] = {};
-	unsigned int _width          = 0;
-	unsigned int _height         = 0;
-	float		 _clearColor[4]  = { 0.1f, 0.2f, 0.4f, 1.f };
+	unsigned int _width = 0;
+	unsigned int _height = 0;
+	float		 _clearColor[4] = { 0.1f, 0.2f, 0.4f, 1.f };
 
-	std::unique_ptr<Device>          _device		  = nullptr;
-	std::unique_ptr<Timer>           _timer           = nullptr;
-	std::unique_ptr<InputManager>    _inputManager    = nullptr;
+	std::unique_ptr<Device>          _device = nullptr;
+	std::unique_ptr<Timer>           _timer = nullptr;
+	std::unique_ptr<InputManager>    _inputManager = nullptr;
 	std::unique_ptr<ResourceManager> _resourceManager = nullptr;
-	std::unique_ptr<RenderManager>   _renderManager   = nullptr;
-	std::unique_ptr<CameraManager>   _cameraManager   = nullptr;
-	std::vector<std::unique_ptr<GameObject>> _objects;
+	std::unique_ptr<RenderManager>   _renderManager = nullptr;
+	std::unique_ptr<SceneManager>    _sceneManager = nullptr;
 
 	static bool _isRun;	// WndProc(static)에서 루프 종료를 알리기 위한 플래그
 
@@ -43,8 +41,13 @@ public:
 	int  Run();
 
 public:
-	HWND	GetHWnd()   const { return _hWnd; }
-	Device* GetDevice() const { return _device.get(); }
+	HWND	         GetHWnd()            const { return _hWnd; }
+	Device*          GetDevice()          const { return _device.get(); }
+	ResourceManager* GetResourceManager() const { return _resourceManager.get(); }
+	InputManager*    GetInputManager()    const { return _inputManager.get(); }
+	SceneManager*    GetSceneManager()    const { return _sceneManager.get(); }
+	unsigned int     GetWidth()           const { return _width; }
+	unsigned int     GetHeight()          const { return _height; }
 
 private:
 	void RegisterWindowClass();
