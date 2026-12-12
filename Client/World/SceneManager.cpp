@@ -1,14 +1,25 @@
 #include "SceneManager.h"
 
+bool SceneManager::ChangeScene()
+{
+    if (!_nextScene)
+        return false;
+    _scene = std::move(_nextScene);
+    return true;
+}
+
 bool SceneManager::Initialize(unsigned int width, unsigned int height)
 {
-    _scene = std::make_unique<Scene>();
+    _width  = width;
+    _height = height;
+    _scene  = std::make_unique<Scene>();
     return _scene->Initialize(width, height);
 }
 
-void SceneManager::Update(float deltaTime)
+bool SceneManager::Update(float deltaTime)
 {
     _scene->Update(deltaTime);
+    return ChangeScene();
 }
 
 Scene* SceneManager::GetScene() const

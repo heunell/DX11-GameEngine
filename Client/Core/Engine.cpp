@@ -113,7 +113,8 @@ void Engine::Logic()
     _inputManager->Update();
     float dt = _timer->GetDeltaTime();
 
-    _sceneManager->Update(dt);
+    if(_sceneManager->Update(dt))
+        return;
 
     Render();
 }
