@@ -1,5 +1,6 @@
 ﻿#include "framework.h"
 #include "Core/Engine.h"
+#include "Game/TestSceneMode.h"
 
 bool Engine::_isRun = false;
 
@@ -15,6 +16,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     Engine engine;
     if (!engine.Initialize(hInstance, L"DirectX11 Client Engine", 1280, 720))
         return 0;
-
+    if (!engine.GetSceneManager()->CreateSceneMode<TestSceneMode>(&engine))
+        return 0;
     return engine.Run();
 }
