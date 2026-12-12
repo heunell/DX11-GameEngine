@@ -8,7 +8,7 @@ private:
 	CameraComponent* _camera = nullptr;
 
 public:
-	CameraObject(unsigned int width, unsigned int height);
+	bool Initialize() override;
 	CameraComponent* GetCamera() const;
 };
 

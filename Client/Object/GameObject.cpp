@@ -8,10 +8,40 @@ void GameObject::Register(std::unique_ptr<Component> component)
 	_components.push_back(std::move(component));
 }
 
+bool GameObject::Initialize()
+{
+	return true;
+}
+
 void GameObject::Update(float deltaTime)
 {
+	if (_lifeSpan > 0.0f)
+	{
+		_lifeSpan -= deltaTime;
+		if (_lifeSpan <= 0.0f)
+		{
+			Destroy();
+			return;
+		}
+	}
+
 	for (auto& component : _components)
 		component->Update(deltaTime);
+}
+
+void GameObject::Destroy()
+{
+	_isActive = false;
+}
+
+void GameObject::SetLifeSpan(float lifeSpan)
+{
+	_lifeSpan = lifeSpan;
+}
+
+bool GameObject::IsActive() const
+{
+	return _isActive;
 }
 
 Transform* GameObject::GetTransform() const

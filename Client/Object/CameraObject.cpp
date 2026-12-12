@@ -1,9 +1,9 @@
 #include "CameraObject.h"
 
-CameraObject::CameraObject(unsigned int width, unsigned int height)
+bool CameraObject::Initialize()
 {
     _camera = CreateComponent<CameraComponent>(); // 첫 SceneComponent -> Root
-    _camera->Initialize(width, height);
+    return true;
 }
 
 CameraComponent* CameraObject::GetCamera() const
