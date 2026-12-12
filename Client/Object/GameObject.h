@@ -14,13 +14,19 @@ public:
 
 private:
     std::vector<std::unique_ptr<Component>> _components; // 모든 컴포넌트의 소유자
-    SceneComponent* _root = nullptr;
-
+    SceneComponent*                         _root = nullptr;
     void Register(std::unique_ptr<Component> component);
+
+private:
+    bool  _isActive = true;
+    float _lifeSpan = 0.0f;
 
 public:
     virtual bool Initialize();
     void Update(float deltaTime); 
+    void Destroy();
+    void SetLifeSpan(float lifeSpan);
+    bool IsActive() const;
     Transform* GetTransform() const;
     const std::vector<std::unique_ptr<Component>>& GetComponents() const;
 public:

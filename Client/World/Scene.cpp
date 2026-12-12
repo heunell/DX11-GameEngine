@@ -12,6 +12,10 @@ void Scene::Update(float deltaTime)
         _sceneMode->Update(deltaTime);
     for (auto& object : _objects)
         object->Update(deltaTime);
+    std::erase_if(_objects, [](const std::unique_ptr<GameObject>& object)
+        {
+            return !object->IsActive();
+        });
 }
 
 CameraManager* Scene::GetCameraManager() const
