@@ -86,3 +86,10 @@ struct ColliderBufferData
 {
 	Vector4 Color;
 };
+
+struct Box2DInfo
+{
+	Vector2 Center;
+	Vector2 Axis[2]; // 회전된 x, y 방향 (길이1)
+	Vector2 Length;  // 반 길이 (중심 → 변)
+};

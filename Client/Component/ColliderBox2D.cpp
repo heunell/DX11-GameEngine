@@ -1,8 +1,31 @@
 #include "ColliderBox2D.h"
+#include "../Collision/Collision.h"
 
 void ColliderBox2D::SetSize(float width, float height)
 {
     _size = Vector2(width, height);
+}
+
+Box2DInfo ColliderBox2D::GetInfo() const
+{
+    Matrix matrix = GetRenderMatrix();
+
+    Box2DInfo info;
+    info.Center  = Vector2(matrix._41, matrix._42); // 이동 = 중심
+    info.Axis[0] = Vector2(matrix._11, matrix._12); // 1x1의 x변이 늘어나고 돌아간 결과
+    info.Axis[1] = Vector2(matrix._21, matrix._22);
+    info.Length  = Vector2(info.Axis[0].Length() * 0.5f, info.Axis[1].Length() * 0.5f); // 1x1의 반 = 0.5
+    info.Axis[0].Normalize();
+    info.Axis[1].Normalize();
+    return info;
+}
+
+bool ColliderBox2D::Collide(ColliderComponent* other)
+{
+    auto* box = dynamic_cast<ColliderBox2D*>(other);
+    if (box)
+        return Collision::Box2DToBox2D(GetInfo(), box->GetInfo());
+    return false; // C-4 에서 Circle 분기 추가
 }
 
 Matrix ColliderBox2D::GetRenderMatrix() const

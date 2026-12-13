@@ -1,4 +1,31 @@
 #include "Scene.h"
+#include "../Component/ColliderComponent.h"
+
+void Scene::CheckCollision()
+{
+    std::vector<ColliderComponent*> colliders;
+    for (const auto& object : _objects)
+    {
+        for (const auto& component : object->GetComponents())
+        {
+            auto* collider = dynamic_cast<ColliderComponent*>(component.get());
+            if (!collider)
+                continue;
+            collider->SetColliding(false); // 이번 프레임 판정 전에 초기화
+            colliders.push_back(collider);
+        }
+    }
+    for (size_t i = 0; i < colliders.size(); ++i)
+    {
+        for (size_t j = i + 1; j < colliders.size(); ++j)
+        {
+            if (!colliders[i]->Collide(colliders[j]))
+                continue;
+            colliders[i]->SetColliding(true);
+            colliders[j]->SetColliding(true);
+        }
+    }
+}
 
 bool Scene::Initialize(unsigned int width, unsigned int height)
 {
@@ -16,6 +43,7 @@ void Scene::Update(float deltaTime)
         {
             return !object->IsActive();
         });
+    CheckCollision();
 }
 
 CameraManager* Scene::GetCameraManager() const

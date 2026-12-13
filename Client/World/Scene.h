@@ -18,6 +18,9 @@ private:
 	std::unique_ptr<SceneMode>               _sceneMode     = nullptr;
 	std::vector<std::unique_ptr<GameObject>> _objects;
 
+private:
+	void CheckCollision();
+
 public:
 	bool Initialize(unsigned int width, unsigned int height);
 	void Update(float deltaTime);

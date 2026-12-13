@@ -106,9 +106,6 @@ RenderLayer* RenderManager::FindLayer(const std::string& layerName)
 
 void RenderManager::RenderCollider(ID3D11DeviceContext* context, const std::vector<std::unique_ptr<GameObject>>& objects, const Matrix& view, const Matrix& projection)
 {
-    ColliderBufferData colliderData;
-    colliderData.Color = Vector4(0.0f, 1.0f, 0.0f, 1.0f);
-    _colliderBuffer->UpdateAndBind(context, &colliderData);
     _colliderShader->Bind(context);
 
     for (const auto& obj : objects)
@@ -127,6 +124,10 @@ void RenderManager::RenderCollider(ID3D11DeviceContext* context, const std::vect
             constantBufferData.View.Transpose();
             constantBufferData.Projection.Transpose();
             _transformBuffer->UpdateAndBind(context, &constantBufferData);
+            
+            ColliderBufferData colliderData;
+            colliderData.Color = collider->IsColliding() ? Vector4(1.0f, 0.0f, 0.0f, 1.0f) : Vector4(0.0f, 1.0f, 0.0f, 1.0f); // 충돌(o) : 빨강 || 충돌(x) : 초록
+            _colliderBuffer->UpdateAndBind(context, &colliderData);
             _box2DLineMesh->Render(context);
         }
     }
