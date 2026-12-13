@@ -3,6 +3,7 @@
 #include "GameInfo.h"
 #include "Device.h"
 #include "Timer.h"
+#include "PathManager.h"
 #include "../Asset/ResourceManager.h"
 #include "../Render/RenderManager.h"
 #include "../Input/InputManager.h"
@@ -27,12 +28,13 @@ private:
 	unsigned int _height = 0;
 	float		 _clearColor[4] = { 0.1f, 0.2f, 0.4f, 1.f };
 
-	std::unique_ptr<Device>          _device = nullptr;
-	std::unique_ptr<Timer>           _timer = nullptr;
-	std::unique_ptr<InputManager>    _inputManager = nullptr;
+	std::unique_ptr<Device>          _device          = nullptr;
+	std::unique_ptr<Timer>           _timer           = nullptr;
+	std::unique_ptr<PathManager>	 _pathManager     = nullptr;
+	std::unique_ptr<InputManager>    _inputManager    = nullptr;
 	std::unique_ptr<ResourceManager> _resourceManager = nullptr;
-	std::unique_ptr<RenderManager>   _renderManager = nullptr;
-	std::unique_ptr<SceneManager>    _sceneManager = nullptr;
+	std::unique_ptr<RenderManager>   _renderManager   = nullptr;
+	std::unique_ptr<SceneManager>    _sceneManager    = nullptr;
 
 	static bool _isRun;	// WndProc(static)에서 루프 종료를 알리기 위한 플래그
 
@@ -43,6 +45,7 @@ public:
 public:
 	HWND	         GetHWnd()            const { return _hWnd; }
 	Device*          GetDevice()          const { return _device.get(); }
+	PathManager*     GetPathManagear()    const { return _pathManager.get(); }
 	ResourceManager* GetResourceManager() const { return _resourceManager.get(); }
 	InputManager*    GetInputManager()    const { return _inputManager.get(); }
 	SceneManager*    GetSceneManager()    const { return _sceneManager.get(); }

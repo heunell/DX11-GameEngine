@@ -24,7 +24,7 @@ bool TestSceneMode::Initialize()
     _rightObj->GetTransform()->SetPosition(250.0f, 0.0f, 0.0f);
 
     // 고양이
-    if (!resourceManager->LoadTexture(device, "Test", L"../Resources/image.png"))
+    if (!resourceManager->LoadTexture(device, "Test", L"image.png"))
         return false;
     if (!resourceManager->CreateAnimSequence2D("TestAnim", "Test"))
         return false;
@@ -41,7 +41,7 @@ bool TestSceneMode::Initialize()
     sprite->CreateAnimation()->AddAnimation(sequence, "Cat", true, 2.0f);
 
     // 숫자
-    if (!resourceManager->LoadTexture(device, "AnimTest", L"../Resources/AnimTest.png"))
+    if (!resourceManager->LoadTexture(device, "AnimTest", L"AnimTest.png"))
         return false;
     if (!resourceManager->CreateAnimSequence2D("Number", "AnimTest"))
         return false;

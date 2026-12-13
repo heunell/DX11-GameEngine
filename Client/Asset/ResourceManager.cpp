@@ -1,12 +1,18 @@
 #include "ResourceManager.h"
+#include "../Core/PathManager.h"
 
-bool ResourceManager::Initialize(ID3D11Device* device)
+bool ResourceManager::Initialize(ID3D11Device* device, PathManager* pathManager)
 {
+    _pathManager = pathManager;
+
+    std::filesystem::path colorShaderPath  = _pathManager->FindPath(SHADER_PATH) / L"ColorShader.hlsl";
+    std::filesystem::path spriteShaderPath = _pathManager->FindPath(SHADER_PATH) / L"SpriteShader.hlsl";
+
     // ColorShader : Position + Color
     auto colorShader = std::make_shared<Shader>();
-    if (!colorShader->LoadVertexShader(device, "ColorVS", L"../Resources/Shader/ColorShader.hlsl"))
+    if (!colorShader->LoadVertexShader(device, "ColorVS", colorShaderPath.c_str()))
         return false;
-    if (!colorShader->LoadPixelShader(device, "ColorPS",  L"../Resources/Shader/ColorShader.hlsl"))
+    if (!colorShader->LoadPixelShader(device, "ColorPS",  colorShaderPath.c_str()))
         return false;
 
     colorShader->AddInputDesc("POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT,    sizeof(Vector3));
@@ -18,9 +24,9 @@ bool ResourceManager::Initialize(ID3D11Device* device)
 
     // SpriteShader : Position + UV
     auto spriteShader = std::make_shared<Shader>();
-    if (!spriteShader->LoadVertexShader(device, "SpriteVS", L"../Resources/Shader/SpriteShader.hlsl"))
+    if (!spriteShader->LoadVertexShader(device, "SpriteVS", spriteShaderPath.c_str()))
         return false;
-    if (!spriteShader->LoadPixelShader(device,  "SpritePS", L"../Resources/Shader/SpriteShader.hlsl"))
+    if (!spriteShader->LoadPixelShader(device,  "SpritePS", spriteShaderPath.c_str()))
         return false;
     spriteShader->AddInputDesc("POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT,    sizeof(Vector3));
     spriteShader->AddInputDesc("TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT,       sizeof(Vector2));
@@ -64,13 +70,14 @@ bool ResourceManager::Initialize(ID3D11Device* device)
     return true;
 }
 
-bool ResourceManager::LoadTexture(ID3D11Device* device, const std::string& name, const wchar_t* filePath)
+bool ResourceManager::LoadTexture(ID3D11Device* device, const std::string& name, const wchar_t* fileName, const std::string& pathName)
 {
     if (_textures.find(name) != (_textures.end()))
         return true; // Load Complete
 
+    std::filesystem::path fullPath = _pathManager->FindPath(pathName) / fileName;
     auto  texture = std::make_shared<Texture>();
-    if (!texture->Initialize(device, filePath))
+    if (!texture->Initialize(device, fullPath.c_str()))
         return false;
 
     _textures[name] = texture;

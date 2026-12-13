@@ -2,6 +2,8 @@
 // Master Header
 
 #define DIRECTINPUT_VERSION 0x0800
+#define SHADER_PATH  "ShaderPath"
+#define TEXTURE_PATH "TexturePath"
 
 #include <Windows.h>
 #include <stdio.h>
