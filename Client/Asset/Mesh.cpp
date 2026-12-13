@@ -1,10 +1,11 @@
 #include "Mesh.h"
 
-bool Mesh::Initialize(ID3D11Device* device, const void* vertexData, unsigned int stride, unsigned int vertexCount, const std::vector<unsigned int>& indices)
+bool Mesh::Initialize(ID3D11Device* device, const void* vertexData, unsigned int stride, unsigned int vertexCount, const std::vector<unsigned int>& indices, D3D11_PRIMITIVE_TOPOLOGY topology)
 {
-    _stride = stride;
-    _offset = 0;
+    _stride     = stride;
+    _offset     = 0;
     _indexCount = (unsigned int)indices.size();
+    _topology   = topology;
 
     D3D11_BUFFER_DESC vertexBufferDesc      = {};
     vertexBufferDesc.ByteWidth              = _stride * vertexCount;
@@ -34,6 +35,6 @@ void Mesh::Render(ID3D11DeviceContext* context)
 {
     context->IASetVertexBuffers(0, 1, _vertexBuffer.GetAddressOf(), &_stride, &_offset);
     context->IASetIndexBuffer(_indexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
-    context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+    context->IASetPrimitiveTopology(_topology);
     context->DrawIndexed(_indexCount, 0, 0);
 }

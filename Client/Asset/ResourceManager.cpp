@@ -5,14 +5,27 @@ bool ResourceManager::Initialize(ID3D11Device* device, PathManager* pathManager)
 {
     _pathManager = pathManager;
 
-    std::filesystem::path colorShaderPath  = _pathManager->FindPath(SHADER_PATH) / L"ColorShader.hlsl";
-    std::filesystem::path spriteShaderPath = _pathManager->FindPath(SHADER_PATH) / L"SpriteShader.hlsl";
+    std::filesystem::path colorShaderPath    = _pathManager->FindPath(SHADER_PATH) / L"ColorShader.hlsl";
+    std::filesystem::path spriteShaderPath   = _pathManager->FindPath(SHADER_PATH) / L"SpriteShader.hlsl";
+    std::filesystem::path colliderShaderPath = _pathManager->FindPath(SHADER_PATH) / L"ColliderShader.hlsl";
+
+    // ColliderShader : Position 만 (색은 상수버퍼 b2)
+    auto colliderShader = std::make_shared<Shader>();
+    if (!colliderShader->LoadVertexShader(device, "ColliderVS", colliderShaderPath.c_str()))
+        return false;
+    if (!colliderShader->LoadPixelShader(device,  "ColliderPS", colliderShaderPath.c_str()))
+        return false;
+    colliderShader->AddInputDesc("POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, sizeof(Vector3));
+    if (!colliderShader->CreateInputLayout(device))
+        return false;
+     
+    _shaders["ColliderShader"] = colliderShader;
 
     // ColorShader : Position + Color
     auto colorShader = std::make_shared<Shader>();
     if (!colorShader->LoadVertexShader(device, "ColorVS", colorShaderPath.c_str()))
         return false;
-    if (!colorShader->LoadPixelShader(device, "ColorPS",  colorShaderPath.c_str()))
+    if (!colorShader->LoadPixelShader(device,  "ColorPS", colorShaderPath.c_str()))
         return false;
 
     colorShader->AddInputDesc("POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT,    sizeof(Vector3));
@@ -63,6 +76,21 @@ bool ResourceManager::Initialize(ID3D11Device* device, PathManager* pathManager)
     if (!spriteQuad->Initialize(device, spriteVertices.data(), sizeof(VertexUV), (unsigned int)spriteVertices.size(), quadIndices))
         return false;
     _meshes["SpriteQuad"] = spriteQuad;
+
+    // Box2DLine : Collider (LineStrip 0 → 1 → 2 → 3 → 0 으로 닫힌 사각형)
+    std::vector<Vector3> lineVertices =
+    {
+        { -0.5f,  0.5f,  0.0f },
+        {  0.5f,  0.5f,  0.0f },
+        {  0.5f, -0.5f,  0.0f },
+        { -0.5f, -0.5f,  0.0f }
+    };
+    std::vector<unsigned int> lineIndices = { 0, 1, 2, 3, 0 };
+
+    auto box2DLine = std::make_shared<Mesh>();
+    if (!box2DLine->Initialize(device, lineVertices.data(), sizeof(Vector3), (unsigned int)lineVertices.size(), lineIndices, D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP))
+        return false;
+    _meshes["Box2DLine"] = box2DLine;
 
     // 픽셀아트는 보간하면 번짐 => POINT + CLAMP
     if (!CreateSampler(device, "PointClamp", D3D11_FILTER_MIN_MAG_MIP_POINT, D3D11_TEXTURE_ADDRESS_CLAMP))

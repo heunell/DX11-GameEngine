@@ -81,3 +81,8 @@ struct Animation2DBufferData
 	Vector2 StartUV;
 	Vector2 EndUV;
 };
+
+struct ColliderBufferData
+{
+	Vector4 Color;
+};

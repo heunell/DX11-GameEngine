@@ -1,6 +1,7 @@
 #include "TestSceneMode.h"
 #include "../Core/Engine.h"
 #include "../Component/SpriteComponent.h"
+#include "../Component/ColliderBox2D.h"
 #include "../Object/CameraObject.h"
 
 bool TestSceneMode::Initialize()
@@ -15,6 +16,10 @@ bool TestSceneMode::Initialize()
     leftSprite->SetShader(resourceManager->GetShader("ColorShader"));
     leftSprite->SetSize(200.0f, 200.0f);
     _leftObj->GetTransform()->SetPosition(-250.0f, 0.0f, 0.0f);
+    // Collider
+    auto* leftCollider = _leftObj->CreateComponent<ColliderBox2D>();
+    leftCollider->SetParent(leftSprite);
+    leftCollider->SetSize(200.0f, 200.0f);
 
     _rightObj = _scene->CreateGameObject<GameObject>();
     auto* rightSprite = _rightObj->CreateComponent<SpriteComponent>();
@@ -22,6 +27,10 @@ bool TestSceneMode::Initialize()
     rightSprite->SetShader(resourceManager->GetShader("ColorShader"));
     rightSprite->SetSize(150.0f, 150.0f);
     _rightObj->GetTransform()->SetPosition(250.0f, 0.0f, 0.0f);
+    // Collider
+    auto* rightCollider = _rightObj->CreateComponent<ColliderBox2D>();
+    rightCollider->SetParent(rightSprite);
+    rightCollider->SetSize(150.0f, 150.0f);
 
     // 고양이
     if (!resourceManager->LoadTexture(device, "Test", L"image.png"))

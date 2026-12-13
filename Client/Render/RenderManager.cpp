@@ -1,8 +1,9 @@
 #include "RenderManager.h"
 #include "../Component/SpriteComponent.h"
+#include "../Component/ColliderBox2D.h"
+#include "../Asset/ResourceManager.h"
 
-
-bool RenderManager::Initialize(ID3D11Device* device)
+bool RenderManager::Initialize(ID3D11Device* device, ResourceManager* resourceManager)
 {
     _transformBuffer = std::make_unique<ConstantBuffer>();
     if (!_transformBuffer->Initialize(device, sizeof(TransformBufferData), 0))
@@ -14,6 +15,13 @@ bool RenderManager::Initialize(ID3D11Device* device)
     if (!_renderStateManager->Initialize(device))
         return false;
     _alphaBlendState = _renderStateManager->Find("AlphaBlend");
+    _colliderBuffer = std::make_unique<ConstantBuffer>();
+    if (!_colliderBuffer->Initialize(device, sizeof(ColliderBufferData), 2))
+        return false;
+    _box2DLineMesh  = resourceManager->GetMesh("Box2DLine");
+    _colliderShader = resourceManager->GetShader("ColliderShader");
+    if (!_box2DLineMesh || !_colliderShader)
+        return false;
 
     // Render Order
     CreateLayer("Back",    0);
@@ -85,6 +93,7 @@ void RenderManager::Render(ID3D11DeviceContext* context, const std::vector<std::
         }
     }
     _alphaBlendState->ResetState(context);
+    RenderCollider(context, objects, view, proj);
 }
 
 RenderLayer* RenderManager::FindLayer(const std::string& layerName)
@@ -93,6 +102,34 @@ RenderLayer* RenderManager::FindLayer(const std::string& layerName)
         if (layer.Name == layerName)
             return &layer;
     return nullptr;
+}
+
+void RenderManager::RenderCollider(ID3D11DeviceContext* context, const std::vector<std::unique_ptr<GameObject>>& objects, const Matrix& view, const Matrix& projection)
+{
+    ColliderBufferData colliderData;
+    colliderData.Color = Vector4(0.0f, 1.0f, 0.0f, 1.0f);
+    _colliderBuffer->UpdateAndBind(context, &colliderData);
+    _colliderShader->Bind(context);
+
+    for (const auto& obj : objects)
+    {
+        for (const auto& component : obj->GetComponents())
+        {
+            auto* collider = dynamic_cast<ColliderBox2D*>(component.get());
+            if (!collider)
+                continue;
+
+            TransformBufferData constantBufferData;
+            constantBufferData.World = collider->GetRenderMatrix();
+            constantBufferData.View = view;
+            constantBufferData.Projection = projection;
+            constantBufferData.World.Transpose();
+            constantBufferData.View.Transpose();
+            constantBufferData.Projection.Transpose();
+            _transformBuffer->UpdateAndBind(context, &constantBufferData);
+            _box2DLineMesh->Render(context);
+        }
+    }
 }
 
 void RenderManager::CreateLayer(const std::string& layerName, int priority, bool sortY)

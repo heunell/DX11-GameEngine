@@ -42,7 +42,7 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
 
     // RenderManager Initialize (상수버퍼, 렌더 레이어)
     _renderManager = std::make_unique<RenderManager>();
-    if (!_renderManager->Initialize(_device->GetDevice()))
+    if (!_renderManager->Initialize(_device->GetDevice(), _resourceManager.get()))
         return false;
 
     _isRun = true;
