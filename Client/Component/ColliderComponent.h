@@ -4,12 +4,19 @@
 class ColliderComponent : public SceneComponent
 {
 private:
-	bool _isColliding = false; // 이번 프레임에 무언가와 겹쳤는지 (디버그 색)
+	std::vector<ColliderComponent*>         _prevColliders;    // 지난 프레임에 겹쳤던 상대
+	std::vector<ColliderComponent*>         _currentColliders; // 이번 프레임에 겹친 상대
+	std::function<void(ColliderComponent*)> _enterCallback = nullptr;
+	std::function<void(ColliderComponent*)> _exitCallback  = nullptr;
 
 public:
-	void SetColliding(bool isColliding);
-	bool IsColliding() const;
+	void ResetCollision();						 // 판정 전 : 이번 → 지난
+	void AddCollision(ColliderComponent* other); // 이번 프레임에 겹친 상대 기록
+	void CallCollisionCallback();				 // 지난 / 이번 비교 → Enter, Exit
+	void SetEnterCallback(std::function<void(ColliderComponent*)> callback);
+	void SetExitCallback(std::function<void(ColliderComponent*)> callback);
 
+	bool IsColliding() const;
 	virtual bool Collide(ColliderComponent* other) = 0; // 모양별로 판정
 };
 

@@ -6,12 +6,14 @@ void Scene::CheckCollision()
     std::vector<ColliderComponent*> colliders;
     for (const auto& object : _objects)
     {
+        if (!object->IsActive())
+            continue;   // Destroy 된 오브젝트 판정 제외
         for (const auto& component : object->GetComponents())
         {
             auto* collider = dynamic_cast<ColliderComponent*>(component.get());
             if (!collider)
                 continue;
-            collider->SetColliding(false); // 이번 프레임 판정 전에 초기화
+            collider->ResetCollision();
             colliders.push_back(collider);
         }
     }
@@ -21,10 +23,12 @@ void Scene::CheckCollision()
         {
             if (!colliders[i]->Collide(colliders[j]))
                 continue;
-            colliders[i]->SetColliding(true);
-            colliders[j]->SetColliding(true);
+            colliders[i]->AddCollision(colliders[j]);
+            colliders[j]->AddCollision(colliders[i]);
         }
     }
+    for (auto* collider : colliders)
+        collider->CallCollisionCallback();
 }
 
 bool Scene::Initialize(unsigned int width, unsigned int height)
@@ -39,11 +43,11 @@ void Scene::Update(float deltaTime)
         _sceneMode->Update(deltaTime);
     for (auto& object : _objects)
         object->Update(deltaTime);
-    std::erase_if(_objects, [](const std::unique_ptr<GameObject>& object)
-        {
-            return !object->IsActive();
-        });
     CheckCollision();
+    std::erase_if(_objects, [](const std::unique_ptr<GameObject>& object)
+    {
+        return !object->IsActive();
+    });
 }
 
 CameraManager* Scene::GetCameraManager() const
