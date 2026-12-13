@@ -6,6 +6,8 @@
 #include "AnimationSequence2D.h"
 #include "wrl.h"
 
+class PathManager;
+
 class ResourceManager
 {
 public:
@@ -17,6 +19,9 @@ public:
     ResourceManager& operator = (ResourceManager&&)      = delete;
 
 private:
+    PathManager* _pathManager = nullptr;
+
+private:
     std::unordered_map<std::string, std::shared_ptr<Mesh>>                      _meshes;
     std::unordered_map<std::string, std::shared_ptr<Shader>>                    _shaders;
     std::unordered_map<std::string, std::shared_ptr<Texture>>                   _textures;
@@ -24,8 +29,8 @@ private:
     std::unordered_map<std::string, Microsoft::WRL::ComPtr<ID3D11SamplerState>> _samplers;
 
 public:
-    bool Initialize(ID3D11Device* device);
-    bool LoadTexture(ID3D11Device* device, const std::string& name, const wchar_t* filePath);
+    bool Initialize(ID3D11Device* device, PathManager* pathManager);
+    bool LoadTexture(ID3D11Device* device, const std::string& name, const wchar_t* fileName, const std::string& pathName = TEXTURE_PATH);
     bool CreateAnimSequence2D(const std::string& name, const std::string& textureName);
     bool CreateSampler(ID3D11Device* device, const std::string& name, D3D11_FILTER filter, D3D11_TEXTURE_ADDRESS_MODE addressMode);
     void SetSampler(ID3D11DeviceContext* context, const std::string& name, unsigned int slot) const;

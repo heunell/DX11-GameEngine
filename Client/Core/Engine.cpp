@@ -12,6 +12,10 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     wcscpy_s(_className, title);
     wcscpy_s(_titleName, title);
 
+    _pathManager = std::make_unique<PathManager>();
+    if (!_pathManager->Initialize())
+        return false;
+
     RegisterWindowClass();
     if (!CreateMainWindow())
         return false;
@@ -33,7 +37,7 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
 
     // ResourceManager Initialize (기본 Mesh, Shader, Sampler)
     _resourceManager = std::make_unique<ResourceManager>();
-    if (!_resourceManager->Initialize(_device->GetDevice()))
+    if (!_resourceManager->Initialize(_device->GetDevice(), _pathManager.get()))
         return false;
 
     // RenderManager Initialize (상수버퍼, 렌더 레이어)
