@@ -21,6 +21,8 @@ void Scene::CheckCollision()
     {
         for (size_t j = i + 1; j < colliders.size(); ++j)
         {
+            if (!colliders[i]->CanCollide(colliders[j])) // 한쪽이라도 무시하면 → 판정 자체를 건너뜀
+                continue;
             if (!colliders[i]->Collide(colliders[j]))
                 continue;
             colliders[i]->AddCollision(colliders[j]);

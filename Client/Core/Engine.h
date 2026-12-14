@@ -8,6 +8,7 @@
 #include "../Render/RenderManager.h"
 #include "../Input/InputManager.h"
 #include "../World/SceneManager.h"
+#include "../Collision/CollisionManager.h"
 
 class Engine
 {
@@ -28,13 +29,14 @@ private:
 	unsigned int _height = 0;
 	float		 _clearColor[4] = { 0.1f, 0.2f, 0.4f, 1.f };
 
-	std::unique_ptr<Device>          _device          = nullptr;
-	std::unique_ptr<Timer>           _timer           = nullptr;
-	std::unique_ptr<PathManager>	 _pathManager     = nullptr;
-	std::unique_ptr<InputManager>    _inputManager    = nullptr;
-	std::unique_ptr<ResourceManager> _resourceManager = nullptr;
-	std::unique_ptr<RenderManager>   _renderManager   = nullptr;
-	std::unique_ptr<SceneManager>    _sceneManager    = nullptr;
+	std::unique_ptr<Device>           _device           = nullptr;
+	std::unique_ptr<Timer>            _timer            = nullptr;
+	std::unique_ptr<PathManager>	  _pathManager      = nullptr;
+	std::unique_ptr<InputManager>     _inputManager     = nullptr;
+	std::unique_ptr<ResourceManager>  _resourceManager  = nullptr;
+	std::unique_ptr<RenderManager>    _renderManager    = nullptr;
+	std::unique_ptr<SceneManager>     _sceneManager     = nullptr;
+	std::unique_ptr<CollisionManager> _collisionManager = nullptr;
 
 	static bool _isRun;	// WndProc(static)에서 루프 종료를 알리기 위한 플래그
 
@@ -43,14 +45,15 @@ public:
 	int  Run();
 
 public:
-	HWND	         GetHWnd()            const { return _hWnd; }
-	Device*          GetDevice()          const { return _device.get(); }
-	PathManager*     GetPathManagear()    const { return _pathManager.get(); }
-	ResourceManager* GetResourceManager() const { return _resourceManager.get(); }
-	InputManager*    GetInputManager()    const { return _inputManager.get(); }
-	SceneManager*    GetSceneManager()    const { return _sceneManager.get(); }
-	unsigned int     GetWidth()           const { return _width; }
-	unsigned int     GetHeight()          const { return _height; }
+	HWND	          GetHWnd()             const { return _hWnd; }
+	Device*           GetDevice()           const { return _device.get(); }
+	PathManager*      GetPathManager()      const { return _pathManager.get(); }
+	ResourceManager*  GetResourceManager()  const { return _resourceManager.get(); }
+	InputManager*     GetInputManager()     const { return _inputManager.get(); }
+	SceneManager*     GetSceneManager()     const { return _sceneManager.get(); }
+	CollisionManager* GetCollisionManager() const { return _collisionManager.get(); }
+	unsigned int      GetWidth()            const { return _width; }
+	unsigned int      GetHeight()           const { return _height; }
 
 private:
 	void RegisterWindowClass();

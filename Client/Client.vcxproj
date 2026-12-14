@@ -169,6 +169,8 @@
     <ClInclude Include="Asset\Texture.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="Collision\Collision.h" />
+    <ClInclude Include="Collision\CollisionManager.h" />
+    <ClInclude Include="Common\CSVParser.h" />
     <ClInclude Include="Common\EngineMath.h" />
     <ClInclude Include="Common\Matrix.h" />
     <ClInclude Include="Common\Vector2D.h" />
@@ -215,6 +217,8 @@
     <ClCompile Include="Asset\Texture.cpp" />
     <ClCompile Include="Client.cpp" />
     <ClCompile Include="Collision\Collision.cpp" />
+    <ClCompile Include="Collision\CollisionManager.cpp" />
+    <ClCompile Include="Common\CSVParser.cpp" />
     <ClCompile Include="Common\Matrix.cpp" />
     <ClCompile Include="Common\Vector2D.cpp" />
     <ClCompile Include="Common\Vector3D.cpp" />

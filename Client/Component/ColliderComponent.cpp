@@ -39,7 +39,21 @@ void ColliderComponent::SetExitCallback(std::function<void(ColliderComponent*)> 
     _exitCallback = std::move(callback);
 }
 
+void ColliderComponent::SetProfile(CollisionProfile* profile)
+{
+    _profile = profile;
+}
+
 bool ColliderComponent::IsColliding() const
 {
     return !_currentColliders.empty();
+}
+
+bool ColliderComponent::CanCollide(const ColliderComponent* other) const
+{
+    if (!_profile || !other->_profile)
+        return true; // profile 이 없다면 모두 충돌
+    bool thisToOther = (_profile->CollisionMask & (1u << other->_profile->Channel)) != 0;
+    bool otherToThis = (other->_profile->CollisionMask & (1u << _profile->Channel)) != 0;
+    return thisToOther && otherToThis; // 한쪽이라도 무시한다면 무시하게 (unreal 방식)
 }
