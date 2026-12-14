@@ -14,3 +14,13 @@ bool Collision::Box2DToBox2D(const Box2DInfo& src, const Box2DInfo& dest)
     }
     return true;
 }
+
+bool Collision::CircleToCircle(const CircleInfo& src, const CircleInfo& dest)
+{
+    return src.Center.Distance(dest.Center) <= src.Radius + dest.Radius; // 중심거리 <= 반지름 합
+}
+
+bool Collision::Box2DToCircle(const Box2DInfo& box, const CircleInfo& circle)
+{
+    return false;
+}

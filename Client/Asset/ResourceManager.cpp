@@ -92,6 +92,22 @@ bool ResourceManager::Initialize(ID3D11Device* device, PathManager* pathManager)
         return false;
     _meshes["Box2DLine"] = box2DLine;
 
+    // CircleLine : Collider 반지름 0.5
+    std::vector<Vector3>      circleVertices;
+    std::vector<unsigned int> circleIndices;
+    for (unsigned int i = 0; i < 30; ++i)
+    {
+        float angle = DegToRad(12.0f * i);
+        circleVertices.push_back(Vector3(cosf(angle) * 0.5f, sinf(angle) * 0.5f, 0.0f));
+        circleIndices.push_back(i);
+    }
+    circleIndices.push_back(0);
+
+    auto circleLine = std::make_shared<Mesh>();
+    if (!circleLine->Initialize(device, circleVertices.data(), sizeof(Vector3), (unsigned int)circleVertices.size(), circleIndices, D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP))
+        return false;
+    _meshes["CircleLine"] = circleLine;
+
     // 픽셀아트는 보간하면 번짐 => POINT + CLAMP
     if (!CreateSampler(device, "PointClamp", D3D11_FILTER_MIN_MAG_MIP_POINT, D3D11_TEXTURE_ADDRESS_CLAMP))
         return false;

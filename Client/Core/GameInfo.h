@@ -93,3 +93,9 @@ struct Box2DInfo
 	Vector2 Axis[2]; // 회전된 x, y 방향 (길이1)
 	Vector2 Length;  // 반 길이 (중심 → 변)
 };
+
+struct CircleInfo
+{
+	Vector2 Center;
+	float   Radius = 0.0f;
+};

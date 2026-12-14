@@ -35,6 +35,7 @@ private:
     std::shared_ptr<RenderState>        _alphaBlendState    = nullptr; // 매 프레임 이름 검색을 피하려고 캐시
     std::unique_ptr<ConstantBuffer>     _colliderBuffer     = nullptr;
     std::shared_ptr<Mesh>               _box2DLineMesh      = nullptr; // 모든 충돌체가 같은 메시/셰이더라 캐시
+    std::shared_ptr<Mesh>               _circleLineMesh     = nullptr;
     std::shared_ptr<Shader>             _colliderShader     = nullptr;
     std::vector<RenderLayer>            _layers;
 

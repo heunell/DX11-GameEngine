@@ -11,6 +11,6 @@ public:
 	void      SetSize(float width, float height);
 	Box2DInfo GetInfo() const;
 	bool      Collide(ColliderComponent* other) override;
-	Matrix    GetRenderMatrix() const;
+	Matrix    GetRenderMatrix() const override;
 };
 

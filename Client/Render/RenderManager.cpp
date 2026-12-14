@@ -1,6 +1,7 @@
 #include "RenderManager.h"
 #include "../Component/SpriteComponent.h"
 #include "../Component/ColliderBox2D.h"
+#include "../Component/ColliderCircle.h"
 #include "../Asset/ResourceManager.h"
 
 bool RenderManager::Initialize(ID3D11Device* device, ResourceManager* resourceManager)
@@ -19,10 +20,11 @@ bool RenderManager::Initialize(ID3D11Device* device, ResourceManager* resourceMa
     if (!_colliderBuffer->Initialize(device, sizeof(ColliderBufferData), 2))
         return false;
     _box2DLineMesh  = resourceManager->GetMesh("Box2DLine");
+    _circleLineMesh = resourceManager->GetMesh("CircleLine");
     _colliderShader = resourceManager->GetShader("ColliderShader");
-    if (!_box2DLineMesh || !_colliderShader)
+    if (!_box2DLineMesh || !_circleLineMesh || !_colliderShader)
         return false;
-
+    
     // Render Order
     CreateLayer("Back",    0);
     CreateLayer("Default", 1, true);
@@ -112,7 +114,7 @@ void RenderManager::RenderCollider(ID3D11DeviceContext* context, const std::vect
     {
         for (const auto& component : obj->GetComponents())
         {
-            auto* collider = dynamic_cast<ColliderBox2D*>(component.get());
+            auto* collider = dynamic_cast<ColliderComponent*>(component.get());
             if (!collider)
                 continue;
 
@@ -128,7 +130,10 @@ void RenderManager::RenderCollider(ID3D11DeviceContext* context, const std::vect
             ColliderBufferData colliderData;
             colliderData.Color = collider->IsColliding() ? Vector4(1.0f, 0.0f, 0.0f, 1.0f) : Vector4(0.0f, 1.0f, 0.0f, 1.0f); // 충돌(o) : 빨강 || 충돌(x) : 초록
             _colliderBuffer->UpdateAndBind(context, &colliderData);
-            _box2DLineMesh->Render(context);
+            if (dynamic_cast<ColliderCircle*>(collider))
+                _circleLineMesh->Render(context);
+            else
+                _box2DLineMesh->Render(context);
         }
     }
 }

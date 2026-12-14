@@ -2,6 +2,7 @@
 #include "../Core/Engine.h"
 #include "../Component/SpriteComponent.h"
 #include "../Component/ColliderBox2D.h"
+#include "../Component/ColliderCircle.h"
 #include "../Object/CameraObject.h"
 
 bool TestSceneMode::Initialize()
@@ -49,6 +50,11 @@ bool TestSceneMode::Initialize()
     sprite->SetShader(resourceManager->GetShader("SpriteShader"));
     sprite->CreateAnimation()->AddAnimation(sequence, "Cat", true, 2.0f);
 
+    // Circle Collider
+    auto* catCollider = spriteObj->CreateComponent<ColliderCircle>();
+    catCollider->SetParent(sprite);
+    catCollider->SetRadius(25.0f);
+
     // 숫자
     if (!resourceManager->LoadTexture(device, "AnimTest", L"AnimTest.png"))
         return false;
@@ -65,6 +71,11 @@ bool TestSceneMode::Initialize()
     numberSprite->CreateAnimation()->AddAnimation(numberSequence, "Count", true, 2.0f);
     numberObj->GetTransform()->SetScale(4.0f, 4.0f);
     numberObj->GetTransform()->SetPosition(0.0f, 200.0f, 0.0f);
+
+    // Circle Colldier
+    auto* numberCollider = numberObj->CreateComponent<ColliderCircle>();
+    numberCollider->SetParent(numberSprite);
+    numberCollider->SetRadius(16.0f);
 
     // 카메라
     auto* cameraObject = _scene->CreateGameObject<CameraObject>();
