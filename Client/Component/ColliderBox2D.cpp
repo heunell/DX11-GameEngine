@@ -1,4 +1,5 @@
 #include "ColliderBox2D.h"
+#include "ColliderCircle.h"
 #include "../Collision/Collision.h"
 
 void ColliderBox2D::SetSize(float width, float height)
@@ -25,7 +26,10 @@ bool ColliderBox2D::Collide(ColliderComponent* other)
     auto* box = dynamic_cast<ColliderBox2D*>(other);
     if (box)
         return Collision::Box2DToBox2D(GetInfo(), box->GetInfo());
-    return false; // C-4 에서 Circle 분기 추가
+    auto* circle = dynamic_cast<ColliderCircle*>(other);
+    if (circle)
+        return Collision::Box2DToCircle(GetInfo(), circle->GetInfo());
+    return false;
 }
 
 Matrix ColliderBox2D::GetRenderMatrix() const

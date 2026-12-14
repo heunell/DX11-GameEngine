@@ -1,4 +1,5 @@
 #include "ColliderCircle.h"
+#include "ColliderBox2D.h"
 #include "../Collision/Collision.h"
 
 void ColliderCircle::SetRadius(float radius)
@@ -20,6 +21,9 @@ bool ColliderCircle::Collide(ColliderComponent* other)
     auto* circle = dynamic_cast<ColliderCircle*>(other);
     if (circle)
         return Collision::CircleToCircle(GetInfo(), circle->GetInfo());
+    auto* box = dynamic_cast<ColliderBox2D*>(other);
+    if (box)
+        return Collision::Box2DToCircle(box->GetInfo(), GetInfo());
     return false;
 }
 

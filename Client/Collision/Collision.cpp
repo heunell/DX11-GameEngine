@@ -22,5 +22,15 @@ bool Collision::CircleToCircle(const CircleInfo& src, const CircleInfo& dest)
 
 bool Collision::Box2DToCircle(const Box2DInfo& box, const CircleInfo& circle)
 {
-    return false;
+    // 원 중심을 Box2D 기준 좌표로 (Box2D 중심 = 원점, Box2D 축 = x, y)
+    Vector2 centerDir = circle.Center - box.Center;
+    float localX = centerDir.Dot(box.Axis[0]);
+    float localY = centerDir.Dot(box.Axis[1]);
+
+    // Box2D 범위로 잘라내면 = Box2D 안에서 Circle 중심과 가장 가까운 점
+    float closestX = std::clamp(localX, -box.Length.x, box.Length.x);
+    float closestY = std::clamp(localY, -box.Length.y, box.Length.y);
+
+    // 가장 가까운 점까지 거리 <= 반지름
+    return Vector2(localX - closestX, localY - closestY).Length() <= circle.Radius;
 }
