@@ -1,0 +1,3 @@
+﻿Profile,Channel,Player,PlayerAttack
+Player,Player,Collision,Collision
+PlayerAttack,PlayerAttack,Ignore,Collision

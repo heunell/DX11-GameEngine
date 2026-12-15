@@ -1,12 +1,15 @@
 #include "TestSceneMode.h"
 #include "../Core/Engine.h"
 #include "../Component/SpriteComponent.h"
+#include "../Component/ColliderBox2D.h"
+#include "../Component/ColliderCircle.h"
 #include "../Object/CameraObject.h"
 
 bool TestSceneMode::Initialize()
 {
-    ResourceManager* resourceManager = _engine->GetResourceManager();
-    ID3D11Device*    device          = _engine->GetDevice()->GetDevice();
+    ResourceManager*  resourceManager  = _engine->GetResourceManager();
+    CollisionManager* collisionManager = _engine->GetCollisionManager();
+    ID3D11Device*     device           = _engine->GetDevice()->GetDevice();
 
     // 사각형 2개
     _leftObj = _scene->CreateGameObject<GameObject>();
@@ -15,6 +18,11 @@ bool TestSceneMode::Initialize()
     leftSprite->SetShader(resourceManager->GetShader("ColorShader"));
     leftSprite->SetSize(200.0f, 200.0f);
     _leftObj->GetTransform()->SetPosition(-250.0f, 0.0f, 0.0f);
+    // Collider
+    auto* leftCollider = _leftObj->CreateComponent<ColliderBox2D>();
+    leftCollider->SetParent(leftSprite);
+    leftCollider->SetSize(200.0f, 200.0f);
+    leftCollider->SetProfile(collisionManager->FindProfile("Player"));
 
     _rightObj = _scene->CreateGameObject<GameObject>();
     auto* rightSprite = _rightObj->CreateComponent<SpriteComponent>();
@@ -22,6 +30,10 @@ bool TestSceneMode::Initialize()
     rightSprite->SetShader(resourceManager->GetShader("ColorShader"));
     rightSprite->SetSize(150.0f, 150.0f);
     _rightObj->GetTransform()->SetPosition(250.0f, 0.0f, 0.0f);
+    // Collider
+    auto* rightCollider = _rightObj->CreateComponent<ColliderBox2D>();
+    rightCollider->SetParent(rightSprite);
+    rightCollider->SetSize(150.0f, 150.0f);
 
     // 고양이
     if (!resourceManager->LoadTexture(device, "Test", L"image.png"))
@@ -40,6 +52,12 @@ bool TestSceneMode::Initialize()
     sprite->SetShader(resourceManager->GetShader("SpriteShader"));
     sprite->CreateAnimation()->AddAnimation(sequence, "Cat", true, 2.0f);
 
+    // Circle Collider
+    auto* catCollider = spriteObj->CreateComponent<ColliderCircle>();
+    catCollider->SetParent(sprite);
+    catCollider->SetRadius(25.0f);
+    catCollider->SetProfile(collisionManager->FindProfile("PlayerAttack"));
+
     // 숫자
     if (!resourceManager->LoadTexture(device, "AnimTest", L"AnimTest.png"))
         return false;
@@ -56,6 +74,11 @@ bool TestSceneMode::Initialize()
     numberSprite->CreateAnimation()->AddAnimation(numberSequence, "Count", true, 2.0f);
     numberObj->GetTransform()->SetScale(4.0f, 4.0f);
     numberObj->GetTransform()->SetPosition(0.0f, 200.0f, 0.0f);
+
+    // Circle Collider
+    auto* numberCollider = numberObj->CreateComponent<ColliderCircle>();
+    numberCollider->SetParent(numberSprite);
+    numberCollider->SetRadius(16.0f);
 
     // 카메라
     auto* cameraObject = _scene->CreateGameObject<CameraObject>();

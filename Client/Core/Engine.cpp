@@ -35,6 +35,9 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     if (!_sceneManager->Initialize(_width, _height))
         return false;
 
+    // CollisionManager
+    _collisionManager = std::make_unique<CollisionManager>();
+
     // ResourceManager Initialize (기본 Mesh, Shader, Sampler)
     _resourceManager = std::make_unique<ResourceManager>();
     if (!_resourceManager->Initialize(_device->GetDevice(), _pathManager.get()))
@@ -42,7 +45,7 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
 
     // RenderManager Initialize (상수버퍼, 렌더 레이어)
     _renderManager = std::make_unique<RenderManager>();
-    if (!_renderManager->Initialize(_device->GetDevice()))
+    if (!_renderManager->Initialize(_device->GetDevice(), _resourceManager.get()))
         return false;
 
     _isRun = true;

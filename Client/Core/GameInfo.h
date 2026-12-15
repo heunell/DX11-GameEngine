@@ -4,6 +4,7 @@
 #define DIRECTINPUT_VERSION 0x0800
 #define SHADER_PATH  "ShaderPath"
 #define TEXTURE_PATH "TexturePath"
+#define TABLE_PATH   "TablePath"
 
 #include <Windows.h>
 #include <stdio.h>
@@ -80,4 +81,29 @@ struct Animation2DBufferData
 {
 	Vector2 StartUV;
 	Vector2 EndUV;
+};
+
+struct ColliderBufferData
+{
+	Vector4 Color;
+};
+
+struct Box2DInfo
+{
+	Vector2 Center;
+	Vector2 Axis[2]; // 회전된 x, y 방향 (길이1)
+	Vector2 Length;  // 반 길이 (중심 → 변)
+};
+
+struct CircleInfo
+{
+	Vector2 Center;
+	float   Radius = 0.0f;
+};
+
+struct CollisionProfile
+{
+	std::string Name;
+	unsigned int Channel	   = 0;			 // 이 프로필이 속한 채널 번호 (여러 프로필이 같은 채널 가능)
+	unsigned int CollisionMask = 0xFFFFFFFF; // 비트 i = 채널 i 와 충돌하는지 (기본 : 모두 충돌)
 };
