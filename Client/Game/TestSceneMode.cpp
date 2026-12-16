@@ -1,9 +1,9 @@
 #include "TestSceneMode.h"
-#include "../Core/Engine.h"
-#include "../Component/SpriteComponent.h"
-#include "../Component/ColliderBox2D.h"
-#include "../Component/ColliderCircle.h"
-#include "../Object/CameraObject.h"
+#include "Core/Engine.h"
+#include "Component/SpriteComponent.h"
+#include "Component/ColliderBox2D.h"
+#include "Component/ColliderCircle.h"
+#include "Object/CameraObject.h"
 
 bool TestSceneMode::Initialize()
 {

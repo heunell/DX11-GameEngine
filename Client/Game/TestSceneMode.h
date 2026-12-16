@@ -1,5 +1,5 @@
 #pragma once
-#include "../World/SceneMode.h"
+#include "World/SceneMode.h"
 
 class GameObject;
 class CameraComponent;
