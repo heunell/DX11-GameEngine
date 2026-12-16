@@ -1,255 +1,336 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="소스 파일">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="Animation">
+      <UniqueIdentifier>{9fcd3664-7633-4357-8645-699b0927fffd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="헤더 파일">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="Asset">
+      <UniqueIdentifier>{30301694-5f26-44c2-ba41-863229e156ba}</UniqueIdentifier>
     </Filter>
-    <Filter Include="리소스 파일">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="Collision">
+      <UniqueIdentifier>{b79c1baa-3528-4b5a-80c2-9cda7ab2a388}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Common">
+      <UniqueIdentifier>{053b8e72-ae8d-4f24-aae6-e7cadeded4b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Component">
+      <UniqueIdentifier>{34712c43-2c71-4d80-bcaf-123b9252b47a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core">
+      <UniqueIdentifier>{ef8a09ca-d6ff-4330-9cba-06fb67885ab9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Input">
+      <UniqueIdentifier>{214e5222-6e49-4bbb-aaa2-c3678c6b9d56}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object">
+      <UniqueIdentifier>{598e8ce0-ed43-4daf-8c5e-151d42b5cf35}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Render">
+      <UniqueIdentifier>{1691d5ea-7d9d-4831-a597-960168e69359}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader">
+      <UniqueIdentifier>{590f1695-43a0-4e12-b294-f3a6a6a1dafe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="World">
+      <UniqueIdentifier>{b783ed4b-6922-4e1f-b56c-a8d67d567179}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty">
+      <UniqueIdentifier>{c88c875f-ca60-4b1b-b5c0-ef95409a02ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty\imgui">
+      <UniqueIdentifier>{d11603b6-e5d6-434a-ba37-f433a0329479}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor">
+      <UniqueIdentifier>{77eca1de-64d4-49e9-bff9-0a7702ac215c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Animation\AnimationSequence2DData.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Animation</Filter>
     </ClCompile>
     <ClCompile Include="Animation\AnimationSequence2DInstance.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Animation</Filter>
     </ClCompile>
     <ClCompile Include="Asset\AnimationSequence2D.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Asset</Filter>
     </ClCompile>
     <ClCompile Include="Asset\Mesh.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Asset</Filter>
     </ClCompile>
     <ClCompile Include="Asset\ResourceManager.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Asset</Filter>
     </ClCompile>
     <ClCompile Include="Asset\Texture.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Asset</Filter>
     </ClCompile>
     <ClCompile Include="Collision\Collision.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Collision</Filter>
     </ClCompile>
     <ClCompile Include="Collision\CollisionManager.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Collision</Filter>
     </ClCompile>
     <ClCompile Include="Common\CSVParser.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Common</Filter>
     </ClCompile>
     <ClCompile Include="Common\Matrix.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Common</Filter>
     </ClCompile>
     <ClCompile Include="Common\Vector2D.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Common</Filter>
     </ClCompile>
     <ClCompile Include="Common\Vector3D.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Common</Filter>
     </ClCompile>
     <ClCompile Include="Common\Vector4D.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Common</Filter>
     </ClCompile>
     <ClCompile Include="Component\CameraComponent.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Component</Filter>
     </ClCompile>
     <ClCompile Include="Component\ColliderBox2D.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Component</Filter>
     </ClCompile>
     <ClCompile Include="Component\ColliderCircle.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Component</Filter>
     </ClCompile>
     <ClCompile Include="Component\ColliderComponent.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Component</Filter>
     </ClCompile>
     <ClCompile Include="Component\Component.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Component</Filter>
     </ClCompile>
     <ClCompile Include="Component\SceneComponent.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Component</Filter>
     </ClCompile>
     <ClCompile Include="Component\SpriteComponent.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Component</Filter>
     </ClCompile>
     <ClCompile Include="Component\Transform.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Component</Filter>
     </ClCompile>
     <ClCompile Include="Core\Device.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Core</Filter>
     </ClCompile>
     <ClCompile Include="Core\Engine.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="Core\PathManager.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Core</Filter>
     </ClCompile>
     <ClCompile Include="Core\Timer.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\PathManager.cpp">
+      <Filter>Core</Filter>
     </ClCompile>
     <ClCompile Include="Input\InputManager.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Input</Filter>
     </ClCompile>
     <ClCompile Include="Object\CameraObject.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Object</Filter>
     </ClCompile>
     <ClCompile Include="Object\GameObject.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Object</Filter>
     </ClCompile>
     <ClCompile Include="Render\BlendState.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Render</Filter>
     </ClCompile>
     <ClCompile Include="Render\RenderManager.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Render</Filter>
     </ClCompile>
     <ClCompile Include="Render\RenderStateManager.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="Shader\ConstantBuffer.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Render</Filter>
     </ClCompile>
     <ClCompile Include="Shader\Shader.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="Shader\ConstantBuffer.cpp">
+      <Filter>Shader</Filter>
     </ClCompile>
     <ClCompile Include="World\CameraManager.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>World</Filter>
     </ClCompile>
     <ClCompile Include="World\Scene.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>World</Filter>
     </ClCompile>
     <ClCompile Include="World\SceneManager.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>World</Filter>
     </ClCompile>
     <ClCompile Include="World\SceneMode.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>World</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_demo.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_draw.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_impl_dx11.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_impl_win32.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_tables.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_widgets.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\ImGuiManager.cpp">
+      <Filter>Editor</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Animation\AnimationSequence2DData.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Animation</Filter>
     </ClInclude>
     <ClInclude Include="Animation\AnimationSequence2DInstance.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Animation</Filter>
     </ClInclude>
     <ClInclude Include="Asset\AnimationSequence2D.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Asset</Filter>
     </ClInclude>
     <ClInclude Include="Asset\Mesh.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Asset</Filter>
     </ClInclude>
     <ClInclude Include="Asset\ResourceManager.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Asset</Filter>
     </ClInclude>
     <ClInclude Include="Asset\Texture.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Asset</Filter>
     </ClInclude>
     <ClInclude Include="Collision\Collision.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Collision</Filter>
     </ClInclude>
     <ClInclude Include="Collision\CollisionManager.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Common\CSVParser.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Common\EngineMath.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Collision</Filter>
     </ClInclude>
     <ClInclude Include="Common\Matrix.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Common</Filter>
     </ClInclude>
     <ClInclude Include="Common\Vector2D.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Common</Filter>
     </ClInclude>
     <ClInclude Include="Common\Vector3D.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Common</Filter>
     </ClInclude>
     <ClInclude Include="Common\Vector4D.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\CSVParser.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\EngineMath.h">
+      <Filter>Common</Filter>
     </ClInclude>
     <ClInclude Include="Component\CameraComponent.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Component</Filter>
     </ClInclude>
     <ClInclude Include="Component\ColliderBox2D.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Component</Filter>
     </ClInclude>
     <ClInclude Include="Component\ColliderCircle.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Component</Filter>
     </ClInclude>
     <ClInclude Include="Component\ColliderComponent.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Component</Filter>
     </ClInclude>
     <ClInclude Include="Component\Component.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Component</Filter>
     </ClInclude>
     <ClInclude Include="Component\SceneComponent.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Component</Filter>
     </ClInclude>
     <ClInclude Include="Component\SpriteComponent.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Component</Filter>
     </ClInclude>
     <ClInclude Include="Component\Transform.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Component</Filter>
     </ClInclude>
     <ClInclude Include="Core\Device.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\Engine.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Core\Flag.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Engine.h">
+      <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Core\GameInfo.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Core\PathManager.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Core\Timer.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Input\InputManager.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Object\CameraObject.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Object\GameObject.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Render\BlendState.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Render\RenderManager.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Render\RenderState.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Render\RenderStateManager.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Shader\ConstantBuffer.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Shader\Shader.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="World\CameraManager.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>Input</Filter>
     </ClInclude>
     <ClInclude Include="World\Scene.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>World</Filter>
     </ClInclude>
     <ClInclude Include="World\SceneManager.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>World</Filter>
     </ClInclude>
     <ClInclude Include="World\SceneMode.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>World</Filter>
+    </ClInclude>
+    <ClInclude Include="World\CameraManager.h">
+      <Filter>World</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader\ConstantBuffer.h">
+      <Filter>Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader\Shader.h">
+      <Filter>Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="Render\BlendState.h">
+      <Filter>Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Render\RenderManager.h">
+      <Filter>Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Render\RenderState.h">
+      <Filter>Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Render\RenderStateManager.h">
+      <Filter>Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Object\GameObject.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Object\CameraObject.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ThirdParty\imgui\imconfig.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ThirdParty\imgui\imgui.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ThirdParty\imgui\imgui_impl_dx11.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ThirdParty\imgui\imgui_impl_win32.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ThirdParty\imgui\imgui_internal.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ThirdParty\imgui\imstb_rectpack.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ThirdParty\imgui\imstb_textedit.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ThirdParty\imgui\imstb_truetype.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\ImGuiManager.h">
+      <Filter>Editor</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
