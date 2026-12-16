@@ -50,6 +50,11 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     if (!_renderManager->Initialize(_device->GetDevice(), _resourceManager.get()))
         return false;
 
+    // ImGuiManager Initialize (에디터 UI)
+    _imGuiManager = std::make_unique<ImGuiManager>();
+    if (!_imGuiManager->Initialize(_hWnd, _device->GetDevice(), _device->GetContext()))
+        return false;
+
     _isRun = true;
     return true;
 }
@@ -120,6 +125,7 @@ void Engine::Logic()
 {
     _timer->Update();
     _inputManager->Update();
+    _imGuiManager->Update();
     float dt = _timer->GetDeltaTime();
 
     if(_sceneManager->Update(dt))
@@ -138,11 +144,16 @@ void Engine::Render()
 
     _renderManager->Render(_device->GetContext(), scene->GetObjects(), *scene->GetCameraManager()->GetCurrentCamera());
 
+    _imGuiManager->Render();
+
     _device->Present();
 }
 
 LRESULT Engine::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
+    if (ImGuiManager::WndProcHandler(hWnd, message, wParam, lParam))
+        return true;
+
     switch (message)
     {
     case WM_DESTROY:

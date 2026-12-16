@@ -1,0 +1,57 @@
+#include "ImGuiManager.h"
+#include "imgui/imgui.h"
+#include "imgui/imgui_impl_win32.h"
+#include "imgui/imgui_impl_dx11.h"
+
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
+
+ImGuiManager::~ImGuiManager()
+{
+    ImGui_ImplDX11_Shutdown();
+    ImGui_ImplWin32_Shutdown();
+    ImGui::DestroyContext();
+}
+
+bool ImGuiManager::Initialize(HWND hWnd, ID3D11Device* device, ID3D11DeviceContext* context)
+{
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    ImGui::StyleColorsDark();
+    if (!ImGui_ImplWin32_Init(hWnd))
+        return false;
+    if (!ImGui_ImplDX11_Init(device, context))
+        return false;
+    return true;
+}
+
+void ImGuiManager::Update()
+{
+    ImGui_ImplDX11_NewFrame();
+    ImGui_ImplWin32_NewFrame();
+    ImGui::NewFrame();
+    if(ImGui::BeginMainMenuBar())
+    {
+        if(ImGui::BeginMenu("Window"))
+        {
+            ImGui::MenuItem("ImGui Demo", nullptr, &_showDemo);
+            ImGui::EndMenu();
+        }
+        ImGui::EndMainMenuBar();
+    }
+    // 화면 전체를 Docking 영역으로 (가운데는 투명하게 비워 게임이 보이게)
+    ImGui::DockSpaceOverViewport(0, nullptr, ImGuiDockNodeFlags_PassthruCentralNode);
+    if(_showDemo)
+        ImGui::ShowDemoWindow(&_showDemo);
+    ImGui::Render(); // 그릴 데이터 확정 (화면에 그리는 건 Render 에서)
+}
+
+void ImGuiManager::Render()
+{
+    ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+}
+
+bool ImGuiManager::WndProcHandler(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    return ImGui_ImplWin32_WndProcHandler(hWnd, message, wParam, lParam);
+}

@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Dear ImGui 창 배치 (개인 설정)
+imgui.ini
