@@ -1,6 +1,8 @@
 #include "Engine.h"
 #include <objbase.h>
 
+bool Engine::_isRun = false;
+
 bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int width, unsigned int height)
 {
     CoInitializeEx(nullptr, COINIT_MULTITHREADED);
