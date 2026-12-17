@@ -47,8 +47,10 @@ void ImGuiManager::Update()
     // 화면 전체를 Docking 영역으로 (가운데는 투명하게 비워 게임이 보이게)
     ImGui::DockSpaceOverViewport(0, nullptr, ImGuiDockNodeFlags_PassthruCentralNode);
     for (auto& window : _windows)
+    {
         if (window->IsOpen())
             window->Draw();
+    }
     if(_showDemo)
         ImGui::ShowDemoWindow(&_showDemo);
     ImGui::Render(); // 그릴 데이터 확정 (화면에 그리는 건 Render 에서)

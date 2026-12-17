@@ -1,29 +1,45 @@
 #include "CollisionManager.h"
 #include "../Common/CSVParser.h"
+#include "../Core/Log.h"
 
 bool CollisionManager::LoadProfile(const std::filesystem::path& filePath)
 {
     CSVParser parser;
     if(!parser.Load(filePath))
+    {
+        Log::Error("Collision Profile File Load Failed : " + filePath.string());
         return false;
+    }
 
     // 머리글 : Profile, Channel, ChannelName1, ChannelName2, ChannelName3, ... (열 순서 = 채널 번호)
     const std::vector<std::string>& labels = parser.GetLabels();
     for(size_t i = 2; i < labels.size(); ++i)
         if(!CreateChannel(labels[i]))
+        {
+            Log::Error("Collision Channel Create Failed (duplicate or over 32) : " + labels[i]);
             return false;
+        }
 
-    // 행(row) : 프로필 이름, 속한 채널, 채널별 collision / ignore
+    // 행(row) : 프로필 이름, 속한 채널, 채널별 Collision / Ignore
     for(const std::vector<std::string>& row : parser.GetRows())
     {
         if(row.size() != labels.size())
+        {
+            Log::Error("Collision Profile Column Count Mismatch : " + row[0]);
             return false; // 칸 수가 머리글과 다름
+        }
         if(!CreateProfile(row[0], row[1]))
+        {
+            Log::Error("Collision Profile Create Failed(duplicate name or unknown channel) : " + row[0]);
             return false;
+        }
         for(size_t i = 2; i < row.size(); ++i)
         {
             if(row[i] != "Collision" && row[i] != "Ignore")
+            {
+                Log::Error("Collision State must be Collision or Ignore : " + row[0] + " / " + labels[i] + " = " + row[i]);
                 return false; // 오타 예방
+            }
             SetCollisionState(row[0], labels[i], row[i] == "Collision");
         }
     }
@@ -79,6 +95,9 @@ CollisionProfile* CollisionManager::FindProfile(const std::string& name)
 {
     auto iterator = _profiles.find(name);
     if (iterator == _profiles.end())
+    {
+        Log::Warning("Collision Profile Not Found : " + name);
         return nullptr;
+    }
     return &iterator->second;
 }
