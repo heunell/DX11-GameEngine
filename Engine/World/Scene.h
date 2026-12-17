@@ -40,11 +40,12 @@ public:
 	}
 
 	template<typename T>
-	T* CreateGameObject()
+	T* CreateGameObject(const std::string& name)
 	{
 		static_assert(std::is_base_of<GameObject, T>::value, "T는 GameObject를 상속해야합니다.");
 		auto object = std::make_unique<T>();
 		T*   raw    = object.get();
+		object->SetName(name);
 		if (!object->Initialize())
 			return nullptr;
 		_objects.push_back(std::move(object));

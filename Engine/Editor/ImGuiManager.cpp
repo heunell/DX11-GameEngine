@@ -1,5 +1,7 @@
 #include "ImGuiManager.h"
 #include "ConsoleWindow.h"
+#include "HierarchyWindow.h"
+#include "../Core/Engine.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_impl_win32.h"
 #include "imgui/imgui_impl_dx11.h"
@@ -13,16 +15,17 @@ ImGuiManager::~ImGuiManager()
     ImGui::DestroyContext();
 }
 
-bool ImGuiManager::Initialize(HWND hWnd, ID3D11Device* device, ID3D11DeviceContext* context)
+bool ImGuiManager::Initialize(Engine* engine)
 {
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
     ImGui::StyleColorsDark();
-    if (!ImGui_ImplWin32_Init(hWnd))
+    if (!ImGui_ImplWin32_Init(engine->GetHWnd()))
         return false;
-    if (!ImGui_ImplDX11_Init(device, context))
+    if (!ImGui_ImplDX11_Init(engine->GetDevice()->GetDevice(),engine->GetDevice()->GetContext()))
         return false;
+    _windows.push_back(std::make_unique<HierarchyWindow>(engine));
     _windows.push_back(std::make_unique<ConsoleWindow>());
     return true;
 }

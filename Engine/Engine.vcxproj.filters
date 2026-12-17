@@ -189,6 +189,9 @@
     <ClCompile Include="Editor\ConsoleWindow.cpp">
       <Filter>Editor</Filter>
     </ClCompile>
+    <ClCompile Include="Editor\HierarchyWindow.cpp">
+      <Filter>Editor</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Animation\AnimationSequence2DData.h">
@@ -348,6 +351,9 @@
       <Filter>Editor</Filter>
     </ClInclude>
     <ClInclude Include="Editor\ConsoleWindow.h">
+      <Filter>Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\HierarchyWindow.h">
       <Filter>Editor</Filter>
     </ClInclude>
   </ItemGroup>

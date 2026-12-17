@@ -178,6 +178,7 @@
     <ClCompile Include="Core\Timer.cpp" />
     <ClCompile Include="Editor\ConsoleWindow.cpp" />
     <ClCompile Include="Editor\EditorWindow.cpp" />
+    <ClCompile Include="Editor\HierarchyWindow.cpp" />
     <ClCompile Include="Editor\ImGuiManager.cpp" />
     <ClCompile Include="Input\InputManager.cpp" />
     <ClCompile Include="Object\CameraObject.cpp" />
@@ -232,6 +233,7 @@
     <ClInclude Include="Core\Timer.h" />
     <ClInclude Include="Editor\ConsoleWindow.h" />
     <ClInclude Include="Editor\EditorWindow.h" />
+    <ClInclude Include="Editor\HierarchyWindow.h" />
     <ClInclude Include="Editor\ImGuiManager.h" />
     <ClInclude Include="Input\InputManager.h" />
     <ClInclude Include="Object\CameraObject.h" />
