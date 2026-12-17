@@ -2,16 +2,16 @@
 #include "EditorWindow.h"
 
 class Engine;
-class GameObject;
+class ImGuiManager;
 
 class HierarchyWindow : public EditorWindow
 {
 public:
-	HierarchyWindow(Engine* engine) : EditorWindow("Hierarchy"), _engine(engine) {}
+	HierarchyWindow(Engine* engine, ImGuiManager* manager) : EditorWindow("Hierarchy"), _engine(engine), _manager(manager) {}
 
 private:
-	Engine*		_engine	  = nullptr;
-	GameObject* _selected = nullptr;
+	Engine*		  _engine  = nullptr;
+	ImGuiManager* _manager = nullptr;
 
 public:
 	void Draw() override;

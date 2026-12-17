@@ -3,6 +3,7 @@
 #include "EditorWindow.h"
 
 class Engine;
+class GameObject;
 
 class ImGuiManager
 {
@@ -15,10 +16,19 @@ public:
 	ImGuiManager& operator = (ImGuiManager&&)	   = delete;
 
 private:
-    bool _showDemo = false;
+    bool        _showDemo = false;
+	Engine*     _engine   = nullptr;
+	GameObject* _selected = nullptr;
 
 private:
 	std::vector<std::unique_ptr<EditorWindow>> _windows;
+
+private:
+	void ValidateSelection();
+
+public:
+	GameObject* GetSelected() const;
+	void        SetSelected(GameObject* object);
 
 public:
 	bool Initialize(Engine* engine);
