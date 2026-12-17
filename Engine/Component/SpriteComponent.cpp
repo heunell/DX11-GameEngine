@@ -55,6 +55,11 @@ AnimationSequence2DInstance* SpriteComponent::CreateAnimation()
     return _animation.get();
 }
 
+AnimationSequence2DInstance* SpriteComponent::GetAnimation() const
+{
+    return _animation.get();
+}
+
 void SpriteComponent::Update(float deltaTime)
 {
     if (!_animation)
@@ -80,4 +85,9 @@ const Vector2& SpriteComponent::GetStartUV() const
 const Vector2& SpriteComponent::GetEndUV() const
 {
     return _endUV;
+}
+
+const Vector2& SpriteComponent::GetSize() const
+{
+    return _size;
 }

@@ -2,6 +2,8 @@
 #include "EditorWindow.h"
 
 class ImGuiManager;
+class SpriteComponent;
+class CameraComponent;
 
 class InspectorWindow : public EditorWindow
 {
@@ -10,6 +12,10 @@ public:
 
 private:
 	ImGuiManager* _manager = nullptr;
+
+private:
+	void DrawSprite(SpriteComponent* sprite);
+	void DrawCamera(CameraComponent* camera);
 
 public:
 	void Draw() override;

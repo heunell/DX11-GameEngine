@@ -30,8 +30,10 @@ public:
 	float GetSortY() const;
 
 	AnimationSequence2DInstance* CreateAnimation();
+	AnimationSequence2DInstance* GetAnimation() const;
 	void Update(float deltaTime) override;
-	const Vector2& GetStartUV() const;
-	const Vector2& GetEndUV() const;
+	const Vector2& GetStartUV()  const;
+	const Vector2& GetEndUV()    const;
+	const Vector2& GetSize()     const;
 };
 
