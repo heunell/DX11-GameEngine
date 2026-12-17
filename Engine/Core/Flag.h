@@ -281,3 +281,11 @@ enum class eSplitDir
 	Vertical,
 	Horizontal
 };
+
+enum class eLogLevel
+{
+	Info,
+	Warning,
+	Error,
+	Fatal,
+};

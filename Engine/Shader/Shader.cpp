@@ -1,4 +1,5 @@
 #include "Shader.h"
+#include "../Core/Log.h"
 
 bool Shader::Compile(const wchar_t* fileName, const char* entryName, const char* target, ID3DBlob** blob)
 {
@@ -10,8 +11,10 @@ bool Shader::Compile(const wchar_t* fileName, const char* entryName, const char*
 	Microsoft::WRL::ComPtr<ID3DBlob> errorBlob = nullptr;
 	if (FAILED(D3DCompileFromFile(fileName, nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, entryName, target, compileFlag, 0, blob, errorBlob.GetAddressOf())))
 	{
+		//if (errorBlob)
+		//	OutputDebugStringA((char*)errorBlob->GetBufferPointer());
 		if (errorBlob)
-			OutputDebugStringA((char*)errorBlob->GetBufferPointer());
+			Log::Error((char*)errorBlob->GetBufferPointer());
 		return false;
 	}
 	return true;
