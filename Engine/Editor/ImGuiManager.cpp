@@ -1,4 +1,5 @@
 #include "ImGuiManager.h"
+#include "ConsoleWindow.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_impl_win32.h"
 #include "imgui/imgui_impl_dx11.h"
@@ -22,6 +23,7 @@ bool ImGuiManager::Initialize(HWND hWnd, ID3D11Device* device, ID3D11DeviceConte
         return false;
     if (!ImGui_ImplDX11_Init(device, context))
         return false;
+    _windows.push_back(std::make_unique<ConsoleWindow>());
     return true;
 }
 
@@ -34,6 +36,9 @@ void ImGuiManager::Update()
     {
         if(ImGui::BeginMenu("Window"))
         {
+            for (auto& window : _windows)
+                ImGui::MenuItem(window->GetName().c_str(), nullptr, window->GetOpenFlag());
+            ImGui::Separator();
             ImGui::MenuItem("ImGui Demo", nullptr, &_showDemo);
             ImGui::EndMenu();
         }
@@ -41,6 +46,11 @@ void ImGuiManager::Update()
     }
     // 화면 전체를 Docking 영역으로 (가운데는 투명하게 비워 게임이 보이게)
     ImGui::DockSpaceOverViewport(0, nullptr, ImGuiDockNodeFlags_PassthruCentralNode);
+    for (auto& window : _windows)
+    {
+        if (window->IsOpen())
+            window->Draw();
+    }
     if(_showDemo)
         ImGui::ShowDemoWindow(&_showDemo);
     ImGui::Render(); // 그릴 데이터 확정 (화면에 그리는 건 Render 에서)

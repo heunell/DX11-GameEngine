@@ -1,4 +1,5 @@
 #include "Engine.h"
+#include "Log.h"
 #include <objbase.h>
 
 bool Engine::_isRun = false;
@@ -55,6 +56,7 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     if (!_imGuiManager->Initialize(_hWnd, _device->GetDevice(), _device->GetContext()))
         return false;
 
+    Log::Info("Engine Initialized");
     _isRun = true;
     return true;
 }

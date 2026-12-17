@@ -173,8 +173,11 @@
     <ClCompile Include="Component\Transform.cpp" />
     <ClCompile Include="Core\Device.cpp" />
     <ClCompile Include="Core\Engine.cpp" />
+    <ClCompile Include="Core\Log.cpp" />
     <ClCompile Include="Core\PathManager.cpp" />
     <ClCompile Include="Core\Timer.cpp" />
+    <ClCompile Include="Editor\ConsoleWindow.cpp" />
+    <ClCompile Include="Editor\EditorWindow.cpp" />
     <ClCompile Include="Editor\ImGuiManager.cpp" />
     <ClCompile Include="Input\InputManager.cpp" />
     <ClCompile Include="Object\CameraObject.cpp" />
@@ -224,8 +227,11 @@
     <ClInclude Include="Core\Engine.h" />
     <ClInclude Include="Core\Flag.h" />
     <ClInclude Include="Core\GameInfo.h" />
+    <ClInclude Include="Core\Log.h" />
     <ClInclude Include="Core\PathManager.h" />
     <ClInclude Include="Core\Timer.h" />
+    <ClInclude Include="Editor\ConsoleWindow.h" />
+    <ClInclude Include="Editor\EditorWindow.h" />
     <ClInclude Include="Editor\ImGuiManager.h" />
     <ClInclude Include="Input\InputManager.h" />
     <ClInclude Include="Object\CameraObject.h" />

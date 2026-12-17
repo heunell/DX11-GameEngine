@@ -1,5 +1,6 @@
 #include "ResourceManager.h"
 #include "../Core/PathManager.h"
+#include "../Core/Log.h"
 
 bool ResourceManager::Initialize(ID3D11Device* device, PathManager* pathManager)
 {
@@ -122,7 +123,10 @@ bool ResourceManager::LoadTexture(ID3D11Device* device, const std::string& name,
     std::filesystem::path fullPath = _pathManager->FindPath(pathName) / fileName;
     auto  texture = std::make_shared<Texture>();
     if (!texture->Initialize(device, fullPath.c_str()))
+    {
+        Log::Error("Texture Load Failed : " + fullPath.string());
         return false;
+    }
 
     _textures[name] = texture;
 
