@@ -39,6 +39,11 @@ void GameObject::SetLifeSpan(float lifeSpan)
 	_lifeSpan = lifeSpan;
 }
 
+void GameObject::SetName(const std::string& name)
+{
+	_name = name;
+}
+
 bool GameObject::IsActive() const
 {
 	return _isActive;
@@ -52,4 +57,9 @@ Transform* GameObject::GetTransform() const
 const std::vector<std::unique_ptr<Component>>& GameObject::GetComponents() const
 {
 	return _components;
+}
+
+const std::string& GameObject::GetName() const
+{
+	return _name;
 }

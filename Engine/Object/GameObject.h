@@ -18,17 +18,21 @@ private:
     void Register(std::unique_ptr<Component> component);
 
 private:
-    bool  _isActive = true;
-    float _lifeSpan = 0.0f;
+    bool        _isActive = true;
+    float       _lifeSpan = 0.0f;
+    std::string _name;
 
 public:
     virtual bool Initialize();
     void Update(float deltaTime); 
     void Destroy();
     void SetLifeSpan(float lifeSpan);
+    void SetName(const std::string& name);
     bool IsActive() const;
     Transform* GetTransform() const;
     const std::vector<std::unique_ptr<Component>>& GetComponents() const;
+    const std::string& GetName() const;
+
 public:
     template <typename T>
     T* CreateComponent()

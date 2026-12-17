@@ -53,7 +53,7 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
 
     // ImGuiManager Initialize (에디터 UI)
     _imGuiManager = std::make_unique<ImGuiManager>();
-    if (!_imGuiManager->Initialize(_hWnd, _device->GetDevice(), _device->GetContext()))
+    if (!_imGuiManager->Initialize(this))
         return false;
 
     Log::Info("Engine Initialized");

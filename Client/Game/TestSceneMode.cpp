@@ -12,7 +12,7 @@ bool TestSceneMode::Initialize()
     ID3D11Device*     device           = _engine->GetDevice()->GetDevice();
 
     // 사각형 2개
-    _leftObj = _scene->CreateGameObject<GameObject>();
+    _leftObj = _scene->CreateGameObject<GameObject>("LeftBox");
     auto* leftSprite = _leftObj->CreateComponent<SpriteComponent>();
     leftSprite->SetMesh(resourceManager->GetMesh("Quad"));
     leftSprite->SetShader(resourceManager->GetShader("ColorShader"));
@@ -24,7 +24,7 @@ bool TestSceneMode::Initialize()
     leftCollider->SetSize(200.0f, 200.0f);
     leftCollider->SetProfile(collisionManager->FindProfile("Player"));
 
-    _rightObj = _scene->CreateGameObject<GameObject>();
+    _rightObj = _scene->CreateGameObject<GameObject>("RightBox");
     auto* rightSprite = _rightObj->CreateComponent<SpriteComponent>();
     rightSprite->SetMesh(resourceManager->GetMesh("Quad"));
     rightSprite->SetShader(resourceManager->GetShader("ColorShader"));
@@ -46,7 +46,7 @@ bool TestSceneMode::Initialize()
     sequence->AddFrame(Vector2( 0.0f, 50.0f), Vector2(50.0f, 50.0f));
     sequence->AddFrame(Vector2(50.0f, 50.0f), Vector2(50.0f, 50.0f));
 
-    auto  spriteObj = _scene->CreateGameObject<GameObject>();
+    auto  spriteObj = _scene->CreateGameObject<GameObject>("Cat");
     auto* sprite = spriteObj->CreateComponent<SpriteComponent>();
     sprite->SetMesh(resourceManager->GetMesh("SpriteQuad"));
     sprite->SetShader(resourceManager->GetShader("SpriteShader"));
@@ -67,7 +67,7 @@ bool TestSceneMode::Initialize()
     for (int i = 0; i < 4; ++i)
         numberSequence->AddFrame(Vector2(i * 32.0f, 0.0f), Vector2(32.0f, 32.0f));
 
-    auto  numberObj = _scene->CreateGameObject<GameObject>();
+    auto  numberObj = _scene->CreateGameObject<GameObject>("Number");
     auto* numberSprite = numberObj->CreateComponent<SpriteComponent>();
     numberSprite->SetMesh(resourceManager->GetMesh("SpriteQuad"));
     numberSprite->SetShader(resourceManager->GetShader("SpriteShader"));
@@ -81,7 +81,7 @@ bool TestSceneMode::Initialize()
     numberCollider->SetRadius(16.0f);
 
     // 카메라
-    auto* cameraObject = _scene->CreateGameObject<CameraObject>();
+    auto* cameraObject = _scene->CreateGameObject<CameraObject>("MainCamera");
     _camera = cameraObject->GetCamera();
     _camera->Initialize(_engine->GetWidth(), _engine->GetHeight());
     _scene->GetCameraManager()->SetCurrentCamera(_camera);

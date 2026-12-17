@@ -2,6 +2,8 @@
 #include "../Core/GameInfo.h"
 #include "EditorWindow.h"
 
+class Engine;
+
 class ImGuiManager
 {
 public:
@@ -19,7 +21,7 @@ private:
 	std::vector<std::unique_ptr<EditorWindow>> _windows;
 
 public:
-	bool Initialize(HWND hWnd, ID3D11Device* device, ID3D11DeviceContext* context);
+	bool Initialize(Engine* engine);
 	void Update();
 	void Render();
 
