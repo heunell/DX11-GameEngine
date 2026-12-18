@@ -1,5 +1,6 @@
 #include "InspectorWindow.h"
 #include "ImGuiManager.h"
+#include "../Core/Engine.h"
 #include "../Object/GameObject.h"
 #include "../Component/SpriteComponent.h"
 #include "../Component/CameraComponent.h"
@@ -110,7 +111,17 @@ void InspectorWindow::DrawCollider(ColliderComponent* collider)
 		if (ImGui::DragFloat("Radius", &radius, 0.5f))
 			circle->SetRadius(radius);
 	}
+	// Profile Select (None = 모두 충돌)
+	CollisionManager* collisionManager = _engine->GetCollisionManager();
 	const CollisionProfile* profile = collider->GetProfile();
-	ImGui::Text("Profile   %s", profile ? profile->Name.c_str() : "None (collide all)");
+	if (ImGui::BeginCombo("Profile", profile ? profile->Name.c_str() : "None"))
+	{
+		if (ImGui::Selectable("None", !profile))
+			collider->SetProfile(nullptr);
+		for (const auto& [name, item] : collisionManager->GetProfiles())
+			if (ImGui::Selectable(name.c_str(), profile == &item))
+				collider->SetProfile(collisionManager->FindProfile(name));
+		ImGui::EndCombo();
+	}
 	ImGui::Text("Colliding %s", collider->IsColliding() ? "Yes" : "No");
 }

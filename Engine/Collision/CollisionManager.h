@@ -23,4 +23,5 @@ public:
 	bool SetCollisionState(const std::string& profileName, const std::string& channelName, bool collision);
 	int  FindChannel(const std::string& name) const; // 없으면 -1
 	CollisionProfile* FindProfile(const std::string& name);
+	const std::unordered_map<std::string, CollisionProfile>& GetProfiles() const;
 };

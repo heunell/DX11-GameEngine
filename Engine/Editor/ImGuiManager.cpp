@@ -50,7 +50,7 @@ bool ImGuiManager::Initialize(Engine* engine)
     if (!ImGui_ImplDX11_Init(engine->GetDevice()->GetDevice(),engine->GetDevice()->GetContext()))
         return false;
     _windows.push_back(std::make_unique<HierarchyWindow>(engine, this));
-    _windows.push_back(std::make_unique<InspectorWindow>(this));
+    _windows.push_back(std::make_unique<InspectorWindow>(engine, this));
     _windows.push_back(std::make_unique<ConsoleWindow>());
     return true;
 }

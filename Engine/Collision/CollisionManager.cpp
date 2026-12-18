@@ -101,3 +101,8 @@ CollisionProfile* CollisionManager::FindProfile(const std::string& name)
     }
     return &iterator->second;
 }
+
+const std::unordered_map<std::string, CollisionProfile>& CollisionManager::GetProfiles() const
+{
+    return _profiles;
+}

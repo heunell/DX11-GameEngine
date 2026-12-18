@@ -1,6 +1,7 @@
 #pragma once
 #include "EditorWindow.h"
 
+class Engine;
 class ImGuiManager;
 class Transform;
 class SceneComponent;
@@ -11,9 +12,10 @@ class ColliderComponent;
 class InspectorWindow : public EditorWindow
 {
 public:
-	InspectorWindow(ImGuiManager* manager) : EditorWindow("Inspector"), _manager(manager) {}
+	InspectorWindow(Engine* engine, ImGuiManager* manager) : EditorWindow("Inspector"), _engine(engine), _manager(manager) {}
 
 private:
+	Engine*		  _engine  = nullptr;
 	ImGuiManager* _manager = nullptr;
 
 private:
