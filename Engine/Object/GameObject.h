@@ -30,6 +30,7 @@ public:
     void SetName(const std::string& name);
     bool IsActive() const;
     Transform* GetTransform() const;
+    SceneComponent* GetRoot() const;
     const std::vector<std::unique_ptr<Component>>& GetComponents() const;
     const std::string& GetName() const;
 

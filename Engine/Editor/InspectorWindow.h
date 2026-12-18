@@ -2,6 +2,8 @@
 #include "EditorWindow.h"
 
 class ImGuiManager;
+class Transform;
+class SceneComponent;
 class SpriteComponent;
 class CameraComponent;
 class ColliderComponent;
@@ -15,9 +17,11 @@ private:
 	ImGuiManager* _manager = nullptr;
 
 private:
-	void DrawSprite(SpriteComponent*     sprite);
-	void DrawCamera(CameraComponent*     camera);
-	void DrawCollider(ColliderComponent* collider);
+	void DrawTransform(Transform*			transform);
+	void DrawLocalTransform(SceneComponent* component);
+	void DrawSprite(SpriteComponent*		sprite);
+	void DrawCamera(CameraComponent*		camera);
+	void DrawCollider(ColliderComponent*	collider);
 
 public:
 	void Draw() override;

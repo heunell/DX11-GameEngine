@@ -26,17 +26,7 @@ void InspectorWindow::Draw()
 	ImGui::Separator();
 	Transform* transform = selected->GetTransform();
 	if (transform && ImGui::CollapsingHeader("Transform", ImGuiTreeNodeFlags_DefaultOpen))
-	{
-		Vector3 position = transform->GetPosition();
-		if (ImGui::DragFloat3("Position", &position.x))
-			transform->SetPosition(position.x, position.y, position.z);
-		Vector3 rotation = transform->GetRotation();
-		if (ImGui::DragFloat3("Rotation", &rotation.x))
-			transform->SetRotation(rotation.x, rotation.y, rotation.z);
-		Vector3 scale = transform->GetScale();
-		if (ImGui::DragFloat3("Scale", &scale.x, 0.01f))
-			transform->SetScale(scale.x, scale.y, scale.z);
-	}
+		DrawTransform(transform);
 	// Component Inspector
 	for (const std::unique_ptr<Component>& component : selected->GetComponents())
 	{
@@ -54,10 +44,33 @@ void InspectorWindow::Draw()
 	ImGui::End();
 }
 
+void InspectorWindow::DrawTransform(Transform* transform)
+{
+	Vector3 position = transform->GetPosition();
+	if (ImGui::DragFloat3("Position", &position.x))
+		transform->SetPosition(position.x, position.y, position.z);
+	Vector3 rotation = transform->GetRotation();
+	if (ImGui::DragFloat3("Rotation", &rotation.x))
+		transform->SetRotation(rotation.x, rotation.y, rotation.z);
+	Vector3 scale = transform->GetScale();
+	if (ImGui::DragFloat3("Scale", &scale.x, 0.01f))
+		transform->SetScale(scale.x, scale.y, scale.z);
+}
+
+void InspectorWindow::DrawLocalTransform(SceneComponent* component)
+{
+	if (component == _manager->GetSelected()->GetRoot())
+		return;
+	ImGui::TextDisabled("Local Transform (relative to parent)");
+	DrawTransform(component->GetTransform());
+	ImGui::Separator();
+}
+
 void InspectorWindow::DrawSprite(SpriteComponent* sprite)
 {
 	if (!ImGui::CollapsingHeader("Sprite", ImGuiTreeNodeFlags_DefaultOpen))
 		return;
+	DrawLocalTransform(sprite);
 	Vector2 size = sprite->GetSize();
 	if (sprite->GetAnimation())
 		ImGui::Text("Size %.0f x %.0f (animation frame)", size.x, size.y);
@@ -73,6 +86,7 @@ void InspectorWindow::DrawCamera(CameraComponent* camera)
 {
 	if (!ImGui::CollapsingHeader("Camera", ImGuiTreeNodeFlags_DefaultOpen))
 		return;
+	DrawLocalTransform(camera);
 	float zoom = camera->GetZoom();
 	if (ImGui::DragFloat("Zoom", &zoom, 0.01f, 0.1f, 10.0f))
 		camera->SetZoom(zoom);
@@ -82,6 +96,7 @@ void InspectorWindow::DrawCollider(ColliderComponent* collider)
 {
 	if (!ImGui::CollapsingHeader("Collider", ImGuiTreeNodeFlags_DefaultOpen))
 		return;
+	DrawLocalTransform(collider);
 	// Size Of Shape
 	if (ColliderBox2D* box = dynamic_cast<ColliderBox2D*>(collider))
 	{
