@@ -57,3 +57,8 @@ bool ColliderComponent::CanCollide(const ColliderComponent* other) const
     bool otherToThis = (other->_profile->CollisionMask & (1u << _profile->Channel)) != 0;
     return thisToOther && otherToThis; // 한쪽이라도 무시한다면 무시하게 (unreal 방식)
 }
+
+const CollisionProfile* ColliderComponent::GetProfile() const
+{
+    return _profile;
+}

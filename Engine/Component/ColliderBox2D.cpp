@@ -38,3 +38,8 @@ Matrix ColliderBox2D::GetRenderMatrix() const
     size.Scaling(_size);
     return size * GetWorldMatrix();
 }
+
+const Vector2& ColliderBox2D::GetSize() const
+{
+    return _size;
+}

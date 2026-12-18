@@ -11,5 +11,9 @@ public:
 	CircleInfo GetInfo() const;
 	bool Collide(ColliderComponent* other) override;
 	Matrix GetRenderMatrix() const override;
+
+public:
+	// Inspector
+	float GetRadius() const;
 };
 

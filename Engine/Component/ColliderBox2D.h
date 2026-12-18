@@ -12,5 +12,9 @@ public:
 	Box2DInfo GetInfo() const;
 	bool      Collide(ColliderComponent* other) override;
 	Matrix    GetRenderMatrix() const override;
+
+public:
+	// Inspector
+	const Vector2& GetSize() const;
 };
 

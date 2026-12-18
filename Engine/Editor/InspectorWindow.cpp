@@ -3,6 +3,8 @@
 #include "../Object/GameObject.h"
 #include "../Component/SpriteComponent.h"
 #include "../Component/CameraComponent.h"
+#include "../Component/ColliderBox2D.h"
+#include "../Component/ColliderCircle.h"
 #include "imgui/imgui.h"
 #include <typeinfo>
 
@@ -35,6 +37,7 @@ void InspectorWindow::Draw()
 		if (ImGui::DragFloat3("Scale", &scale.x, 0.01f))
 			transform->SetScale(scale.x, scale.y, scale.z);
 	}
+	// Component Inspector
 	for (const std::unique_ptr<Component>& component : selected->GetComponents())
 	{
 		ImGui::PushID(component.get());
@@ -42,6 +45,8 @@ void InspectorWindow::Draw()
 			DrawSprite(sprite);
 		else if (CameraComponent* camera = dynamic_cast<CameraComponent*>(component.get()))
 			DrawCamera(camera);
+		else if (ColliderComponent* collider = dynamic_cast<ColliderComponent*>(component.get()))
+			DrawCollider(collider);
 		else
 			ImGui::TextDisabled("%s", typeid(*component).name());
 		ImGui::PopID();
@@ -71,4 +76,26 @@ void InspectorWindow::DrawCamera(CameraComponent* camera)
 	float zoom = camera->GetZoom();
 	if (ImGui::DragFloat("Zoom", &zoom, 0.01f, 0.1f, 10.0f))
 		camera->SetZoom(zoom);
+}
+
+void InspectorWindow::DrawCollider(ColliderComponent* collider)
+{
+	if (!ImGui::CollapsingHeader("Collider", ImGuiTreeNodeFlags_DefaultOpen))
+		return;
+	// Size Of Shape
+	if (ColliderBox2D* box = dynamic_cast<ColliderBox2D*>(collider))
+	{
+		Vector2 size = box->GetSize();
+		if (ImGui::DragFloat2("Size", &size.x))
+			box->SetSize(size.x, size.y);
+	}
+	else if (ColliderCircle* circle = dynamic_cast<ColliderCircle*>(collider))
+	{
+		float radius = circle->GetRadius();
+		if (ImGui::DragFloat("Radius", &radius, 0.5f))
+			circle->SetRadius(radius);
+	}
+	const CollisionProfile* profile = collider->GetProfile();
+	ImGui::Text("Profile   %s", profile ? profile->Name.c_str() : "None (collide all)");
+	ImGui::Text("Colliding %s", collider->IsColliding() ? "Yes" : "No");
 }

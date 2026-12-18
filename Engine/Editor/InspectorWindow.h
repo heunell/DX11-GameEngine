@@ -4,6 +4,7 @@
 class ImGuiManager;
 class SpriteComponent;
 class CameraComponent;
+class ColliderComponent;
 
 class InspectorWindow : public EditorWindow
 {
@@ -14,8 +15,9 @@ private:
 	ImGuiManager* _manager = nullptr;
 
 private:
-	void DrawSprite(SpriteComponent* sprite);
-	void DrawCamera(CameraComponent* camera);
+	void DrawSprite(SpriteComponent*     sprite);
+	void DrawCamera(CameraComponent*     camera);
+	void DrawCollider(ColliderComponent* collider);
 
 public:
 	void Draw() override;

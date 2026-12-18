@@ -23,5 +23,9 @@ public:
 public:
 	virtual bool Collide(ColliderComponent* other) = 0; // 모양별로 판정
 	virtual Matrix GetRenderMatrix() const		   = 0; // 크기 * 월드 (디버그 출력, 판정 정보 공용)
+
+public:
+	// Inspector
+	const CollisionProfile* GetProfile() const;
 };
 
