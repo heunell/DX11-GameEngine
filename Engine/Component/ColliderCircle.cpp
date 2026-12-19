@@ -33,3 +33,8 @@ Matrix ColliderCircle::GetRenderMatrix() const
     size.Scaling(Vector2(_radius * 2.0f, _radius * 2.0f)); // 지름 (메시가 반지름 0.5)
     return size * GetWorldMatrix();
 }
+
+float ColliderCircle::GetRadius() const
+{
+    return _radius;
+}

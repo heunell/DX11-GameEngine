@@ -54,6 +54,11 @@ Transform* GameObject::GetTransform() const
 	return _root ? _root->GetTransform() : nullptr;
 }
 
+SceneComponent* GameObject::GetRoot() const
+{
+	return _root;
+}
+
 const std::vector<std::unique_ptr<Component>>& GameObject::GetComponents() const
 {
 	return _components;

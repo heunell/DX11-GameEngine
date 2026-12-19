@@ -1,4 +1,5 @@
 #include "HierarchyWindow.h"
+#include "ImGuiManager.h"
 #include "../Core/Engine.h"
 #include "imgui/imgui.h"
 
@@ -10,18 +11,14 @@ void HierarchyWindow::Draw()
 		return;
 	}
 	Scene* scene = _engine->GetSceneManager()->GetScene();
-	bool selectedFound = false;
+	GameObject* selected = _manager->GetSelected();
 	for (const std::unique_ptr<GameObject>& object : scene->GetObjects())
 	{
 		GameObject* raw = object.get();
 		ImGui::PushID(raw);
-		if (ImGui::Selectable(raw->GetName().c_str(), raw == _selected))
-			_selected = raw;
+		if (ImGui::Selectable(raw->GetName().c_str(), raw == selected))
+			_manager->SetSelected(raw);
 		ImGui::PopID();
-		if (raw == _selected)
-			selectedFound = true;
 	}
-	if (!selectedFound)
-		_selected = nullptr;
 	ImGui::End();
 }

@@ -1,6 +1,7 @@
 #include "ImGuiManager.h"
 #include "ConsoleWindow.h"
 #include "HierarchyWindow.h"
+#include "InspectorWindow.h"
 #include "../Core/Engine.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_impl_win32.h"
@@ -15,8 +16,31 @@ ImGuiManager::~ImGuiManager()
     ImGui::DestroyContext();
 }
 
+void ImGuiManager::ValidateSelection()
+{
+    if (!_selected)
+        return;
+    for (const std::unique_ptr<GameObject>& object : _engine->GetSceneManager()->GetScene()->GetObjects())
+    {
+        if (object.get() == _selected)
+            return;
+    }
+    _selected = nullptr;
+}
+
+GameObject* ImGuiManager::GetSelected() const
+{
+    return _selected;
+}
+
+void ImGuiManager::SetSelected(GameObject* object)
+{
+    _selected = object;
+}
+
 bool ImGuiManager::Initialize(Engine* engine)
 {
+    _engine = engine;
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
@@ -25,7 +49,8 @@ bool ImGuiManager::Initialize(Engine* engine)
         return false;
     if (!ImGui_ImplDX11_Init(engine->GetDevice()->GetDevice(),engine->GetDevice()->GetContext()))
         return false;
-    _windows.push_back(std::make_unique<HierarchyWindow>(engine));
+    _windows.push_back(std::make_unique<HierarchyWindow>(engine, this));
+    _windows.push_back(std::make_unique<InspectorWindow>(engine, this));
     _windows.push_back(std::make_unique<ConsoleWindow>());
     return true;
 }
@@ -35,6 +60,7 @@ void ImGuiManager::Update()
     ImGui_ImplDX11_NewFrame();
     ImGui_ImplWin32_NewFrame();
     ImGui::NewFrame();
+    ValidateSelection();
     if(ImGui::BeginMainMenuBar())
     {
         if(ImGui::BeginMenu("Window"))
