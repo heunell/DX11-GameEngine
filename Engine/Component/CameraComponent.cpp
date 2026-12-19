@@ -27,6 +27,13 @@ void CameraComponent::Initialize(unsigned int width, unsigned int height, eCamer
     CreateProjectionMatrix();
 }
 
+void CameraComponent::SetSize(unsigned int width, unsigned int height)
+{
+    _width  = (float)width;
+    _height = (float)height;
+    CreateProjectionMatrix();
+}
+
 void CameraComponent::SetZoom(float zoom)
 {
     if (zoom <= 0.0f)

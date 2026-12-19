@@ -2,6 +2,7 @@
 #include "ConsoleWindow.h"
 #include "HierarchyWindow.h"
 #include "InspectorWindow.h"
+#include "ViewportWindow.h"
 #include "../Core/Engine.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_impl_win32.h"
@@ -49,6 +50,7 @@ bool ImGuiManager::Initialize(Engine* engine)
         return false;
     if (!ImGui_ImplDX11_Init(engine->GetDevice()->GetDevice(),engine->GetDevice()->GetContext()))
         return false;
+    _windows.push_back(std::make_unique<ViewportWindow>(engine));
     _windows.push_back(std::make_unique<HierarchyWindow>(engine, this));
     _windows.push_back(std::make_unique<InspectorWindow>(engine, this));
     _windows.push_back(std::make_unique<ConsoleWindow>());

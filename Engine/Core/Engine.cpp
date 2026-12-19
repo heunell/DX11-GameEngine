@@ -53,6 +53,11 @@ bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int widt
     if (!_renderManager->Initialize(_device->GetDevice(), _resourceManager.get()))
         return false;
 
+    // Viewport RenderTarget
+    _viewportTarget = std::make_unique<RenderTarget>();
+    if (!_viewportTarget->Initialize(_device->GetDevice(), _width, _height))
+        return false;
+
     // ImGuiManager Initialize (에디터 UI)
     _imGuiManager = std::make_unique<ImGuiManager>();
     if (!_imGuiManager->Initialize(this))
@@ -149,13 +154,24 @@ void Engine::Logic()
 
 void Engine::Render()
 {
-    _device->ClearBackBuffer(_clearColor);
+    ID3D11DeviceContext* context = _device->GetContext();
+
+    _viewportTarget->Bind(context);
+
+    _viewportTarget->Clear(context, _clearColor);
 
     _resourceManager->SetSampler(_device->GetContext(), "PointClamp", 0);
 
     Scene* scene = _sceneManager->GetScene();
 
-    _renderManager->Render(_device->GetContext(), scene->GetObjects(), *scene->GetCameraManager()->GetCurrentCamera());
+    CameraComponent* camera = scene->GetCameraManager()->GetCurrentCamera();
+    camera->SetSize(_viewportTarget->GetWidth(), _viewportTarget->GetHeight());
+
+    _renderManager->Render(context, scene->GetObjects(), *camera);
+
+    _device->BindBackBuffer();
+
+    _device->ClearBackBuffer(_clearColor);
 
     _imGuiManager->Render();
 

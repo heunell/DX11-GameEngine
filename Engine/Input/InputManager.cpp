@@ -16,7 +16,7 @@ void InputManager::Update()
 	POINT point;
 	GetCursorPos(&point);
 	ScreenToClient(_hWnd, &point);
-	_mousePos = Vector2(point.x - _width * 0.5f, _height * 0.5f - point.y);
+	_mousePos = Vector2(point.x - _left - _width * 0.5f, _top + _height * 0.5f - point.y);
 
 	// 이 창이 포커스가 아니면 전부 "안 눌림" (GetAsyncKeyState 는 다른 창에서도 읽히니까)
 	if (GetForegroundWindow() != _hWnd)
@@ -28,4 +28,12 @@ void InputManager::Update()
 	// 키보드와 마우스 버튼은 같은 방식 (VK_LBUTTON도 키 코드)
 	for (int i = 0; i < 256; ++i)
 		_currKeys[i] = (GetAsyncKeyState(i) & 0x8000) != 0;
+}
+
+void InputManager::SetViewArea(float left, float top, float width, float height)
+{
+	_left = left;
+	_top = top;
+	_width = width;
+	_height = height;
 }

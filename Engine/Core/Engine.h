@@ -6,6 +6,7 @@
 #include "PathManager.h"
 #include "../Asset/ResourceManager.h"
 #include "../Render/RenderManager.h"
+#include "../Render/RenderTarget.h"
 #include "../Input/InputManager.h"
 #include "../World/SceneManager.h"
 #include "../Collision/CollisionManager.h"
@@ -14,21 +15,21 @@
 class Engine
 {
 public:
-	Engine() = default;
+	Engine()  = default;
 	~Engine() = default;
-	Engine(const Engine&) = delete;
-	Engine(Engine&&) = delete;
+	Engine(const Engine&)              = delete;
+	Engine(Engine&&)	               = delete;
 	Engine& operator = (const Engine&) = delete;
-	Engine& operator = (Engine&&) = delete;
+	Engine& operator = (Engine&&)	   = delete;
 
 private:
-	HINSTANCE	 _hInst = nullptr;
-	HWND		 _hWnd = nullptr;
+	HINSTANCE	 _hInst          = nullptr;
+	HWND		 _hWnd           = nullptr;
 	wchar_t      _className[256] = {};
 	wchar_t      _titleName[256] = {};
-	unsigned int _width = 0;
-	unsigned int _height = 0;
-	float		 _clearColor[4] = { 0.1f, 0.2f, 0.4f, 1.f };
+	unsigned int _width          = 0;
+	unsigned int _height         = 0;
+	float		 _clearColor[4]  = { 0.1f, 0.2f, 0.4f, 1.f };
 
 	std::unique_ptr<Device>           _device           = nullptr;
 	std::unique_ptr<Timer>            _timer            = nullptr;
@@ -36,6 +37,7 @@ private:
 	std::unique_ptr<InputManager>     _inputManager     = nullptr;
 	std::unique_ptr<ResourceManager>  _resourceManager  = nullptr;
 	std::unique_ptr<RenderManager>    _renderManager    = nullptr;
+	std::unique_ptr<RenderTarget>     _viewportTarget   = nullptr;
 	std::unique_ptr<SceneManager>     _sceneManager     = nullptr;
 	std::unique_ptr<CollisionManager> _collisionManager = nullptr;
 	std::unique_ptr<ImGuiManager>	  _imGuiManager		= nullptr;
@@ -56,6 +58,7 @@ public:
 	InputManager*     GetInputManager()     const { return _inputManager.get(); }
 	SceneManager*     GetSceneManager()     const { return _sceneManager.get(); }
 	CollisionManager* GetCollisionManager() const { return _collisionManager.get(); }
+	RenderTarget*	  GetViewportTarget()   const { return _viewportTarget.get(); }
 	unsigned int      GetWidth()            const { return _width; }
 	unsigned int      GetHeight()           const { return _height; }
 

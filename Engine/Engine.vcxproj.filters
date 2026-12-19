@@ -195,6 +195,12 @@
     <ClCompile Include="Editor\InspectorWindow.cpp">
       <Filter>Editor</Filter>
     </ClCompile>
+    <ClCompile Include="Render\RenderTarget.cpp">
+      <Filter>Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\ViewportWindow.cpp">
+      <Filter>Editor</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Animation\AnimationSequence2DData.h">
@@ -360,6 +366,12 @@
       <Filter>Editor</Filter>
     </ClInclude>
     <ClInclude Include="Editor\InspectorWindow.h">
+      <Filter>Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="Render\RenderTarget.h">
+      <Filter>Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\ViewportWindow.h">
       <Filter>Editor</Filter>
     </ClInclude>
   </ItemGroup>

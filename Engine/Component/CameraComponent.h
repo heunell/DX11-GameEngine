@@ -17,6 +17,7 @@ private:
 
 public:
 	void Initialize(unsigned int width, unsigned int height, eCameraType cameraType = eCameraType::Camera2D);
+	void SetSize(unsigned int width, unsigned int height);
 	void SetZoom(float zoom);
 	void SetViewAngle(float viewAngle);
 	void SetDistance(float distance);
