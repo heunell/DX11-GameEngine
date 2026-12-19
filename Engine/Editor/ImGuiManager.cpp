@@ -45,6 +45,7 @@ bool ImGuiManager::Initialize(Engine* engine)
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    io.ConfigWindowsMoveFromTitleBarOnly = true;
     ImGui::StyleColorsDark();
     if (!ImGui_ImplWin32_Init(engine->GetHWnd()))
         return false;
@@ -63,6 +64,7 @@ void ImGuiManager::Update()
     ImGui_ImplWin32_NewFrame();
     ImGui::NewFrame();
     ValidateSelection();
+    _engine->GetInputManager()->SetInputEnable(false, false);
     if(ImGui::BeginMainMenuBar())
     {
         if(ImGui::BeginMenu("Window"))

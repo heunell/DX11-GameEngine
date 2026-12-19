@@ -22,5 +22,6 @@ void ViewportWindow::Draw()
 	ImVec2 position = ImGui::GetCursorScreenPos();
 	_engine->GetInputManager()->SetViewArea(position.x, position.y, (float)target->GetWidth(), (float)target->GetHeight());
 	ImGui::Image((ImTextureID)target->GetSRV(), ImVec2((float)target->GetWidth(), (float)target->GetHeight()));
+	_engine->GetInputManager()->SetInputEnable(ImGui::IsWindowFocused(), ImGui::IsItemHovered());
 	ImGui::End();
 }

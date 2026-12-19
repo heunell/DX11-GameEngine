@@ -27,7 +27,11 @@ void InputManager::Update()
 
 	// 키보드와 마우스 버튼은 같은 방식 (VK_LBUTTON도 키 코드)
 	for (int i = 0; i < 256; ++i)
-		_currKeys[i] = (GetAsyncKeyState(i) & 0x8000) != 0;
+	{
+		bool isMouseButton = (i == VK_LBUTTON || i == VK_RBUTTON || i == VK_MBUTTON || i == VK_XBUTTON1 || i == VK_XBUTTON2);
+		bool isEnable      = isMouseButton ? _mouseEnable : _keyboardEnable;
+		_currKeys[i] = isEnable && (GetAsyncKeyState(i) & 0x8000) != 0;
+	}
 }
 
 void InputManager::SetViewArea(float left, float top, float width, float height)
@@ -36,4 +40,10 @@ void InputManager::SetViewArea(float left, float top, float width, float height)
 	_top = top;
 	_width = width;
 	_height = height;
+}
+
+void InputManager::SetInputEnable(bool keyboard, bool mouse)
+{
+	_keyboardEnable = keyboard;
+	_mouseEnable = mouse;
 }
