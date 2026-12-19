@@ -28,17 +28,29 @@ bool Device::Initialize(HWND hWnd, unsigned int width, unsigned int height)
 #endif
 
 	D3D_FEATURE_LEVEL featureLevel = D3D_FEATURE_LEVEL_11_0;
-	if (FAILED(D3D11CreateDeviceAndSwapChain(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, flag, &featureLevel, 1, D3D11_SDK_VERSION, &swapChainDesc, _swapChain.GetAddressOf(), _device.GetAddressOf(), nullptr, _Context.GetAddressOf())))
+	if (FAILED(D3D11CreateDeviceAndSwapChain(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, flag, &featureLevel, 1, D3D11_SDK_VERSION, &swapChainDesc, _swapChain.GetAddressOf(), _device.GetAddressOf(), nullptr, _context.GetAddressOf())))
 		return false;
 
+	return CreateRenderTarget(width, height);
+}
+
+bool Device::Resize(unsigned int width, unsigned int height)
+{
+	_context->OMSetRenderTargets(0, nullptr, nullptr);
+	_renderTargetView.Reset();
+	if (FAILED(_swapChain->ResizeBuffers(0, width, height, DXGI_FORMAT_UNKNOWN, 0)))
+		return false;
+	return CreateRenderTarget(width, height);
+}
+
+bool Device::CreateRenderTarget(unsigned int width, unsigned int height)
+{
 	Microsoft::WRL::ComPtr<ID3D11Texture2D> backBuffer = nullptr;
 	if (FAILED(_swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)backBuffer.GetAddressOf())))
 		return false;
-
 	if (FAILED(_device->CreateRenderTargetView(backBuffer.Get(), nullptr, _renderTargetView.GetAddressOf())))
 		return false;
-
-	_Context->OMSetRenderTargets(1, _renderTargetView.GetAddressOf(), nullptr);
+	_context->OMSetRenderTargets(1, _renderTargetView.GetAddressOf(), nullptr);
 
 	D3D11_VIEWPORT viewport = {};
 	viewport.TopLeftX       = 0.f;
@@ -47,13 +59,13 @@ bool Device::Initialize(HWND hWnd, unsigned int width, unsigned int height)
 	viewport.Height         = (float)height;
 	viewport.MinDepth       = 0.f;
 	viewport.MaxDepth       = 1.f;
-	_Context->RSSetViewports(1, &viewport);
+	_context->RSSetViewports(1, &viewport);
 	return true;
 }
 
 void Device::ClearBackBuffer(const float clearColor[4])
 {
-	_Context->ClearRenderTargetView(_renderTargetView.Get(), clearColor);
+	_context->ClearRenderTargetView(_renderTargetView.Get(), clearColor);
 }
 
 void Device::Present()
