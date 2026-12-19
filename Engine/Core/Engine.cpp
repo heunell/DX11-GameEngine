@@ -3,6 +3,8 @@
 #include <objbase.h>
 
 bool Engine::_isRun = false;
+unsigned int Engine::_resizeWidth  = 0;
+unsigned int Engine::_resizeHeight = 0;
 
 bool Engine::Initialize(HINSTANCE hInst, const wchar_t* title, unsigned int width, unsigned int height)
 {
@@ -74,6 +76,15 @@ int Engine::Run()
         }
         else
         {
+            if (_resizeWidth != 0 && _resizeHeight != 0)
+            {
+                if (!_device->Resize(_resizeWidth, _resizeHeight))
+                    Log::Error("Back Buffer Resize Failed");
+                _width        = _resizeWidth;
+                _height       = _resizeHeight;
+                _resizeWidth  = 0;
+                _resizeHeight = 0;
+            }
             Logic();
         }
     }
@@ -158,6 +169,13 @@ LRESULT Engine::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
     switch (message)
     {
+    case WM_SIZE:
+        if (wParam != SIZE_MINIMIZED)
+        {
+            _resizeWidth  = LOWORD(lParam);
+            _resizeHeight = HIWORD(lParam);
+        }
+        break;
     case WM_DESTROY:
         _isRun = false;
         PostQuitMessage(0);
