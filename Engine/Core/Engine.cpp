@@ -144,7 +144,7 @@ void Engine::Logic()
     _timer->Update();
     _inputManager->Update();
     _imGuiManager->Update();
-    float dt = _timer->GetDeltaTime();
+    float dt = _playState == ePlayState::Play ? _timer->GetDeltaTime() : 0.0f;
 
     if(_sceneManager->Update(dt))
         return;

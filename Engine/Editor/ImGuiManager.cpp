@@ -29,6 +29,23 @@ void ImGuiManager::ValidateSelection()
     _selected = nullptr;
 }
 
+void ImGuiManager::DrawToolbar()
+{
+    ePlayState state = _engine->GetPlayState();
+    ImGui::BeginDisabled(state == ePlayState::Play);
+    if (ImGui::Button("Play"))
+        _engine->SetPlayState(ePlayState::Play);
+    ImGui::EndDisabled();
+    ImGui::BeginDisabled(state != ePlayState::Play);
+    if (ImGui::Button("Pause"))
+        _engine->SetPlayState(ePlayState::Pause);
+    ImGui::EndDisabled();
+    ImGui::BeginDisabled(state == ePlayState::Stop);
+    if (ImGui::Button("Stop"))
+        _engine->SetPlayState(ePlayState::Stop);
+    ImGui::EndDisabled();
+}
+
 GameObject* ImGuiManager::GetSelected() const
 {
     return _selected;
@@ -42,6 +59,7 @@ void ImGuiManager::SetSelected(GameObject* object)
 bool ImGuiManager::Initialize(Engine* engine)
 {
     _engine = engine;
+    _engine->SetPlayState(ePlayState::Stop);
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
@@ -75,10 +93,10 @@ void ImGuiManager::Update()
             ImGui::MenuItem("ImGui Demo", nullptr, &_showDemo);
             ImGui::EndMenu();
         }
+        DrawToolbar();
         ImGui::EndMainMenuBar();
     }
-    // 화면 전체를 Docking 영역으로 (가운데는 투명하게 비워 게임이 보이게)
-    ImGui::DockSpaceOverViewport(0, nullptr, ImGuiDockNodeFlags_PassthruCentralNode);
+    ImGui::DockSpaceOverViewport();
     for (auto& window : _windows)
     {
         if (window->IsOpen())
