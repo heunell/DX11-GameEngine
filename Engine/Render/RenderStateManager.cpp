@@ -4,7 +4,9 @@
 bool RenderStateManager::Initialize(ID3D11Device* device)
 {
 	// 기본 알파 블렌딩 : 결과 = 소스색 * a + 배경색 * (1 - a)   (AddBlendInfo의 기본 인자가 곧 이 설정)
-	AddBlendInfo("AlphaBlend");
+	AddBlendInfo("AlphaBlend", true,
+		D3D11_BLEND_SRC_ALPHA, D3D11_BLEND_INV_SRC_ALPHA, D3D11_BLEND_OP_ADD,
+		D3D11_BLEND_ONE      , D3D11_BLEND_INV_SRC_ALPHA, D3D11_BLEND_OP_ADD);
 	if (!CreateBlendState(device, "AlphaBlend", false, false))
 		return false;
 	return true;

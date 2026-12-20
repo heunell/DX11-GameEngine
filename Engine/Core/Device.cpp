@@ -43,6 +43,11 @@ bool Device::Resize(unsigned int width, unsigned int height)
 	return CreateRenderTarget(width, height);
 }
 
+void Device::BindBackBuffer()
+{
+	_context->OMSetRenderTargets(1, _renderTargetView.GetAddressOf(), nullptr);
+}
+
 bool Device::CreateRenderTarget(unsigned int width, unsigned int height)
 {
 	Microsoft::WRL::ComPtr<ID3D11Texture2D> backBuffer = nullptr;

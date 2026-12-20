@@ -33,6 +33,7 @@ public:
 public:
 	bool Initialize(HWND hWnd, unsigned int width, unsigned int height);
 	bool Resize(unsigned int width, unsigned int height);
+	void BindBackBuffer();
 	void ClearBackBuffer(const float clearColor[4]);
 	void Present();
 };

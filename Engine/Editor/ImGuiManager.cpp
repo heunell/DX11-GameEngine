@@ -2,6 +2,7 @@
 #include "ConsoleWindow.h"
 #include "HierarchyWindow.h"
 #include "InspectorWindow.h"
+#include "ViewportWindow.h"
 #include "../Core/Engine.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_impl_win32.h"
@@ -44,11 +45,13 @@ bool ImGuiManager::Initialize(Engine* engine)
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    io.ConfigWindowsMoveFromTitleBarOnly = true;
     ImGui::StyleColorsDark();
     if (!ImGui_ImplWin32_Init(engine->GetHWnd()))
         return false;
     if (!ImGui_ImplDX11_Init(engine->GetDevice()->GetDevice(),engine->GetDevice()->GetContext()))
         return false;
+    _windows.push_back(std::make_unique<ViewportWindow>(engine));
     _windows.push_back(std::make_unique<HierarchyWindow>(engine, this));
     _windows.push_back(std::make_unique<InspectorWindow>(engine, this));
     _windows.push_back(std::make_unique<ConsoleWindow>());
@@ -61,6 +64,7 @@ void ImGuiManager::Update()
     ImGui_ImplWin32_NewFrame();
     ImGui::NewFrame();
     ValidateSelection();
+    _engine->GetInputManager()->SetInputEnable(false, false);
     if(ImGui::BeginMainMenuBar())
     {
         if(ImGui::BeginMenu("Window"))
