@@ -10,6 +10,7 @@
 #include "../Input/InputManager.h"
 #include "../World/SceneManager.h"
 #include "../Collision/CollisionManager.h"
+#include "../Component/CameraComponent.h"
 #include "../Editor/ImGuiManager.h"
 
 class Engine
@@ -23,14 +24,15 @@ public:
 	Engine& operator = (Engine&&)	   = delete;
 
 private:
-	HINSTANCE	 _hInst          = nullptr;
-	HWND		 _hWnd           = nullptr;
-	wchar_t      _className[256] = {};
-	wchar_t      _titleName[256] = {};
-	unsigned int _width          = 0;
-	unsigned int _height         = 0;
-	float		 _clearColor[4]  = { 0.1f, 0.2f, 0.4f, 1.f };
-	ePlayState   _playState      = ePlayState::Play;
+	HINSTANCE	    _hInst          = nullptr;
+	HWND		    _hWnd           = nullptr;
+	wchar_t         _className[256] = {};
+	wchar_t         _titleName[256] = {};
+	unsigned int    _width          = 0;
+	unsigned int    _height         = 0;
+	float		    _clearColor[4]  = { 0.1f, 0.2f, 0.4f, 1.f };
+	ePlayState      _playState      = ePlayState::Play;
+	CameraComponent _editorCamera;
 
 	std::unique_ptr<Device>           _device           = nullptr;
 	std::unique_ptr<Timer>            _timer            = nullptr;
@@ -63,6 +65,7 @@ public:
 	unsigned int      GetWidth()            const { return _width; }
 	unsigned int      GetHeight()           const { return _height; }
 	ePlayState		  GetPlayState()		const { return _playState; }
+	CameraComponent*  GetEditorCamera()           { return &_editorCamera; }
 
 public:
 	void SetPlayState(ePlayState state) { _playState = state; }

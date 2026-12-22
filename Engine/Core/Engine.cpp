@@ -165,6 +165,10 @@ void Engine::Render()
     Scene* scene = _sceneManager->GetScene();
 
     CameraComponent* camera = scene->GetCameraManager()->GetCurrentCamera();
+    
+    if (_playState == ePlayState::Stop)
+        camera = &_editorCamera;
+
     camera->SetSize(_viewportTarget->GetWidth(), _viewportTarget->GetHeight());
 
     _renderManager->Render(context, scene->GetObjects(), *camera);

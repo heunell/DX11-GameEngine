@@ -29,9 +29,14 @@ bool ColliderCircle::Collide(ColliderComponent* other)
 
 Matrix ColliderCircle::GetRenderMatrix() const
 {
-    Matrix size;
-    size.Scaling(Vector2(_radius * 2.0f, _radius * 2.0f)); // 지름 (메시가 반지름 0.5)
-    return size * GetWorldMatrix();
+    Matrix world = GetWorldMatrix();
+    float  scale = fmaxf(Vector2(world._11, world._12).Length(), Vector2(world._21, world._22).Length());
+    Matrix matrix;
+    matrix.Scaling(Vector2(_radius * 2.0f * scale, _radius * 2.0f * scale));
+    matrix._41 = world._41;
+    matrix._42 = world._42;
+    matrix._43 = world._43;
+    return matrix;
 }
 
 float ColliderCircle::GetRadius() const
