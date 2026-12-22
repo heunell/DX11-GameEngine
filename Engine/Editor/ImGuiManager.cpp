@@ -4,6 +4,7 @@
 #include "InspectorWindow.h"
 #include "ViewportWindow.h"
 #include "../Core/Engine.h"
+#include "../Core/Log.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_impl_win32.h"
 #include "imgui/imgui_impl_dx11.h"
@@ -42,7 +43,12 @@ void ImGuiManager::DrawToolbar()
     ImGui::EndDisabled();
     ImGui::BeginDisabled(state == ePlayState::Stop);
     if (ImGui::Button("Stop"))
+    {
         _engine->SetPlayState(ePlayState::Stop);
+        _selected = nullptr;
+        if (!_engine->GetSceneManager()->RestartScene())
+            Log::Error("Scene Restart Failed");
+    }
     ImGui::EndDisabled();
 }
 

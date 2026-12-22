@@ -38,14 +38,17 @@ bool TestSceneMode::Initialize()
     // 고양이
     if (!resourceManager->LoadTexture(device, "Test", L"image.png"))
         return false;
-    if (!resourceManager->CreateAnimSequence2D("TestAnim", "Test"))
-        return false;
     auto sequence = resourceManager->GetAnimSequence2D("TestAnim");
-    sequence->AddFrame(Vector2( 0.0f,  0.0f), Vector2(50.0f, 50.0f));
-    sequence->AddFrame(Vector2(50.0f,  0.0f), Vector2(50.0f, 50.0f));
-    sequence->AddFrame(Vector2( 0.0f, 50.0f), Vector2(50.0f, 50.0f));
-    sequence->AddFrame(Vector2(50.0f, 50.0f), Vector2(50.0f, 50.0f));
-
+    if(!sequence)
+    {
+        if (!resourceManager->CreateAnimSequence2D("TestAnim", "Test"))
+            return false;
+        sequence = resourceManager->GetAnimSequence2D("TestAnim");
+        sequence->AddFrame(Vector2( 0.0f,  0.0f), Vector2(50.0f, 50.0f));
+        sequence->AddFrame(Vector2(50.0f,  0.0f), Vector2(50.0f, 50.0f));
+        sequence->AddFrame(Vector2( 0.0f, 50.0f), Vector2(50.0f, 50.0f));
+        sequence->AddFrame(Vector2(50.0f, 50.0f), Vector2(50.0f, 50.0f));
+    }
     auto  spriteObj = _scene->CreateGameObject<GameObject>("Cat");
     auto* sprite = spriteObj->CreateComponent<SpriteComponent>();
     sprite->SetMesh(resourceManager->GetMesh("SpriteQuad"));
@@ -61,12 +64,15 @@ bool TestSceneMode::Initialize()
     // 숫자
     if (!resourceManager->LoadTexture(device, "AnimTest", L"AnimTest.png"))
         return false;
-    if (!resourceManager->CreateAnimSequence2D("Number", "AnimTest"))
-        return false;
     auto numberSequence = resourceManager->GetAnimSequence2D("Number");
-    for (int i = 0; i < 4; ++i)
-        numberSequence->AddFrame(Vector2(i * 32.0f, 0.0f), Vector2(32.0f, 32.0f));
-
+    if(!numberSequence)
+    {
+        if (!resourceManager->CreateAnimSequence2D("Number", "AnimTest"))
+            return false;
+        numberSequence = resourceManager->GetAnimSequence2D("Number");
+        for (int i = 0; i < 4; ++i)
+            numberSequence->AddFrame(Vector2(i * 32.0f, 0.0f), Vector2(32.0f, 32.0f));
+    }
     auto  numberObj = _scene->CreateGameObject<GameObject>("Number");
     auto* numberSprite = numberObj->CreateComponent<SpriteComponent>();
     numberSprite->SetMesh(resourceManager->GetMesh("SpriteQuad"));

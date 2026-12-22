@@ -22,6 +22,13 @@ bool SceneManager::Update(float deltaTime)
     return ChangeScene();
 }
 
+bool SceneManager::RestartScene()
+{
+    if (!_restart)
+        return false;
+    return _restart();
+}
+
 Scene* SceneManager::GetScene() const
 {
     return _scene.get();
