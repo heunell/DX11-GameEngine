@@ -8,6 +8,7 @@
 #include "imgui/imgui.h"
 #include "imgui/imgui_impl_win32.h"
 #include "imgui/imgui_impl_dx11.h"
+#include "imgui/imgui_internal.h"
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
@@ -32,24 +33,42 @@ void ImGuiManager::ValidateSelection()
 
 void ImGuiManager::DrawToolbar()
 {
-    ePlayState state = _engine->GetPlayState();
-    ImGui::BeginDisabled(state == ePlayState::Play);
-    if (ImGui::Button("Play"))
-        _engine->SetPlayState(ePlayState::Play);
-    ImGui::EndDisabled();
-    ImGui::BeginDisabled(state != ePlayState::Play);
-    if (ImGui::Button("Pause"))
-        _engine->SetPlayState(ePlayState::Pause);
-    ImGui::EndDisabled();
-    ImGui::BeginDisabled(state == ePlayState::Stop);
-    if (ImGui::Button("Stop"))
+    ImGuiStyle& style = ImGui::GetStyle();
+    ImVec2 button = ImVec2(60.0f, 0.0f);
+    float height = ImGui::GetFrameHeight() + style.WindowPadding.y * 2.0f;
+    if (ImGui::BeginViewportSideBar("Toolbar", nullptr, ImGuiDir_Up, height, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoSavedSettings))
     {
-        _engine->SetPlayState(ePlayState::Stop);
-        _selected = nullptr;
-        if (!_engine->GetSceneManager()->RestartScene())
-            Log::Error("Scene Restart Failed");
+        float width = button.x * 3.0f + style.ItemSpacing.x * 2.0f;
+        ImGui::SetCursorPosX((ImGui::GetWindowWidth() - width) * 0.5f);
+
+        ePlayState state = _engine->GetPlayState();
+        ImGui::BeginDisabled(state == ePlayState::Play);
+        if (ImGui::Button("Play", button))
+            _engine->SetPlayState(ePlayState::Play);
+        ImGui::EndDisabled();
+
+        ImGui::SameLine();
+        ImGui::BeginDisabled(state != ePlayState::Play);
+        if (ImGui::Button("Pause", button))
+            _engine->SetPlayState(ePlayState::Pause);
+        ImGui::EndDisabled();
+
+        ImGui::SameLine();
+        ImGui::BeginDisabled(state == ePlayState::Stop);
+        if (ImGui::Button("Stop", button))
+        {
+            _engine->SetPlayState(ePlayState::Stop);
+            _selected = nullptr;
+            if (!_engine->GetSceneManager()->RestartScene())
+                Log::Error("Scene Restart Failed");
+        }
+        ImGui::EndDisabled();
+
+        int count = (int)_engine->GetSceneManager()->GetScene()->GetObjects().size();
+        ImGui::SameLine(ImGui::GetWindowWidth() - 180.0f);
+        ImGui::Text("FPS %.0f | Objects %d", ImGui::GetIO().Framerate, count);
     }
-    ImGui::EndDisabled();
+    ImGui::End();
 }
 
 GameObject* ImGuiManager::GetSelected() const
@@ -99,9 +118,9 @@ void ImGuiManager::Update()
             ImGui::MenuItem("ImGui Demo", nullptr, &_showDemo);
             ImGui::EndMenu();
         }
-        DrawToolbar();
         ImGui::EndMainMenuBar();
     }
+    DrawToolbar();
     ImGui::DockSpaceOverViewport();
     for (auto& window : _windows)
     {
