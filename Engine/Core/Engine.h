@@ -30,6 +30,7 @@ private:
 	unsigned int _width          = 0;
 	unsigned int _height         = 0;
 	float		 _clearColor[4]  = { 0.1f, 0.2f, 0.4f, 1.f };
+	ePlayState   _playState      = ePlayState::Play;
 
 	std::unique_ptr<Device>           _device           = nullptr;
 	std::unique_ptr<Timer>            _timer            = nullptr;
@@ -61,6 +62,10 @@ public:
 	RenderTarget*	  GetViewportTarget()   const { return _viewportTarget.get(); }
 	unsigned int      GetWidth()            const { return _width; }
 	unsigned int      GetHeight()           const { return _height; }
+	ePlayState		  GetPlayState()		const { return _playState; }
+
+public:
+	void SetPlayState(ePlayState state) { _playState = state; }
 
 private:
 	void RegisterWindowClass();

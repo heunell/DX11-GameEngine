@@ -4,9 +4,11 @@
 #include "InspectorWindow.h"
 #include "ViewportWindow.h"
 #include "../Core/Engine.h"
+#include "../Core/Log.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_impl_win32.h"
 #include "imgui/imgui_impl_dx11.h"
+#include "imgui/imgui_internal.h"
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
@@ -29,6 +31,46 @@ void ImGuiManager::ValidateSelection()
     _selected = nullptr;
 }
 
+void ImGuiManager::DrawToolbar()
+{
+    ImGuiStyle& style = ImGui::GetStyle();
+    ImVec2 button = ImVec2(60.0f, 0.0f);
+    float height = ImGui::GetFrameHeight() + style.WindowPadding.y * 2.0f;
+    if (ImGui::BeginViewportSideBar("Toolbar", nullptr, ImGuiDir_Up, height, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoSavedSettings))
+    {
+        float width = button.x * 3.0f + style.ItemSpacing.x * 2.0f;
+        ImGui::SetCursorPosX((ImGui::GetWindowWidth() - width) * 0.5f);
+
+        ePlayState state = _engine->GetPlayState();
+        ImGui::BeginDisabled(state == ePlayState::Play);
+        if (ImGui::Button("Play", button))
+            _engine->SetPlayState(ePlayState::Play);
+        ImGui::EndDisabled();
+
+        ImGui::SameLine();
+        ImGui::BeginDisabled(state != ePlayState::Play);
+        if (ImGui::Button("Pause", button))
+            _engine->SetPlayState(ePlayState::Pause);
+        ImGui::EndDisabled();
+
+        ImGui::SameLine();
+        ImGui::BeginDisabled(state == ePlayState::Stop);
+        if (ImGui::Button("Stop", button))
+        {
+            _engine->SetPlayState(ePlayState::Stop);
+            _selected = nullptr;
+            if (!_engine->GetSceneManager()->RestartScene())
+                Log::Error("Scene Restart Failed");
+        }
+        ImGui::EndDisabled();
+
+        int count = (int)_engine->GetSceneManager()->GetScene()->GetObjects().size();
+        ImGui::SameLine(ImGui::GetWindowWidth() - 180.0f);
+        ImGui::Text("FPS %.0f | Objects %d", ImGui::GetIO().Framerate, count);
+    }
+    ImGui::End();
+}
+
 GameObject* ImGuiManager::GetSelected() const
 {
     return _selected;
@@ -42,6 +84,7 @@ void ImGuiManager::SetSelected(GameObject* object)
 bool ImGuiManager::Initialize(Engine* engine)
 {
     _engine = engine;
+    _engine->SetPlayState(ePlayState::Stop);
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
@@ -77,8 +120,8 @@ void ImGuiManager::Update()
         }
         ImGui::EndMainMenuBar();
     }
-    // 화면 전체를 Docking 영역으로 (가운데는 투명하게 비워 게임이 보이게)
-    ImGui::DockSpaceOverViewport(0, nullptr, ImGuiDockNodeFlags_PassthruCentralNode);
+    DrawToolbar();
+    ImGui::DockSpaceOverViewport();
     for (auto& window : _windows)
     {
         if (window->IsOpen())

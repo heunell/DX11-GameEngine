@@ -289,3 +289,10 @@ enum class eLogLevel
 	Error,
 	Fatal,
 };
+
+enum class ePlayState
+{
+	Stop,
+	Play,
+	Pause,
+};

@@ -25,6 +25,7 @@ private:
 
 private:
 	void ValidateSelection();
+	void DrawToolbar();
 
 public:
 	GameObject* GetSelected() const;
