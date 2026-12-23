@@ -10,6 +10,10 @@ public:
 
 private:
 	Engine* _engine = nullptr;
+	bool    _isDrag = false;
+
+private:
+	void MoveCamera(bool hovered);
 
 public:
 	void Draw() override;

@@ -85,6 +85,7 @@ bool ImGuiManager::Initialize(Engine* engine)
 {
     _engine = engine;
     _engine->SetPlayState(ePlayState::Stop);
+    _engine->GetEditorCamera()->Initialize(_engine->GetWidth(), _engine->GetHeight());
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
