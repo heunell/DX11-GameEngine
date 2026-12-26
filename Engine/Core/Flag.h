@@ -296,3 +296,18 @@ enum class ePlayState
 	Play,
 	Pause,
 };
+
+enum class eGizmoType
+{
+	Move,
+	Rotate,
+	Scale,
+};
+
+enum class eGizmoAxis
+{
+	None,
+	X,
+	Y,
+	All,
+};

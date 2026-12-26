@@ -201,6 +201,9 @@
     <ClCompile Include="Editor\ViewportWindow.cpp">
       <Filter>Editor</Filter>
     </ClCompile>
+    <ClCompile Include="Editor\Gizmo.cpp">
+      <Filter>Editor</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Animation\AnimationSequence2DData.h">
@@ -372,6 +375,9 @@
       <Filter>Render</Filter>
     </ClInclude>
     <ClInclude Include="Editor\ViewportWindow.h">
+      <Filter>Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\Gizmo.h">
       <Filter>Editor</Filter>
     </ClInclude>
   </ItemGroup>

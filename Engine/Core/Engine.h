@@ -62,6 +62,7 @@ public:
 	SceneManager*     GetSceneManager()     const { return _sceneManager.get(); }
 	CollisionManager* GetCollisionManager() const { return _collisionManager.get(); }
 	RenderTarget*	  GetViewportTarget()   const { return _viewportTarget.get(); }
+	RenderManager*    GetRenderManager()    const { return _renderManager.get(); }
 	unsigned int      GetWidth()            const { return _width; }
 	unsigned int      GetHeight()           const { return _height; }
 	ePlayState		  GetPlayState()		const { return _playState; }
