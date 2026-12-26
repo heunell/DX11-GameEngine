@@ -194,3 +194,13 @@ std::shared_ptr<AnimationSequence2D> ResourceManager::GetAnimSequence2D(const st
     auto iterator = _animSequence2D.find(name);
     return (iterator != _animSequence2D.end()) ? iterator->second : nullptr;
 }
+
+const std::unordered_map<std::string, std::shared_ptr<Texture>> &ResourceManager::GetTextures() const
+{
+    return _textures;
+}
+
+const std::unordered_map<std::string, std::shared_ptr<AnimationSequence2D>> &ResourceManager::GetAnimSequences2D() const
+{
+    return _animSequence2D;
+}

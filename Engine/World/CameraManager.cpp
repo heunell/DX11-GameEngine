@@ -28,3 +28,11 @@ void CameraManager::ReturnCamera()
     SetCurrentCamera(_keepCamera);
     _keepCamera = nullptr;
 }
+
+void CameraManager::RemoveCamera(const Component *component)
+{
+    if(_currentCamera == component)
+        SetCurrentCamera(nullptr);
+    if(_keepCamera == component)
+        _keepCamera = nullptr;
+}

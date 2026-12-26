@@ -3,6 +3,8 @@
 
 class Engine;
 class ImGuiManager;
+class GameObject;
+class Component;
 class Transform;
 class SceneComponent;
 class SpriteComponent;
@@ -19,6 +21,13 @@ private:
 	ImGuiManager* _manager = nullptr;
 
 private:
+	void SetSpriteShader(SpriteComponent* sprite, bool isTexture); 
+	bool DrawHeader(const char* label, Component* component);
+
+	void DrawAddComponent(GameObject*       object);
+	void DrawTexture(SpriteComponent*       sprite);
+	void DrawAnimation(SpriteComponent*     sprite);
+	void DrawLayer(SpriteComponent*         sprite);
 	void DrawTransform(Transform*			transform);
 	void DrawLocalTransform(SceneComponent* component);
 	void DrawSprite(SpriteComponent*		sprite);

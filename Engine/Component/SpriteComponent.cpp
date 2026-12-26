@@ -77,6 +77,13 @@ void SpriteComponent::Update(float deltaTime)
     _endUV   = (frame.Start + frame.Size) / textureSize;
 }
 
+void SpriteComponent::RemoveAnimation()
+{
+    _animation = nullptr;
+    _startUV   = Vector2(0.0f, 0.0f);
+    _endUV     = Vector2(1.0f, 1.0f);
+}
+
 const Vector2& SpriteComponent::GetStartUV() const
 {
     return _startUV;

@@ -54,6 +54,12 @@ void ViewportWindow::EditObject(bool hovered, const Vector2 &center)
 		}
 	}
 
+	if(selected && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Delete))
+	{
+		_manager->DeleteSelected();
+		return;
+	}
+
 	bool isGizmo = transform && _gizmo.Update(transform, camera, mouse, hovered);
 	if(hovered && !isGizmo && ImGui::IsMouseClicked(ImGuiMouseButton_Left))
 	{

@@ -39,4 +39,7 @@ public:
     std::shared_ptr<Shader>              GetShader(const std::string& name)         const;
     std::shared_ptr<Texture>             GetTexture(const std::string& name)        const;
     std::shared_ptr<AnimationSequence2D> GetAnimSequence2D(const std::string& name) const;
+
+    const std::unordered_map<std::string, std::shared_ptr<Texture>>&             GetTextures()       const;
+    const std::unordered_map<std::string, std::shared_ptr<AnimationSequence2D>>& GetAnimSequences2D() const;
 };

@@ -34,6 +34,14 @@ void GameObject::Destroy()
 	_isActive = false;
 }
 
+void GameObject::RemoveComponents()
+{
+	std::erase_if(_components, [](const std::unique_ptr<Component>& component)
+	{
+		return !component->IsActive();
+	});
+}
+
 void GameObject::SetLifeSpan(float lifeSpan)
 {
 	_lifeSpan = lifeSpan;

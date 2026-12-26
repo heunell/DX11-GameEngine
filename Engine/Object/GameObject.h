@@ -26,6 +26,7 @@ public:
     virtual bool Initialize();
     void Update(float deltaTime); 
     void Destroy();
+    void RemoveComponents();
     void SetLifeSpan(float lifeSpan);
     void SetName(const std::string& name);
     bool IsActive() const;
