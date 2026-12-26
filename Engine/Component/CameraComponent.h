@@ -27,5 +27,6 @@ public:
 	const Matrix& GetProjMatrix() const;
 	Matrix		  GetViewMatrix() const;
 	Vector2		  ScreenToWorld(const Vector2& screenPos) const;
+	Vector2       WorldToScreen(const Vector2& worldPos)  const;
 };
 

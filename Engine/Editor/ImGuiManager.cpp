@@ -44,7 +44,10 @@ void ImGuiManager::DrawToolbar()
         ePlayState state = _engine->GetPlayState();
         ImGui::BeginDisabled(state == ePlayState::Play);
         if (ImGui::Button("Play", button))
+        {
             _engine->SetPlayState(ePlayState::Play);
+            ImGui::SetWindowFocus("Viewport");
+        }
         ImGui::EndDisabled();
 
         ImGui::SameLine();
@@ -95,7 +98,7 @@ bool ImGuiManager::Initialize(Engine* engine)
         return false;
     if (!ImGui_ImplDX11_Init(engine->GetDevice()->GetDevice(),engine->GetDevice()->GetContext()))
         return false;
-    _windows.push_back(std::make_unique<ViewportWindow>(engine));
+    _windows.push_back(std::make_unique<ViewportWindow> (engine, this));
     _windows.push_back(std::make_unique<HierarchyWindow>(engine, this));
     _windows.push_back(std::make_unique<InspectorWindow>(engine, this));
     _windows.push_back(std::make_unique<ConsoleWindow>());

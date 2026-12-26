@@ -42,10 +42,14 @@ private:
 private:
     RenderLayer* FindLayer(const std::string& layerName);
     void RenderCollider(ID3D11DeviceContext* context, const std::vector<std::unique_ptr<GameObject>>& objects, const Matrix& view, const Matrix& projection);
+    void UpdateRenderList(const std::vector<std::unique_ptr<GameObject>>& objects);
 
 public:
     bool Initialize(ID3D11Device* device, ResourceManager* resourceManager);
     void Render(ID3D11DeviceContext* context, const std::vector<std::unique_ptr<GameObject>>& objects, const CameraComponent& camera);
     void CreateLayer(const std::string& layerName, int priority, bool sortY = false);
+
+public:
+    GameObject* Pick(const std::vector<std::unique_ptr<GameObject>>& objects, const Vector2& point);
 };
 

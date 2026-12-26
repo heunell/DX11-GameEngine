@@ -34,35 +34,7 @@ bool RenderManager::Initialize(ID3D11Device* device, ResourceManager* resourceMa
 
 void RenderManager::Render(ID3D11DeviceContext* context, const std::vector<std::unique_ptr<GameObject>>& objects, const CameraComponent& camera)
 {
-    for (auto& layer : _layers)
-        layer.RenderList.clear();
-
-    for (const auto& obj : objects)
-    {
-        for (const auto& component : obj->GetComponents())
-        {
-            auto* sprite = dynamic_cast<SpriteComponent*>(component.get());
-            if(!sprite || !sprite->GetMesh() || !sprite->GetShader())
-                continue;
-            RenderLayer* layer = FindLayer(sprite->GetLayerName());
-            if (!layer)
-            {
-                assert(false); // 없는 레이어 이름
-                continue;
-            }
-            layer->RenderList.push_back(sprite);
-        }
-    }
-
-    // Y 정렬
-    for (auto& layer : _layers)
-    {
-        if (!layer.SortY)
-            continue;
-        std::stable_sort(layer.RenderList.begin(), layer.RenderList.end(),
-            [](const SpriteComponent* a, const SpriteComponent* b)
-            { return a->GetSortY() > b->GetSortY(); });
-    }
+    UpdateRenderList(objects);
 
     const Matrix view = camera.GetViewMatrix(); // 프레임당 한 번만 계산
     const Matrix proj = camera.GetProjMatrix();
@@ -138,6 +110,39 @@ void RenderManager::RenderCollider(ID3D11DeviceContext* context, const std::vect
     }
 }
 
+void RenderManager::UpdateRenderList(const std::vector<std::unique_ptr<GameObject>> &objects)
+{
+    for(auto& layer : _layers)
+        layer.RenderList.clear();
+
+    for(const auto& obj : objects)
+    {
+        for(const auto& component : obj->GetComponents())
+        {
+            auto* sprite = dynamic_cast<SpriteComponent*>(component.get());
+            if(!sprite || !sprite->GetMesh() || !sprite->GetShader())
+                continue;
+            RenderLayer* layer = FindLayer(sprite->GetLayerName());
+            if(!layer)
+            {
+                assert(false);
+                continue;
+            }
+            layer->RenderList.push_back(sprite);
+        }
+    }
+
+    for(auto& layer : _layers)
+    {
+        if(!layer.SortY)
+            continue;
+        
+        std::stable_sort(layer.RenderList.begin(), layer.RenderList.end(),
+                        [](const SpriteComponent* a, const SpriteComponent* b)
+                        { return a->GetSortY() > b->GetSortY(); });
+    }
+}
+
 void RenderManager::CreateLayer(const std::string& layerName, int priority, bool sortY)
 {
     RenderLayer layer;
@@ -147,4 +152,19 @@ void RenderManager::CreateLayer(const std::string& layerName, int priority, bool
     _layers.push_back(layer);
     std::sort(_layers.begin(), _layers.end(), [](const RenderLayer& a, const RenderLayer& b) { return a.Priority < b.Priority; });
 }
- 
+
+GameObject *RenderManager::Pick(const std::vector<std::unique_ptr<GameObject>> &objects, const Vector2 &point)
+{
+    UpdateRenderList(objects);
+    for(auto layer = _layers.rbegin(); layer != _layers.rend(); ++layer)
+    {
+        for(auto sprite = layer->RenderList.rbegin(); sprite != layer->RenderList.rend(); ++sprite)
+        {
+            Matrix  inverse = Matrix::StaticInverse((*sprite)->GetRenderMatrix());
+            Vector3 local   = Vector3(point.x, point.y, 0.0f).TransformCoord(inverse);
+            if(fabsf(local.x) <= 0.5f && fabsf(local.y) <= 0.5f)
+                return (*sprite)->GetOwner();
+        }
+    }
+    return nullptr;
+}

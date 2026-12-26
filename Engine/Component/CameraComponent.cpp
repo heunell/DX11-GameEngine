@@ -81,3 +81,9 @@ Vector2 CameraComponent::ScreenToWorld(const Vector2& screenPos) const
     Vector3 world = Vector3(screenPos.x / _zoom, screenPos.y / _zoom, 0.0f).TransformCoord(GetWorldMatrix());
     return Vector2(world.x, world.y);
 }
+
+Vector2 CameraComponent::WorldToScreen(const Vector2 &worldPos) const
+{
+    Vector3 view = Vector3(worldPos.x, worldPos.y, 0.0f).TransformCoord(GetViewMatrix());
+    return Vector2(view.x * _zoom, view.y * _zoom);
+}
