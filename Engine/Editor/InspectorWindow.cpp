@@ -230,7 +230,7 @@ void InspectorWindow::DrawCamera(CameraComponent* camera)
 	CameraManager* cameraManager = _engine->GetSceneManager()->GetScene()->GetCameraManager();
 	if(cameraManager->GetCurrentCamera() == camera)
 		ImGui::Text("Current Camera");
-	else if(ImGui::Button("SetCurrent Camera"))
+	else if(ImGui::Button("Set Current Camera"))
 		cameraManager->SetCurrentCamera(camera);
 }
 
