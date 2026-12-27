@@ -153,6 +153,11 @@ void RenderManager::CreateLayer(const std::string& layerName, int priority, bool
     std::sort(_layers.begin(), _layers.end(), [](const RenderLayer& a, const RenderLayer& b) { return a.Priority < b.Priority; });
 }
 
+const std::vector<RenderLayer> &RenderManager::GetLayers() const
+{
+    return _layers;
+}
+
 GameObject *RenderManager::Pick(const std::vector<std::unique_ptr<GameObject>> &objects, const Vector2 &point)
 {
     UpdateRenderList(objects);

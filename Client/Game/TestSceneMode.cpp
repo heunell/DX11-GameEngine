@@ -12,26 +12,26 @@ bool TestSceneMode::Initialize()
     ID3D11Device*     device           = _engine->GetDevice()->GetDevice();
 
     // 사각형 2개
-    _leftObj = _scene->CreateGameObject<GameObject>("LeftBox");
-    auto* leftSprite = _leftObj->CreateComponent<SpriteComponent>();
+    auto* leftObj = _scene->CreateGameObject<GameObject>("LeftBox");
+    auto* leftSprite = leftObj->CreateComponent<SpriteComponent>();
     leftSprite->SetMesh(resourceManager->GetMesh("Quad"));
     leftSprite->SetShader(resourceManager->GetShader("ColorShader"));
     leftSprite->SetSize(200.0f, 200.0f);
-    _leftObj->GetTransform()->SetPosition(-250.0f, 0.0f, 0.0f);
+    leftObj->GetTransform()->SetPosition(-250.0f, 0.0f, 0.0f);
     // Collider
-    auto* leftCollider = _leftObj->CreateComponent<ColliderBox2D>();
+    auto* leftCollider = leftObj->CreateComponent<ColliderBox2D>();
     leftCollider->SetParent(leftSprite);
     leftCollider->SetSize(200.0f, 200.0f);
     leftCollider->SetProfile(collisionManager->FindProfile("Player"));
 
-    _rightObj = _scene->CreateGameObject<GameObject>("RightBox");
-    auto* rightSprite = _rightObj->CreateComponent<SpriteComponent>();
+    auto* rightObj = _scene->CreateGameObject<GameObject>("RightBox");
+    auto* rightSprite = rightObj->CreateComponent<SpriteComponent>();
     rightSprite->SetMesh(resourceManager->GetMesh("Quad"));
     rightSprite->SetShader(resourceManager->GetShader("ColorShader"));
     rightSprite->SetSize(150.0f, 150.0f);
-    _rightObj->GetTransform()->SetPosition(250.0f, 0.0f, 0.0f);
+    rightObj->GetTransform()->SetPosition(250.0f, 0.0f, 0.0f);
     // Collider
-    auto* rightCollider = _rightObj->CreateComponent<ColliderBox2D>();
+    auto* rightCollider = rightObj->CreateComponent<ColliderBox2D>();
     rightCollider->SetParent(rightSprite);
     rightCollider->SetSize(150.0f, 150.0f);
 
@@ -88,18 +88,21 @@ bool TestSceneMode::Initialize()
 
     // 카메라
     auto* cameraObject = _scene->CreateGameObject<CameraObject>("MainCamera");
-    _camera = cameraObject->GetCamera();
-    _camera->Initialize(_engine->GetWidth(), _engine->GetHeight());
-    _scene->GetCameraManager()->SetCurrentCamera(_camera);
+    auto* camera = cameraObject->GetCamera();
+    camera->Initialize(_engine->GetWidth(), _engine->GetHeight());
+    _scene->GetCameraManager()->SetCurrentCamera(camera);
     return true;
 }
 
 void TestSceneMode::Update(float deltaTime)
 {
-    InputManager* input = _engine->GetInputManager();
+    InputManager*    input    = _engine->GetInputManager();
+    CameraComponent* camera   = _scene->GetCameraManager()->GetCurrentCamera();
+    GameObject*      leftObj  = _scene->FindObject("LeftBox");
+    GameObject*      rightObj = _scene->FindObject("RightBox"); 
 
     // 카메라 이동, 줌
-    auto cameraPos = _camera->GetTransform()->GetPosition();
+    auto cameraPos = camera->GetTransform()->GetPosition();
     Vector2 cameraMove;
     if (input->GetKey(VK_LEFT))
         cameraMove.x -= 1.0f;
@@ -109,33 +112,38 @@ void TestSceneMode::Update(float deltaTime)
         cameraMove.y -= 1.0f;
     if (input->GetKey(VK_UP))
         cameraMove.y += 1.0f;
-    _camera->GetTransform()->SetPosition(cameraPos.x + cameraMove.x * 300.0f * deltaTime, cameraPos.y + cameraMove.y * 300.0f * deltaTime, cameraPos.z);
+    camera->GetTransform()->SetPosition(cameraPos.x + cameraMove.x * 300.0f * deltaTime, cameraPos.y + cameraMove.y * 300.0f * deltaTime, cameraPos.z);
 
     if (input->GetKeyDown('Q'))
-        _camera->SetZoom(_camera->GetZoom() + 1.0f);
+        camera->SetZoom(camera->GetZoom() + 1.0f);
     if (input->GetKeyDown('E'))
-        _camera->SetZoom(_camera->GetZoom() - 1.0f);
+        camera->SetZoom(camera->GetZoom() - 1.0f);
 
-    // 사각형 자동 회전
-    auto rot0 = _leftObj->GetTransform()->GetRotation();
-    _leftObj->GetTransform()->SetRotation(rot0.x, rot0.y, rot0.z + 90.0f * deltaTime);
-    auto rot1 = _rightObj->GetTransform()->GetRotation();
-    _rightObj->GetTransform()->SetRotation(rot1.x, rot1.y, rot1.z - 150.0f * deltaTime);
-
-    // 'A' 'D' leftObj 사각형 이동
-    float direction = 0.0f;
-    if (input->GetKey('A'))
-        direction -= 1.0f;
-    if (input->GetKey('D'))
-        direction += 1.0f;
-    auto transform = _leftObj->GetTransform();
-    auto position  = transform->GetPosition();
-    transform->SetPosition(position.x + direction * 300.0f * deltaTime, position.y, position.z);
-
-    // 마우스 좌클릭으로 rightObj 사각형 이동
-    if (input->GetKey(VK_LBUTTON))
+    if (leftObj)
     {
-        auto mouse = _camera->ScreenToWorld(input->GetMousePos());
-        _rightObj->GetTransform()->SetPosition(mouse.x, mouse.y);
+        // 자동 회전 + 'A' / 'D' 좌우이동
+        auto transform = leftObj->GetTransform();
+        auto rotation  = transform->GetRotation();
+        auto position  = transform->GetPosition();
+        float direction = 0.0f;
+        if (input->GetKey('A'))
+            direction -= 1.0f;
+        if (input->GetKey('D'))
+            direction += 1.0f;
+        transform->SetRotation(rotation.x, rotation.y, rotation.z + 90.0f * deltaTime);
+        transform->SetPosition(position.x + direction * 300.0f * deltaTime, position.y, position.z);
+    }
+
+    if (rightObj)
+    {
+        // 자동회전 + 마우스 좌클릭 → 좌표로 이동
+        auto transform = rightObj->GetTransform();
+        auto rotation  = transform->GetRotation();
+        transform->SetRotation(rotation.x, rotation.y, rotation.z - 150.0f * deltaTime);
+        if (input->GetKey(VK_LBUTTON))
+        {
+            auto mouse = camera->ScreenToWorld(input->GetMousePos());
+            transform->SetPosition(mouse.x, mouse.y);
+        }
     }
 }

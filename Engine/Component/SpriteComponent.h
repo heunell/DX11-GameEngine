@@ -32,6 +32,7 @@ public:
 	AnimationSequence2DInstance* CreateAnimation();
 	AnimationSequence2DInstance* GetAnimation() const;
 	void Update(float deltaTime) override;
+	void RemoveAnimation();
 	const Vector2& GetStartUV()  const;
 	const Vector2& GetEndUV()    const;
 	const Vector2& GetSize()     const;

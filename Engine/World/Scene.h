@@ -20,12 +20,14 @@ private:
 
 private:
 	void CheckCollision();
+	void RemoveDestroyed();
 
 public:
 	bool Initialize(unsigned int width, unsigned int height);
 	void Update(float deltaTime);
 
 	CameraManager* GetCameraManager() const;
+	GameObject*    FindObject(const std::string& name) const;
 	const std::vector<std::unique_ptr<GameObject>>& GetObjects() const;
 
 public:

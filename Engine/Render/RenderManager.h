@@ -48,6 +48,8 @@ public:
     bool Initialize(ID3D11Device* device, ResourceManager* resourceManager);
     void Render(ID3D11DeviceContext* context, const std::vector<std::unique_ptr<GameObject>>& objects, const CameraComponent& camera);
     void CreateLayer(const std::string& layerName, int priority, bool sortY = false);
+    
+    const std::vector<RenderLayer>& GetLayers() const;
 
 public:
     GameObject* Pick(const std::vector<std::unique_ptr<GameObject>>& objects, const Vector2& point);

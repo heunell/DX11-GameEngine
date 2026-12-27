@@ -22,4 +22,5 @@ public:
 	void SetCurrentCamera(CameraComponent* camera);
 	void KeepCamera();
 	void ReturnCamera();
+	void RemoveCamera(const Component* component);
 };

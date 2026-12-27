@@ -30,7 +30,7 @@ private:
 public:
 	GameObject* GetSelected() const;
 	void        SetSelected(GameObject* object);
-
+	void        DeleteSelected();
 public:
 	bool Initialize(Engine* engine);
 	void Update();

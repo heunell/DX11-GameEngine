@@ -84,6 +84,14 @@ void ImGuiManager::SetSelected(GameObject* object)
     _selected = object;
 }
 
+void ImGuiManager::DeleteSelected()
+{
+    if(!_selected)
+        return;
+    _selected->Destroy();
+    _selected = nullptr;
+}
+
 bool ImGuiManager::Initialize(Engine* engine)
 {
     _engine = engine;

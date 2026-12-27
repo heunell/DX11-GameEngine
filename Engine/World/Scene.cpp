@@ -11,7 +11,7 @@ void Scene::CheckCollision()
         for (const auto& component : object->GetComponents())
         {
             auto* collider = dynamic_cast<ColliderComponent*>(component.get());
-            if (!collider)
+            if (!collider || !collider->IsActive())
                 continue;
             collider->ResetCollision();
             colliders.push_back(collider);
@@ -33,6 +33,21 @@ void Scene::CheckCollision()
         collider->CallCollisionCallback();
 }
 
+void Scene::RemoveDestroyed()
+{
+    for(const auto& object : _objects)
+        for(const auto& component : object->GetComponents())
+            if(!object->IsActive() || !component->IsActive())
+                _cameraManager->RemoveCamera(component.get());
+
+    std::erase_if(_objects, [](const std::unique_ptr<GameObject>& object)
+                            {
+                                return !object->IsActive();
+                            });
+    for(auto& object : _objects)
+        object->RemoveComponents();
+}
+
 bool Scene::Initialize(unsigned int width, unsigned int height)
 {
     _cameraManager = std::make_unique<CameraManager>();
@@ -46,15 +61,21 @@ void Scene::Update(float deltaTime)
     for (auto& object : _objects)
         object->Update(deltaTime);
     CheckCollision();
-    std::erase_if(_objects, [](const std::unique_ptr<GameObject>& object)
-    {
-        return !object->IsActive();
-    });
+    RemoveDestroyed();
 }
 
 CameraManager* Scene::GetCameraManager() const
 {
     return _cameraManager.get();
+}
+
+GameObject *Scene::FindObject(const std::string &name) const
+{
+    for(const auto& object : _objects)
+        if(object->GetName() == name)
+            return object.get();
+
+    return nullptr;
 }
 
 const std::vector<std::unique_ptr<GameObject>>& Scene::GetObjects() const
