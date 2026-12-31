@@ -46,6 +46,7 @@ private:
 	std::unique_ptr<ImGuiManager>	  _imGuiManager		= nullptr;
 
 	static bool _isRun;	// WndProc(static)에서 루프 종료를 알리기 위한 플래그
+	static bool _isClose;
 	static unsigned int _resizeWidth;
 	static unsigned int _resizeHeight;
 

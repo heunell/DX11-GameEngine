@@ -11,7 +11,7 @@ public:
 	AnimationSequence2DInstance& operator = (AnimationSequence2DInstance&&)		 = delete;
 
 private:
-	std::unordered_map<std::string, std::unique_ptr< AnimationSequence2DData>> _animations;
+	std::map<std::string, std::unique_ptr< AnimationSequence2DData>> _animations;
 	AnimationSequence2DData* _currentAnimation = nullptr;
 
 public:
@@ -21,5 +21,7 @@ public:
 
 	AnimationSequence2DData* GetAnimation(const std::string& name) const;
 	AnimationSequence2DData* GetCurrentAnimation() const;
+
+	const std::map<std::string, std::unique_ptr<AnimationSequence2DData>>& GetAnimations() const;
 };
 

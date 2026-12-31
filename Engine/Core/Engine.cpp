@@ -2,7 +2,8 @@
 #include "Log.h"
 #include <objbase.h>
 
-bool Engine::_isRun = false;
+bool Engine::_isRun   = false;
+bool Engine::_isClose = false;
 unsigned int Engine::_resizeWidth  = 0;
 unsigned int Engine::_resizeHeight = 0;
 
@@ -81,6 +82,15 @@ int Engine::Run()
         }
         else
         {
+            if (_isClose)
+            {
+                _isClose = false;
+                if(_imGuiManager->CheckSave())
+                {
+                    DestroyWindow(_hWnd);
+                    continue;
+                }
+            }
             if (_resizeWidth != 0 && _resizeHeight != 0)
             {
                 if (!_device->Resize(_resizeWidth, _resizeHeight))
@@ -195,6 +205,9 @@ LRESULT Engine::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             _resizeWidth  = LOWORD(lParam);
             _resizeHeight = HIWORD(lParam);
         }
+        break;
+    case WM_CLOSE:
+        _isClose = true;
         break;
     case WM_DESTROY:
         _isRun = false;

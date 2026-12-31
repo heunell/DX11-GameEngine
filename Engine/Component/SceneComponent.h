@@ -15,5 +15,10 @@ public:
 	void SetParent(SceneComponent* parent);
 	void SetLayerName(const std::string& layerName);
 	const std::string& GetLayerName() const;
+
+public:
+	const char* GetTypeName() const override;
+	void Save(std::ostream& file, Engine* engine) const override;
+	void Load(const std::string& key, std::istream& line, Engine* engine) override;
 };
 

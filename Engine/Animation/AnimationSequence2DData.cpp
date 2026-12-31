@@ -72,6 +72,26 @@ int AnimationSequence2DData::GetFrame() const
     return _frame;
 }
 
+float AnimationSequence2DData::GetPlayTime() const
+{
+    return _playTime;
+}
+
+float AnimationSequence2DData::GetPlayScale() const
+{
+    return _playScale;
+}
+
+bool AnimationSequence2DData::IsLoop() const
+{
+    return _isLoop;
+}
+
+bool AnimationSequence2DData::IsReverse() const
+{
+    return _isReverse;
+}
+
 void AnimationSequence2DData::AddNotify(int frame, std::function<void()> callBack)
 {
     Animation2DNotify notify;

@@ -1,4 +1,5 @@
 #include "ColliderComponent.h"
+#include "../Core/Engine.h"
 
 void ColliderComponent::ResetCollision()
 {
@@ -61,4 +62,23 @@ bool ColliderComponent::CanCollide(const ColliderComponent* other) const
 const CollisionProfile* ColliderComponent::GetProfile() const
 {
     return _profile;
+}
+
+void ColliderComponent::Save(std::ostream &file, Engine *engine) const
+{
+    SceneComponent::Save(file, engine);
+    if(_profile)
+        file << "Profile " << std::quoted(_profile->Name) << '\n';
+}
+
+void ColliderComponent::Load(const std::string &key, std::istream &line, Engine *engine)
+{
+    if(key == "Profile")
+    {
+        std::string name;
+        line >> std::quoted(name);
+        SetProfile(engine->GetCollisionManager()->FindProfile(name));
+    }
+    else
+        SceneComponent::Load(key, line, engine);
 }

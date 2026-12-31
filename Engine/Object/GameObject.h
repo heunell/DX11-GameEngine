@@ -34,6 +34,7 @@ public:
     SceneComponent* GetRoot() const;
     const std::vector<std::unique_ptr<Component>>& GetComponents() const;
     const std::string& GetName() const;
+    Component* CreateComponent(const std::string& typeName); // 파일의 이름으로 생성
 
 public:
     template <typename T>

@@ -28,5 +28,10 @@ public:
 	Matrix		  GetViewMatrix() const;
 	Vector2		  ScreenToWorld(const Vector2& screenPos) const;
 	Vector2       WorldToScreen(const Vector2& worldPos)  const;
+
+public:
+	virtual const char* GetTypeName() const override;
+	virtual void Save(std::ostream& file, Engine* engine) const override;
+	virtual void Load(const std::string& key, std::istream& line, Engine* engine) override;
 };
 

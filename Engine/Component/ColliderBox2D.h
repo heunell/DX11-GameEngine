@@ -16,5 +16,10 @@ public:
 public:
 	// Inspector
 	const Vector2& GetSize() const;
+
+public:
+	const char* GetTypeName() const override;
+	void Save(std::ostream& file, Engine* engine) const override;
+	void Load(const std::string& key, std::istream& line, Engine* engine) override;
 };
 

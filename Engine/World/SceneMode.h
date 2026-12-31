@@ -20,6 +20,7 @@ protected:
 	Engine* _engine = nullptr; // Resource, Input, Device 접근용
 
 public:
+	virtual bool LoadResource();
 	virtual bool Initialize();
 	virtual void Update(float deltaTime);
 };

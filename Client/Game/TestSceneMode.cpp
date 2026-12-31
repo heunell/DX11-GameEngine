@@ -1,96 +1,41 @@
 #include "TestSceneMode.h"
 #include "Core/Engine.h"
-#include "Component/SpriteComponent.h"
-#include "Component/ColliderBox2D.h"
-#include "Component/ColliderCircle.h"
-#include "Object/CameraObject.h"
 
-bool TestSceneMode::Initialize()
+bool TestSceneMode::LoadResource()
 {
-    ResourceManager*  resourceManager  = _engine->GetResourceManager();
-    CollisionManager* collisionManager = _engine->GetCollisionManager();
-    ID3D11Device*     device           = _engine->GetDevice()->GetDevice();
-
-    // 사각형 2개
-    auto* leftObj = _scene->CreateGameObject<GameObject>("LeftBox");
-    auto* leftSprite = leftObj->CreateComponent<SpriteComponent>();
-    leftSprite->SetMesh(resourceManager->GetMesh("Quad"));
-    leftSprite->SetShader(resourceManager->GetShader("ColorShader"));
-    leftSprite->SetSize(200.0f, 200.0f);
-    leftObj->GetTransform()->SetPosition(-250.0f, 0.0f, 0.0f);
-    // Collider
-    auto* leftCollider = leftObj->CreateComponent<ColliderBox2D>();
-    leftCollider->SetParent(leftSprite);
-    leftCollider->SetSize(200.0f, 200.0f);
-    leftCollider->SetProfile(collisionManager->FindProfile("Player"));
-
-    auto* rightObj = _scene->CreateGameObject<GameObject>("RightBox");
-    auto* rightSprite = rightObj->CreateComponent<SpriteComponent>();
-    rightSprite->SetMesh(resourceManager->GetMesh("Quad"));
-    rightSprite->SetShader(resourceManager->GetShader("ColorShader"));
-    rightSprite->SetSize(150.0f, 150.0f);
-    rightObj->GetTransform()->SetPosition(250.0f, 0.0f, 0.0f);
-    // Collider
-    auto* rightCollider = rightObj->CreateComponent<ColliderBox2D>();
-    rightCollider->SetParent(rightSprite);
-    rightCollider->SetSize(150.0f, 150.0f);
+    ResourceManager* resourceManager = _engine->GetResourceManager();
+    ID3D11Device*    device          = _engine->GetDevice()->GetDevice();
 
     // 고양이
-    if (!resourceManager->LoadTexture(device, "Test", L"image.png"))
+    if(!resourceManager->LoadTexture(device, "Test", L"image.png"))
         return false;
+    
     auto sequence = resourceManager->GetAnimSequence2D("TestAnim");
     if(!sequence)
     {
-        if (!resourceManager->CreateAnimSequence2D("TestAnim", "Test"))
+        if(!resourceManager->CreateAnimSequence2D("TestAnim", "Test"))
             return false;
+        
         sequence = resourceManager->GetAnimSequence2D("TestAnim");
         sequence->AddFrame(Vector2( 0.0f,  0.0f), Vector2(50.0f, 50.0f));
         sequence->AddFrame(Vector2(50.0f,  0.0f), Vector2(50.0f, 50.0f));
         sequence->AddFrame(Vector2( 0.0f, 50.0f), Vector2(50.0f, 50.0f));
         sequence->AddFrame(Vector2(50.0f, 50.0f), Vector2(50.0f, 50.0f));
     }
-    auto  spriteObj = _scene->CreateGameObject<GameObject>("Cat");
-    auto* sprite = spriteObj->CreateComponent<SpriteComponent>();
-    sprite->SetMesh(resourceManager->GetMesh("SpriteQuad"));
-    sprite->SetShader(resourceManager->GetShader("SpriteShader"));
-    sprite->CreateAnimation()->AddAnimation(sequence, "Cat", true, 2.0f);
-
-    // Circle Collider
-    auto* catCollider = spriteObj->CreateComponent<ColliderCircle>();
-    catCollider->SetParent(sprite);
-    catCollider->SetRadius(25.0f);
-    catCollider->SetProfile(collisionManager->FindProfile("PlayerAttack"));
 
     // 숫자
-    if (!resourceManager->LoadTexture(device, "AnimTest", L"AnimTest.png"))
+    if(!resourceManager->LoadTexture(device, "AnimTest", L"AnimTest.png"))
         return false;
+    
     auto numberSequence = resourceManager->GetAnimSequence2D("Number");
     if(!numberSequence)
     {
-        if (!resourceManager->CreateAnimSequence2D("Number", "AnimTest"))
+        if(!resourceManager->CreateAnimSequence2D("Number", "AnimTest"))
             return false;
         numberSequence = resourceManager->GetAnimSequence2D("Number");
-        for (int i = 0; i < 4; ++i)
+        for(int i = 0; i<4; ++i)
             numberSequence->AddFrame(Vector2(i * 32.0f, 0.0f), Vector2(32.0f, 32.0f));
     }
-    auto  numberObj = _scene->CreateGameObject<GameObject>("Number");
-    auto* numberSprite = numberObj->CreateComponent<SpriteComponent>();
-    numberSprite->SetMesh(resourceManager->GetMesh("SpriteQuad"));
-    numberSprite->SetShader(resourceManager->GetShader("SpriteShader"));
-    numberSprite->CreateAnimation()->AddAnimation(numberSequence, "Count", true, 2.0f);
-    numberObj->GetTransform()->SetScale(4.0f, 4.0f);
-    numberObj->GetTransform()->SetPosition(0.0f, 200.0f, 0.0f);
-
-    // Circle Collider
-    auto* numberCollider = numberObj->CreateComponent<ColliderCircle>();
-    numberCollider->SetParent(numberSprite);
-    numberCollider->SetRadius(16.0f);
-
-    // 카메라
-    auto* cameraObject = _scene->CreateGameObject<CameraObject>("MainCamera");
-    auto* camera = cameraObject->GetCamera();
-    camera->Initialize(_engine->GetWidth(), _engine->GetHeight());
-    _scene->GetCameraManager()->SetCurrentCamera(camera);
     return true;
 }
 

@@ -43,3 +43,8 @@ AnimationSequence2DData* AnimationSequence2DInstance::GetCurrentAnimation() cons
 {
     return _currentAnimation;
 }
+
+const std::map<std::string, std::unique_ptr<AnimationSequence2DData>> &AnimationSequence2DInstance::GetAnimations() const
+{
+    return _animations;
+}

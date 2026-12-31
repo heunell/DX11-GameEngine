@@ -10,7 +10,8 @@ bool PathManager::Initialize()
 
     AddPath(SHADER_PATH,  L"Resources/Shader");
     AddPath(TEXTURE_PATH, L"Resources/Texture");
-    AddPath(TABLE_PATH,  L"Resources/Table");
+    AddPath(TABLE_PATH,   L"Resources/Table");
+    AddPath(SCENE_PATH,   L"Resources/Scene");
     return true;
 }
 
