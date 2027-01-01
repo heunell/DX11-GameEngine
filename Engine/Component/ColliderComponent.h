@@ -27,5 +27,9 @@ public:
 public:
 	// Inspector
 	const CollisionProfile* GetProfile() const;
+
+public:
+	void Save(std::ostream& file, Engine* engine) const override;
+	void Load(const std::string& key, std::istream& line, Engine* engine) override;
 };
 

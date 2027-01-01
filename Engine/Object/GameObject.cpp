@@ -1,4 +1,8 @@
 #include "GameObject.h"
+#include "../Component/SpriteComponent.h"
+#include "../Component/CameraComponent.h"
+#include "../Component/ColliderBox2D.h"
+#include "../Component/ColliderCircle.h"
 
 void GameObject::Register(std::unique_ptr<Component> component)
 {
@@ -75,4 +79,19 @@ const std::vector<std::unique_ptr<Component>>& GameObject::GetComponents() const
 const std::string& GameObject::GetName() const
 {
 	return _name;
+}
+
+Component *GameObject::CreateComponent(const std::string &typeName)
+{
+	if(typeName == "Scene")
+		return CreateComponent<SceneComponent>();
+	if(typeName == "Sprite")
+		return CreateComponent<SpriteComponent>();
+	if(typeName == "Camera")
+		return CreateComponent<CameraComponent>();
+	if(typeName == "Box2D")
+		return CreateComponent<ColliderBox2D>();
+	if(typeName == "Circle")
+		return CreateComponent<ColliderCircle>();
+    return nullptr;
 }

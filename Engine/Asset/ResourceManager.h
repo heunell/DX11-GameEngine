@@ -40,6 +40,21 @@ public:
     std::shared_ptr<Texture>             GetTexture(const std::string& name)        const;
     std::shared_ptr<AnimationSequence2D> GetAnimSequence2D(const std::string& name) const;
 
-    const std::unordered_map<std::string, std::shared_ptr<Texture>>&             GetTextures()       const;
+    const std::unordered_map<std::string, std::shared_ptr<Texture>>&             GetTextures()        const;
     const std::unordered_map<std::string, std::shared_ptr<AnimationSequence2D>>& GetAnimSequences2D() const;
+
+    std::string GetName(const std::shared_ptr<Mesh>& mesh)                    const;
+    std::string GetName(const std::shared_ptr<Shader>& shader)                const;
+    std::string GetName(const std::shared_ptr<Texture>& texture)              const;
+    std::string GetName(const std::shared_ptr<AnimationSequence2D>& sequence) const;
+
+private:
+    template<typename T>
+    std::string FindName(const std::unordered_map<std::string, std::shared_ptr<T>>& resources, const std::shared_ptr<T>& resource) const
+    {
+        for(const auto& [name, value] : resources)
+            if(value == resource)
+                return name;
+        return "";
+    }
 };

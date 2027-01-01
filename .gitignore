@@ -364,3 +364,6 @@ FodyWeavers.xsd
 
 # Dear ImGui 창 배치 (개인 설정)
 imgui.ini
+
+# Test Scene File
+*.scene

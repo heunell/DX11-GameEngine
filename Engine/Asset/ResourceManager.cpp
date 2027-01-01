@@ -204,3 +204,23 @@ const std::unordered_map<std::string, std::shared_ptr<AnimationSequence2D>> &Res
 {
     return _animSequence2D;
 }
+
+std::string ResourceManager::GetName(const std::shared_ptr<Mesh> &mesh) const
+{
+    return FindName(_meshes, mesh);
+}
+
+std::string ResourceManager::GetName(const std::shared_ptr<Shader> &shader) const
+{
+    return FindName(_shaders, shader);
+}
+
+std::string ResourceManager::GetName(const std::shared_ptr<Texture> &texture) const
+{
+    return FindName(_textures, texture);
+}
+
+std::string ResourceManager::GetName(const std::shared_ptr<AnimationSequence2D> &sequence) const
+{
+    return FindName(_animSequence2D, sequence);
+}

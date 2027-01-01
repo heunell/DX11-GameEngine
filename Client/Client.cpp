@@ -17,7 +17,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     std::filesystem::path profilePath = engine.GetPathManager()->FindPath(TABLE_PATH) / L"CollisionProfile.csv";
     if(!engine.GetCollisionManager()->LoadProfile(profilePath))
         return 0;
-    if (!engine.GetSceneManager()->CreateSceneMode<TestSceneMode>(&engine))
+    std::filesystem::path scenePath = engine.GetPathManager()->FindPath(SCENE_PATH) / L"Test.scene";
+    if (!engine.GetSceneManager()->CreateSceneMode<TestSceneMode>(&engine, scenePath))
         return 0;
     return engine.Run();
 }

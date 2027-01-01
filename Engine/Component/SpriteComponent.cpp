@@ -1,4 +1,5 @@
 #include "SpriteComponent.h"
+#include "../Core/Engine.h"
 
 void SpriteComponent::SetMesh(std::shared_ptr<Mesh> mesh)
 {
@@ -97,4 +98,75 @@ const Vector2& SpriteComponent::GetEndUV() const
 const Vector2& SpriteComponent::GetSize() const
 {
     return _size;
+}
+
+const char* SpriteComponent::GetTypeName() const
+{
+    return "Sprite";
+}
+
+void SpriteComponent::Save(std::ostream& file, Engine* engine) const
+{
+    SceneComponent::Save(file, engine);
+    ResourceManager* resourceManager = engine->GetResourceManager();
+    file << "Mesh " << std::quoted(resourceManager->GetName(_mesh)) << '\n';
+    file << "Shader " << std::quoted(resourceManager->GetName(_shader)) << '\n';
+    
+    if(!_animation)
+    {
+        file << "Texture " << std::quoted(resourceManager->GetName(_texture)) << '\n';
+        file << "Size " << _size.x << ' ' << _size.y << '\n';
+        return;
+    }
+
+    for (const auto& [name, animation] : _animation->GetAnimations())
+    {
+        file << "Animation " << std::quoted(name) << ' ' << std::quoted(resourceManager->GetName(animation->GetSequence())) << ' ' << animation->IsLoop() << ' ' << animation->GetPlayTime() << ' ' << animation->GetPlayScale() << ' ' << animation->IsReverse() << '\n';
+        if(animation.get() == _animation->GetCurrentAnimation())
+            file << "CurrentAnimation " << std::quoted(name) << '\n';
+    }
+}
+
+void SpriteComponent::Load(const std::string& key, std::istream& line, Engine* engine)
+{
+    ResourceManager* resourceManager = engine->GetResourceManager();
+    std::string name;
+    if(key == "Mesh")
+    {
+        line >> std::quoted(name);
+        SetMesh(resourceManager->GetMesh(name));
+    }
+    else if(key == "Shader")
+    {
+        line >> std::quoted(name);
+        SetShader(resourceManager->GetShader(name));
+    }
+    else if(key == "Texture")
+    {
+        line >> std::quoted(name);
+        SetTexture(resourceManager->GetTexture(name));
+    }
+    else if(key == "Size")
+        line >> _size.x >> _size.y;
+    else if(key == "Animation")
+    {
+        std::string sequence;
+        bool  isLoop    = true;
+        float playTime  = 1.0f;
+        float playScale = 1.0f;
+        bool  isReverse = false;
+        line >> std::quoted(name) >> std::quoted(sequence) >> isLoop >> playTime >> playScale >> isReverse;
+        if(!_animation)
+            CreateAnimation();
+        _animation->AddAnimation(resourceManager->GetAnimSequence2D(sequence), name, isLoop, playTime, playScale, isReverse);
+    }
+    else if(key == "CurrentAnimation")
+    {
+        line >> std::quoted(name);
+        if(_animation)
+            _animation->ChangeAnimation(name);
+    }
+    else
+        SceneComponent::Load(key, line, engine);
+
 }

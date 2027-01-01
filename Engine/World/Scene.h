@@ -26,18 +26,24 @@ public:
 	bool Initialize(unsigned int width, unsigned int height);
 	void Update(float deltaTime);
 
+	std::string Save(Engine* engine) const;
+	void Load(const std::string& text, Engine* engine);
+
 	CameraManager* GetCameraManager() const;
 	GameObject*    FindObject(const std::string& name) const;
 	const std::vector<std::unique_ptr<GameObject>>& GetObjects() const;
 
 public:
 	template<typename T>
-	bool CreateSceneMode(Engine* engine)
+	bool CreateSceneMode(Engine* engine, const std::string& text)
 	{
 		static_assert(std::is_base_of<SceneMode, T>::value, "T는 SceneMode를 상속해야합니다.");
 		_sceneMode = std::make_unique<T>();
 		_sceneMode->_scene  = this;
 		_sceneMode->_engine = engine;
+		if(!_sceneMode->LoadResource())
+			return false;
+		Load(text, engine);
 		return _sceneMode->Initialize();
 	}
 

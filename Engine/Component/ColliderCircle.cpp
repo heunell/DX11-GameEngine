@@ -43,3 +43,22 @@ float ColliderCircle::GetRadius() const
 {
     return _radius;
 }
+
+const char* ColliderCircle::GetTypeName() const
+{
+    return "Circle";
+}
+
+void ColliderCircle::Save(std::ostream& file, Engine* engine) const
+{
+    ColliderComponent::Save(file, engine);
+    file << "Radius " << _radius << '\n';
+}
+
+void ColliderCircle::Load(const std::string& key, std::istream& line, Engine* engine)
+{
+    if(key == "Radius")
+        line >> _radius;
+    else
+        ColliderComponent::Load(key, line, engine);
+}

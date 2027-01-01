@@ -2,6 +2,7 @@
 #include "../Core/GameInfo.h"
 
 class GameObject;
+class Engine;
 
 class Component
 {
@@ -19,6 +20,9 @@ public:
 	void        Destroy()                   { _isActive = false; }
 	bool        IsActive() const            { return _isActive; }
 
+	virtual const char* GetTypeName() const = 0;
 	virtual void Update(float deltaTime) {}
+	virtual void Save(std::ostream& file, Engine* engine) const {}
+	virtual void Load(const std::string& key, std::istream& line, Engine* engine) {}
 };
 

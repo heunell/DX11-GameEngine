@@ -1,4 +1,5 @@
 #include "CameraComponent.h"
+#include "../Core/Engine.h"
 
 void CameraComponent::CreateProjectionMatrix()
 {
@@ -86,4 +87,47 @@ Vector2 CameraComponent::WorldToScreen(const Vector2 &worldPos) const
 {
     Vector3 view = Vector3(worldPos.x, worldPos.y, 0.0f).TransformCoord(GetViewMatrix());
     return Vector2(view.x * _zoom, view.y * _zoom);
+}
+
+const char* CameraComponent::GetTypeName() const
+{
+    return "Camera";
+}
+
+void CameraComponent::Save(std::ostream& file, Engine* engine) const
+{
+    SceneComponent::Save(file, engine);
+    file << "CameraType " << (int)_cameraType << '\n';
+    file << "Zoom "       << _zoom            << '\n';
+    file << "ViewAngle "  << _viewAngle       << '\n';
+    file << "Distance "   << _distance        << '\n';
+}
+
+void CameraComponent::Load(const std::string& key, std::istream& line, Engine* engine)
+{
+    if(key == "CameraType")
+    {
+        int type = 0;
+        line >> type;
+        Initialize(engine->GetWidth(), engine->GetHeight(), (eCameraType)type);
+        return;
+    }
+    float value = 0.0f;
+    if(key == "Zoom")
+    {
+        line >> value;
+        SetZoom(value);
+    }
+    else if(key == "ViewAngle")
+    {
+        line >> value;
+        SetViewAngle(value);
+    }
+    else if(key == "Distance")
+    {
+        line >> value;
+        SetDistance(value);
+    }
+    else
+        SceneComponent::Load(key, line, engine);
 }

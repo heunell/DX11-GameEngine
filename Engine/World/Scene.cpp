@@ -1,5 +1,6 @@
 #include "Scene.h"
 #include "../Component/ColliderComponent.h"
+#include "../Core/Log.h"
 
 void Scene::CheckCollision()
 {
@@ -52,6 +53,56 @@ bool Scene::Initialize(unsigned int width, unsigned int height)
 {
     _cameraManager = std::make_unique<CameraManager>();
     return _cameraManager->Initialize(width, height);
+}
+
+std::string Scene::Save(Engine* engine) const
+{
+    std::ostringstream file;
+    for(const auto& object : _objects)
+    {
+        file << "Object " << std::quoted(object->GetName()) << '\n';
+        for(const auto& component : object->GetComponents())
+        {
+            file << "Component " << component->GetTypeName() << '\n';
+            if(component.get() == _cameraManager->GetCurrentCamera())
+                file << "CurrentCamera\n";
+            component->Save(file, engine);
+        }
+    }
+    return file.str();
+}
+
+void Scene::Load(const std::string &text, Engine *engine)
+{
+    std::istringstream file(text);
+    std::string line;
+    GameObject* object    = nullptr;
+    Component*  component = nullptr;
+    while(std::getline(file, line))
+    {
+        std::istringstream stream(line);
+        std::string key;
+        stream >> key;
+        if(key == "Object")
+        {
+            std::string name;
+            stream >> std::quoted(name);
+            object    = CreateGameObject<GameObject>(name);
+            component = nullptr;
+        }
+        else if(key == "Component" && object)
+        {
+            std::string typeName;
+            stream >> typeName;
+            component = object->CreateComponent(typeName);
+            if(!component)
+                Log::Error("Unknown Component : " + typeName);
+        }
+        else if(key == "CurrentCamera")
+            _cameraManager->SetCurrentCamera(dynamic_cast<CameraComponent*>(component));
+        else if(component)
+            component->Load(key, stream, engine);
+    }
 }
 
 void Scene::Update(float deltaTime)

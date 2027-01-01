@@ -39,12 +39,17 @@ void ImGuiManager::DrawToolbar()
     if (ImGui::BeginViewportSideBar("Toolbar", nullptr, ImGuiDir_Up, height, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoSavedSettings))
     {
         float width = button.x * 3.0f + style.ItemSpacing.x * 2.0f;
-        ImGui::SetCursorPosX((ImGui::GetWindowWidth() - width) * 0.5f);
+        std::string sceneName = _engine->GetSceneManager()->GetScenePath().stem().string();
+        ImGui::AlignTextToFramePadding();
+        ImGui::Text("Scene : %s", sceneName.empty() ? "New" : sceneName.c_str());
+        ImGui::SameLine((ImGui::GetWindowWidth() - width) * 0.5f);
 
         ePlayState state = _engine->GetPlayState();
         ImGui::BeginDisabled(state == ePlayState::Play);
-        if (ImGui::Button("Play", button))
+        if(ImGui::Button("Play", button))
         {
+            if(state == ePlayState::Stop)
+                _engine->GetSceneManager()->KeepScene();
             _engine->SetPlayState(ePlayState::Play);
             ImGui::SetWindowFocus("Viewport");
         }
@@ -52,18 +57,18 @@ void ImGuiManager::DrawToolbar()
 
         ImGui::SameLine();
         ImGui::BeginDisabled(state != ePlayState::Play);
-        if (ImGui::Button("Pause", button))
+        if(ImGui::Button("Pause", button))
             _engine->SetPlayState(ePlayState::Pause);
         ImGui::EndDisabled();
 
         ImGui::SameLine();
         ImGui::BeginDisabled(state == ePlayState::Stop);
-        if (ImGui::Button("Stop", button))
+        if(ImGui::Button("Stop", button))
         {
             _engine->SetPlayState(ePlayState::Stop);
             _selected = nullptr;
-            if (!_engine->GetSceneManager()->RestartScene())
-                Log::Error("Scene Restart Failed");
+            if(!_engine->GetSceneManager()->ReturnScene())
+                Log::Error("Scene Return Failed");
         }
         ImGui::EndDisabled();
 
@@ -72,6 +77,59 @@ void ImGuiManager::DrawToolbar()
         ImGui::Text("FPS %.0f | Objects %d", ImGui::GetIO().Framerate, count);
     }
     ImGui::End();
+}
+
+void ImGuiManager::DrawFileMenu()
+{
+    if(!ImGui::BeginMenu("File"))
+        return;
+    std::filesystem::path folder = _engine->GetPathManager()->FindPath(SCENE_PATH);
+    std::filesystem::path scenePath = _engine->GetSceneManager()->GetScenePath();
+    bool isStop = _engine->GetPlayState() == ePlayState::Stop;
+
+    if(ImGui::MenuItem("New", nullptr, false, isStop))
+        OpenScene("");
+    if(ImGui::BeginMenu("Open", isStop && std::filesystem::exists(folder)))
+    {
+        for(const auto& entry : std::filesystem::directory_iterator(folder))
+            if(entry.path().extension() == ".scene" && ImGui::MenuItem(entry.path().stem().string().c_str()))
+                OpenScene(entry.path());
+        ImGui::EndMenu();
+    }
+    ImGui::Separator();
+    if(ImGui::MenuItem("Save", "Ctrl + S", false, !scenePath.empty()))
+        SaveScene(scenePath);
+    if(ImGui::BeginMenu("Save As"))
+    {
+        ImGui::InputText("Name", _sceneName, sizeof(_sceneName));
+        if(ImGui::Button("Save") && _sceneName[0])
+        {
+            SaveScene(folder / (std::string(_sceneName) + ".scene"));
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::EndMenu();
+    }
+    ImGui::EndMenu();
+}
+
+void ImGuiManager::OpenScene(const std::filesystem::path &scenePath)
+{
+    if(!CheckSave())
+        return;
+    _selected = nullptr;
+    if(!_engine->GetSceneManager()->OpenScene(scenePath))
+        Log::Error("Scene Open Failed");
+}
+
+bool ImGuiManager::SaveScene(const std::filesystem::path &scenePath)
+{
+    if(!_engine->GetSceneManager()->SaveScene(scenePath))
+    {
+        Log::Error("Scene Save Failed. New scene needs File > Save As");
+        return false;
+    }
+    Log::Info("Scene Saved : " + scenePath.string());
+    return true;
 }
 
 GameObject* ImGuiManager::GetSelected() const
@@ -90,6 +148,16 @@ void ImGuiManager::DeleteSelected()
         return;
     _selected->Destroy();
     _selected = nullptr;
+}
+
+bool ImGuiManager::CheckSave()
+{
+    if(_engine->GetSceneManager()->IsSaved())
+        return true;
+    int answer = MessageBoxW(_engine->GetHWnd(), L"Save changes to the scene?", L"Unsaved Changes", MB_YESNOCANCEL | MB_ICONWARNING);
+    if(answer == IDYES)
+        return SaveScene(_engine->GetSceneManager()->GetScenePath());
+    return answer == IDNO;
 }
 
 bool ImGuiManager::Initialize(Engine* engine)
@@ -122,6 +190,7 @@ void ImGuiManager::Update()
     _engine->GetInputManager()->SetInputEnable(false, false);
     if(ImGui::BeginMainMenuBar())
     {
+        DrawFileMenu();
         if(ImGui::BeginMenu("Window"))
         {
             for (auto& window : _windows)
@@ -132,6 +201,8 @@ void ImGuiManager::Update()
         }
         ImGui::EndMainMenuBar();
     }
+    if(ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_S))
+        SaveScene(_engine->GetSceneManager()->GetScenePath());
     DrawToolbar();
     ImGui::DockSpaceOverViewport();
     for (auto& window : _windows)

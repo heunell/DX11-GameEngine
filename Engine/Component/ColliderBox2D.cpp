@@ -43,3 +43,22 @@ const Vector2& ColliderBox2D::GetSize() const
 {
     return _size;
 }
+
+const char* ColliderBox2D::GetTypeName() const
+{
+    return "Box2D";
+}
+
+void ColliderBox2D::Save(std::ostream &file, Engine *engine) const
+{
+    ColliderComponent::Save(file, engine);
+    file << "Size " << _size.x << ' ' << _size.y << '\n';
+}
+
+void ColliderBox2D::Load(const std::string &key, std::istream &line, Engine *engine)
+{
+    if(key == "Size")
+        line >> _size.x >> _size.y;
+    else
+        ColliderComponent::Load(key, line, engine);
+}

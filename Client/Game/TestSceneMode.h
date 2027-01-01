@@ -4,7 +4,7 @@
 class TestSceneMode : public SceneMode
 {
 public:
-	bool Initialize() override;
+	bool LoadResource() override;
 	void Update(float deltaTime) override;
 };
 

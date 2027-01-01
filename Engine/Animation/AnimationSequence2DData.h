@@ -35,9 +35,12 @@ public:
 	void Update(float deltaTime);
 	void Reset();
 
-	std::shared_ptr<AnimationSequence2D> GetSequence() const;
-	int									 GetFrame()	   const;
-
+	std::shared_ptr<AnimationSequence2D> GetSequence()  const;
+	int									 GetFrame()	    const;
+	float								 GetPlayTime()  const;
+	float                                GetPlayScale() const;
+	bool                                 IsLoop()       const;
+	bool                                 IsReverse()    const;
 	void AddNotify(int frame, std::function<void()> callBack);
 	void SetEndCallBack(std::function<void()> callBack);
 };

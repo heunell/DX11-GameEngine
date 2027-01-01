@@ -5,9 +5,14 @@
 #define SHADER_PATH  "ShaderPath"
 #define TEXTURE_PATH "TexturePath"
 #define TABLE_PATH   "TablePath"
+#define SCENE_PATH   "ScenePath"
 
 #include <Windows.h>
 #include <stdio.h>
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+#include <map>
 #include <list>
 #include <vector>
 #include <unordered_map>
